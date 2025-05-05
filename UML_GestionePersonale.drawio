@@ -1,6 +1,6 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.2.2 Chrome/134.0.6998.178 Electron/35.1.2 Safari/537.36" version="26.2.2">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.2.15 Chrome/134.0.6998.205 Electron/35.2.1 Safari/537.36" version="26.2.15">
   <diagram name="Pagina-1" id="joHNVAkaYWBeBggB5E7u">
-    <mxGraphModel dx="3239" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2863" dy="719" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -414,7 +414,7 @@
         </mxCell>
         <mxCell id="cZMs2C7KkQb-unPeTSbi-73" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="cZMs2C7KkQb-unPeTSbi-70" connectable="0" vertex="1">
           <mxGeometry x="0.641" y="-1" relative="1" as="geometry">
-            <mxPoint x="19" y="-37" as="offset" />
+            <mxPoint x="19" y="-26" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="cZMs2C7KkQb-unPeTSbi-78" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;endArrow=none;startFill=0;" parent="1" source="cZMs2C7KkQb-unPeTSbi-69" target="cZMs2C7KkQb-unPeTSbi-50" edge="1">
@@ -611,21 +611,24 @@
           <mxGeometry x="-210" y="991" width="140" height="52" as="geometry" />
         </mxCell>
         <mxCell id="z6wOKogspbwgI3oYy_I9-2" value="&lt;b&gt;Collaboratore&lt;/b&gt;" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="-550" y="805" width="180" height="130" as="geometry">
+          <mxGeometry x="-550" y="805" width="180" height="156" as="geometry">
             <mxRectangle x="-390" y="795" width="120" height="30" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
         <mxCell id="h-zRbrsNRQG-u8dGhno4-10" value="nome: testo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
           <mxGeometry y="26" width="180" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="h-zRbrsNRQG-u8dGhno4-11" value="contatto: testo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
+        <mxCell id="h-zRbrsNRQG-u8dGhno4-11" value="telefono: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
           <mxGeometry y="52" width="180" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="h-zRbrsNRQG-u8dGhno4-12" value="indirizzo: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-5" value="email: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" vertex="1" parent="z6wOKogspbwgI3oYy_I9-2">
           <mxGeometry y="78" width="180" height="26" as="geometry" />
         </mxCell>
-        <mxCell id="h-zRbrsNRQG-u8dGhno4-13" value="codice fiscale: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
+        <mxCell id="h-zRbrsNRQG-u8dGhno4-12" value="indirizzo: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
           <mxGeometry y="104" width="180" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="h-zRbrsNRQG-u8dGhno4-13" value="codice fiscale: testo (opzionale)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" parent="z6wOKogspbwgI3oYy_I9-2" vertex="1">
+          <mxGeometry y="130" width="180" height="26" as="geometry" />
         </mxCell>
         <mxCell id="z6wOKogspbwgI3oYy_I9-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=block;endFill=0;" parent="1" source="h-zRbrsNRQG-u8dGhno4-9" target="z6wOKogspbwgI3oYy_I9-2" edge="1">
           <mxGeometry relative="1" as="geometry">
@@ -678,7 +681,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="z6wOKogspbwgI3oYy_I9-20" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="z6wOKogspbwgI3oYy_I9-18" connectable="0" vertex="1">
+        <mxCell id="z6wOKogspbwgI3oYy_I9-20" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="z6wOKogspbwgI3oYy_I9-18" connectable="0" vertex="1">
           <mxGeometry x="-0.8067" relative="1" as="geometry">
             <mxPoint x="20" as="offset" />
           </mxGeometry>
@@ -742,7 +745,7 @@
         </mxCell>
         <mxCell id="z6wOKogspbwgI3oYy_I9-40" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="z6wOKogspbwgI3oYy_I9-39" connectable="0" vertex="1">
           <mxGeometry x="0.4305" relative="1" as="geometry">
-            <mxPoint x="10" y="-21" as="offset" />
+            <mxPoint x="10" y="-9" as="offset" />
           </mxGeometry>
         </mxCell>
         <mxCell id="z6wOKogspbwgI3oYy_I9-41" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="z6wOKogspbwgI3oYy_I9-39" connectable="0" vertex="1">
@@ -776,8 +779,23 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="GrZ21wlPhEDbic6BOPg_-1" value="&lt;div&gt;Il Collaboratore per possedere un Contratto deve avere specificati&amp;nbsp;&lt;/div&gt;&lt;div&gt;Indirizzo e Codice Fiscale&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
-          <mxGeometry x="-290" y="825" width="200" height="94.5" as="geometry" />
+        <mxCell id="GrZ21wlPhEDbic6BOPg_-1" value="&lt;div&gt;Il Collaboratore per possedere un Contratto deve avere specificati&amp;nbsp;&lt;/div&gt;&lt;div&gt;Indirizzo e Codice Fiscale&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="-320" y="867.5" width="200" height="94.5" as="geometry" />
+        </mxCell>
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-1" value="rivedere gerarchia organizzatore e proprietario, possibile relazione 1..n" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="-1210" y="1150" width="200" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-2" value="foglio e scheda sono la stessa cosa?" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="125" y="1150" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-3" value="colleghiamo note all&#39;evento o alla scheda riepilogativa" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="-210" y="1070" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-4" value="aggiungere attributi oppure&lt;div&gt;&amp;nbsp;lasciare tutte entità vuote&lt;/div&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="-60" y="1350" width="250" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="izGJ9IpYaGWmrkOw4eXM-6" value="&lt;div&gt;Il Collaboratore deve avere almeno uno tra Telefono e Email specificati&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="-320" y="780" width="200" height="74.5" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
