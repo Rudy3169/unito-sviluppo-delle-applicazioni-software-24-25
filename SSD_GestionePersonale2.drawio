@@ -1,6 +1,6 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.2.15 Chrome/134.0.6998.205 Electron/35.2.1 Safari/537.36" version="26.2.15">
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:137.0) Gecko/20100101 Firefox/137.0" version="26.2.14">
   <diagram name="Pagina-1" id="H-5RI3xy99dfb5JRm7Dr">
-    <mxGraphModel dx="1028" dy="611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="872" dy="475" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -25,7 +25,7 @@
             <mxPoint x="630" y="190" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ilzaoQjVI-PS3NxzSme5-12" value="1. apreElenco()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ilzaoQjVI-PS3NxzSme5-10" vertex="1" connectable="0">
+        <mxCell id="ilzaoQjVI-PS3NxzSme5-12" value="1. apreElencoPersone()" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ilzaoQjVI-PS3NxzSme5-10" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -36,7 +36,7 @@
             <mxPoint x="210" y="230" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ilzaoQjVI-PS3NxzSme5-14" value="elenco" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ilzaoQjVI-PS3NxzSme5-11" vertex="1" connectable="0">
+        <mxCell id="ilzaoQjVI-PS3NxzSme5-14" value="elenco di persone" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="ilzaoQjVI-PS3NxzSme5-11" vertex="1" connectable="0">
           <mxGeometry x="0.0259" y="2" relative="1" as="geometry">
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
@@ -72,7 +72,7 @@
             <mxPoint x="630" y="600" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ilzaoQjVI-PS3NxzSme5-23" value="2a.1 completaProfiloPersonale(indirizzo, codicefiscale)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-22" vertex="1" connectable="0">
+        <mxCell id="ilzaoQjVI-PS3NxzSme5-23" value="2a.1 completaProfiloCollaboratore(indirizzo?, codicefiscale?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-22" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -94,7 +94,7 @@
             <mxPoint x="630" y="690" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ilzaoQjVI-PS3NxzSme5-27" value="2b.1 modificaProfiloPersonale(nome, telefono, email, indirizzo, codicefiscale)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-26" vertex="1" connectable="0">
+        <mxCell id="ilzaoQjVI-PS3NxzSme5-27" value="2b.1 modificaProfiloCollaboratore(nome?, telefono?, email?, indirizzo?, codicefiscale?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-26" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -202,7 +202,7 @@
             <mxPoint x="210" y="280" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-4" value="&lt;font style=&quot;color: rgb(184, 84, 80);&quot;&gt;1.1a.1 errore elenco non di proprietà&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-3" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-4" value="&lt;font style=&quot;color: rgb(184, 84, 80);&quot;&gt;1.1a.1 errore elenco di persone non di proprietà&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-3" vertex="1" connectable="0">
           <mxGeometry x="0.0259" y="2" relative="1" as="geometry">
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
@@ -247,7 +247,7 @@
             <mxPoint x="210" y="1238" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-13" value="eventi" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-12" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-13" value="storico eventi" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-12" vertex="1" connectable="0">
           <mxGeometry x="0.0259" y="2" relative="1" as="geometry">
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
@@ -258,7 +258,7 @@
             <mxPoint x="630" y="1290" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-15" value="5. consultaNote(evento)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-14" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-15" value="5. consultaNote(bisogna mettere collaboratore?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-14" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -269,7 +269,7 @@
             <mxPoint x="210" y="1320" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-17" value="n note??" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-16" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-17" value="note" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-16" vertex="1" connectable="0">
           <mxGeometry x="0.0259" y="2" relative="1" as="geometry">
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
@@ -283,7 +283,7 @@
             <mxPoint x="630" y="1370" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-21" value="6. modificaTipoContratto(contratto)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-20" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-21" value="6. modificaTipoContratto(occasionale, specificare collaboratore?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-20" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -322,7 +322,7 @@
             <mxPoint x="210" y="1600" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-29" value="turni" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-28" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-29" value="tabellone dei turni" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-28" vertex="1" connectable="0">
           <mxGeometry x="0.0259" y="2" relative="1" as="geometry">
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
@@ -336,7 +336,7 @@
             <mxPoint x="630" y="1660" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="DrC0YhFpGJIKqltxGJVS-32" value="8. modificaFerieResidue(collaboratore)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-31" vertex="1" connectable="0">
+        <mxCell id="DrC0YhFpGJIKqltxGJVS-32" value="8. modificaFerieResidue(ferieResidue, specificare contratto e collaboratore?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="DrC0YhFpGJIKqltxGJVS-31" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint y="-10" as="offset" />
           </mxGeometry>
@@ -446,7 +446,7 @@
             <mxPoint y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="qRslHLlDDJUxpE0WnqZ9-1" value="Controlla parametri opzionali, aggiungere terminazione dopo estensioni e fai un check generale" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+        <mxCell id="qRslHLlDDJUxpE0WnqZ9-1" value="Controlla parametri opzionali, aggiungere terminazione dopo estensioni e fai un check generale" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
           <mxGeometry x="820" y="350" width="200" height="110" as="geometry" />
         </mxCell>
       </root>
