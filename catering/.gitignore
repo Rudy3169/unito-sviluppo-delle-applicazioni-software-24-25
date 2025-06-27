@@ -1,8 +1,8 @@
 # Dipendenze Maven
-target\
+target/
 
 # Configurazione IDE (VS Code)
-.vscode\
+.vscode/
 
 # Database 
-database\catering.db
+database/catering.db
