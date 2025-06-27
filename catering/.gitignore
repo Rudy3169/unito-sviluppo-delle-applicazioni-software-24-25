@@ -6,3 +6,6 @@ target/
 
 # Database 
 database/catering.db
+
+# File temporaneo SO
+.DS_Store
