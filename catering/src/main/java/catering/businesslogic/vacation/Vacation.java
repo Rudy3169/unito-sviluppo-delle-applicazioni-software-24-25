@@ -5,37 +5,37 @@ import java.time.temporal.ChronoUnit;
 
 public class Vacation {
 
-    private LocalDate startDate;
+    private LocalDate vacationStartDate;
 
-    private LocalDate endDate;
+    private LocalDate vacationEndDate;
 
     private int vacationDays;
 
-    public Vacation(LocalDate startDate, LocalDate endDate) {
-        this.startDate = startDate;
-        this.endDate = endDate;
+    public Vacation(LocalDate vacationStartDate, LocalDate vacationEndDate) {
+        this.vacationStartDate = vacationStartDate;
+        this.vacationEndDate = vacationEndDate;
         vacationDays = calculateVacationDays();
     }
 
     private int calculateVacationDays() {
-        long daysBetween = ChronoUnit.DAYS.between(startDate, endDate);
+        long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate);
         return (int) daysBetween + 1;
     }
 
-    public LocalDate getStartDate() {
-        return this.startDate;
+    public LocalDate getVacationStartDate() {
+        return this.vacationStartDate;
     }
 
-    public void setStartDate(LocalDate startDate) {
-        this.startDate = startDate;
+    public void setVacationStartDate(LocalDate vacationStartDate) {
+        this.vacationStartDate = vacationStartDate;
     }
 
-    public LocalDate getEndDate() {
-        return this.endDate;
+    public LocalDate getVacationEndDate() {
+        return this.vacationEndDate;
     }
 
-    public void setEndDate(LocalDate endDate) {
-        this.endDate = endDate;
+    public void setVacationEndDate(LocalDate vacationEndDate) {
+        this.vacationEndDate = vacationEndDate;
     }
 
     public int getVacationDays() {

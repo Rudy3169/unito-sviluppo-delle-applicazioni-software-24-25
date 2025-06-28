@@ -1,5 +1,30 @@
 package catering.businesslogic.staff;
 
+import catering.businesslogic.contract.ContractContext;
+
 public class BaseStaffMember implements StaffMember{
+
+    // contiene tutti gli attributi comuni
+    // sviluppa tutti i metodi comuni tra organizzatore, cuoco, chef e personale servizio
+
+    private ContractContext contract;
+
+    private String name;
+
+    private String phoneNumber;
+
+    private String email;
+
+    private String address;
+
+    private String taxIdCode;
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean hasContract() {
+        return contract != null;
+    }
 
 }
