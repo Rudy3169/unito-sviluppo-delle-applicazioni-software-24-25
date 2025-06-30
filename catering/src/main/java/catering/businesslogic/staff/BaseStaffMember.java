@@ -27,4 +27,16 @@ public class BaseStaffMember implements StaffMember{
         return contract != null;
     }
 
+    public void addRole(Role role) {
+        
+    }
+
+    public void removeRole(Role role) {
+
+    }
+
+    public boolean hasRole(Role role) {
+        return false;
+    }
+
 }

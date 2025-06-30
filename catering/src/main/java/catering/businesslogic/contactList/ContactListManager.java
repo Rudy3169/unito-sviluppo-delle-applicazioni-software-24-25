@@ -1,5 +1,18 @@
 package catering.businesslogic.contactList;
 
-public class ContactListManager implements ContactListFactory{
+import java.util.ArrayList;
+
+import catering.businesslogic.staff.StaffMember;
+
+public class ContactListManager {
+
+    private StaffRepository staffRepository;
+
+    public ContactList loadContactList() {
+        ArrayList<StaffMember> employees = staffRepository.getEmployees();
+        ContactList contactList = ContactList.getIstance();
+        contactList.update(employees);
+        return contactList;
+    }
 
 }

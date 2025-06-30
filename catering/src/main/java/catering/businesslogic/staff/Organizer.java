@@ -1,6 +1,12 @@
 package catering.businesslogic.staff;
 
-public class Organizer extends StaffRoleDecorator{
+import catering.businesslogic.user.User2;
+
+public class Organizer extends StaffRoleDecorator implements User2{
+
+    public boolean isOwner() {
+        return false;
+    }
 
     // puoi dichiarare attributi extra personali
 

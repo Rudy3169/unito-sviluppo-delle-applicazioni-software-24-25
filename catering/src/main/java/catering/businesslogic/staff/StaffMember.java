@@ -8,4 +8,10 @@ public interface StaffMember {
 
     public boolean hasContract();
 
+    public void addRole(Role role);
+
+    public void removeRole(Role role);
+
+    public boolean hasRole(Role role);
+
 }

@@ -17,5 +17,17 @@ public abstract class StaffRoleDecorator implements StaffMember{
         return staffMember.hasContract();
     }
 
+    public void addRole(Role role) {
+        staffMember.addRole(role);
+    }
+
+    public void removeRole(Role role) {
+        staffMember.removeRole(role);
+    }
+
+    public boolean hasRole(Role role) {
+        return staffMember.hasRole(role);
+    }
+
 
 }
