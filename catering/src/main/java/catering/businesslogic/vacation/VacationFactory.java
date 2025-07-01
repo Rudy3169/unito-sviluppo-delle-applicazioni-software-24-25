@@ -1,13 +1,21 @@
 package catering.businesslogic.vacation;
 
+import java.time.LocalDate;
+
+import catering.businesslogic.UseCaseLogicException;
+
 public interface VacationFactory {
 
-    public Vacation createVacation(Vacation vacation);
+    public Vacation createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException;
 
-    public Vacation getVacation(); // se viene preso dal DB ok, se restituisce oggetto allora metodo va dentro Vacation
+    public Vacation selectVacation(int id) throws UseCaseLogicException; 
 
-    public Vacation modifyVacation(Vacation vacation); // vedere se farlo per ogni singolo attributo
+    public Vacation modifyVacation(Vacation vacation); // TODO: fare anche entrambe le date da modificare
 
-    public void deleteVacation(Vacation vacation);
+    public void changeStartDate(LocalDate starDate) throws UseCaseLogicException;
+
+    public void changeEndDate(LocalDate endDate) throws UseCaseLogicException;
+
+    public void deleteVacation(int id) throws UseCaseLogicException;
 
 }

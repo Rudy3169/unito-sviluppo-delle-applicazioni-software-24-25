@@ -5,6 +5,8 @@ import java.time.temporal.ChronoUnit;
 
 public class Vacation {
 
+    private int id;
+
     private LocalDate vacationStartDate;
 
     private LocalDate vacationEndDate;
@@ -17,9 +19,19 @@ public class Vacation {
         vacationDays = calculateVacationDays();
     }
 
+    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate, int vacationDays) {
+        this.vacationStartDate = vacationStartDate;
+        this.vacationEndDate = vacationEndDate;
+        vacationDays = calculateVacationDays();
+    }
+
     private int calculateVacationDays() {
         long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate);
         return (int) daysBetween + 1;
+    }
+
+    public int getId() {
+        return this.id;
     }
 
     public LocalDate getVacationStartDate() {
@@ -40,6 +52,11 @@ public class Vacation {
 
     public int getVacationDays() {
         return this.vacationDays;
+    }
+
+    public void setVacationDays(LocalDate vacationStartDate, LocalDate vacationEndDate) {
+        long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate);
+        vacationDays = (int) daysBetween + 1;
     }
 
 }
