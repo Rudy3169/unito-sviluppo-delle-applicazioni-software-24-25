@@ -2,56 +2,76 @@ package catering.businesslogic.contract;
 
 import java.time.LocalDate;
 
-import catering.businesslogic.vacation.Vacation; 
+import catering.businesslogic.UseCaseLogicException; 
+
+// TODO: togliere prima days dal db vacations, dato ridondante calcolabile, 
+// poi vedere attributi contract (salary = formula) tanto vale caricare solo dati formula
+// tutti i metodi per calcolarsi attributi falli qua sfruttando ContractType e quelli che implementano
+// in manager metodi CRUD + db tramite persistence
 
 public class ContractContext { 
 
-    private LocalDate contractStartDate;
+    private int id;
 
-    private LocalDate contractEndDate;
+    private LocalDate contractStartDate;
 
     private float hourlyPay;
 
-    private int workingHours;
+    private int workingHours; 
 
-    private int holidayBonusPercentage; 
-
-    private Vacation vacation; 
-
-    private ContractType currentContractType; 
-
-    public ContractContext(LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay,
-                    int workingHours, int holidayBonusPercentage, ContractType initialType) {
-        this.contractStartDate = contractStartDate;
-        this.contractEndDate = contractEndDate;
-        this.hourlyPay = hourlyPay;
-        this.workingHours = workingHours;
-        this.holidayBonusPercentage = holidayBonusPercentage;
-        this.currentContractType = initialType; 
+    public enum Type {
+        PERMANENT,
+        OCCASIONAL
     }
 
-    public void changeContractType(ContractType newType) {
-        if (this.currentContractType.getClass() == newType.getClass()) {
-             System.out.println("Il contratto è già di questo tipo. Nessun cambiamento necessario.");
-             return;
-        }
-        this.currentContractType = newType;
-        if (newType instanceof Permanent) {
-            this.contractEndDate = null;
-        }
-        // aggiungere controlli
+    public ContractContext(LocalDate contractStartDate, float hourlyPay,
+                    int workingHours) {
+        this.contractStartDate = contractStartDate;
+        this.hourlyPay = hourlyPay;
+        this.workingHours = workingHours;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public LocalDate getContractStartDate() {
+        return contractStartDate;
+    }
+
+    public void setContractStartDate(LocalDate contractStartDate) {
+        this.contractStartDate = contractStartDate;
+    }
+
+    public float getHourlyPay() {
+        return hourlyPay;
+    }
+
+    public void setHourlyPay(float hourlyPay) {
+        this.hourlyPay = hourlyPay;
+    }
+
+    public int getWorkingHours() {
+        return workingHours;
+    }
+
+    public void setWorkingHours(int workingHours) {
+        this.workingHours = workingHours;
     }
 
     public float calculateSalary() {
-        return currentContractType.calculateSalary(hourlyPay, workingHours, holidayBonusPercentage);
+        return currentContract.calculateSalary(hourlyPay, workingHours);
     }
 
-    public boolean isExpired() {
-        return currentContractType.isContractExpired(contractStartDate, contractEndDate);
-    }
-
-    public boolean hasVacation() {
-        return currentContractType.hasVacation(vacation);
+    // TODO: gestire eccezione
+    public void changeContractType(ContractType newType) throws UseCaseLogicException {
+        if (currentContract.getContractType() == newType.getContractType()) {
+            throw new UseCaseLogicException("Il contratto è già di questo tipo.");
+        }
+        switch (newType.getContractType()) {
+            case PERMANENT -> currentContract = new Permanent();
+            case OCCASIONAL -> currentContract = new Occasional();
+        }
     }
 
 }

@@ -34,6 +34,12 @@ DROP TABLE IF EXISTS `Roles`;
 
 DROP TABLE IF EXISTS `Users`;
 
+DROP TABLE IF EXISTS `Vacations`;
+
+DROP TABLE IF EXISTS `Contracts`;
+
+DROP TABLE IF EXISTS `StaffMembers`;
+
 -- 2) CREATE ALL TABLES (in dependency order)
 -- Start with tables that don't depend on others
 CREATE TABLE
@@ -185,6 +191,40 @@ CREATE TABLE
         FOREIGN KEY (`cook_id`) REFERENCES `Users` (`id`),
         FOREIGN KEY (`shift_id`) REFERENCES `Shifts` (`id`)
     );
+
+CREATE TABLE 
+    `Vacations` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `start_date` DATE NOT NULL,
+        `end_date` DATE NOT NULL,
+        'days' INTEGER NOT NULL
+    );
+
+CREATE TABLE 
+    `Contracts` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `start_date` DATE NOT NULL,
+        `end_date` DATE NOT NULL,
+        `hourly_pay` DECIMAL(4,2) NOT NULL,
+        `working_hours` INTEGER NOT NULL,
+        `holiday_bonus_percentage` INTEGER, 
+        `type` VARCHAR(10) NOT NULL,
+        CHECK (type IN ('Occasional', 'Permanent')),
+        FOREIGN KEY (`vacation_id`) REFERENCES `Vacations` (`id`)
+    );
+
+CREATE TABLE 
+    `StaffMembers` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `name` VARCHAR(50) NOT NULL,
+        `phone_number` VARCHAR(20) NOT NULL,
+        `email` VARCHAR(50) NOT NULL,
+        `address` VARCHAR(50),
+        `tax_id_code` VARCHAR(20),
+        FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
+    );
+
+    -- // TODO check below from here
 
 -- Clean up existing data
 DELETE FROM RecipePreparations

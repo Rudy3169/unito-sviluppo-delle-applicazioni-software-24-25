@@ -4,7 +4,7 @@ import catering.businesslogic.vacation.Vacation;
 
 public interface ContractFactory {
 
-    public ContractContext createContract(ContractContext contract);
+    public int createContract(ContractContext contract);
 
     public ContractContext getContract(); // se viene preso dal DB ok, se restituisce oggetto allora metodo va dentro Contract
 

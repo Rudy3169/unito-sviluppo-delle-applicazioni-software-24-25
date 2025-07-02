@@ -1,17 +1,11 @@
 package catering.businesslogic.contract;
 
-import java.time.LocalDate;
-
-import catering.businesslogic.vacation.Vacation;
+import catering.businesslogic.contract.ContractContext.Type;
 
 public interface ContractType {
 
-    public float calculateSalary(float hourlyPay, int workingHours, int holidayBonusPercentage);
+    public float calculateSalary(float hourlyPay, int workingHours);
 
-    public boolean isContractExpired(LocalDate currentDate, LocalDate contractEndDate); 
-
-    public boolean hasVacation(Vacation vacation);
-
-    public String getTypeContract(); 
+    public Type getContractType();
 
 }

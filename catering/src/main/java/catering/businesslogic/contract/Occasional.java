@@ -1,25 +1,22 @@
 package catering.businesslogic.contract;
 
 import java.time.LocalDate;
+import catering.businesslogic.contract.ContractContext.Type;
 
-import catering.businesslogic.vacation.Vacation;
+public class Occasional implements ContractType {
 
-public class Occasional implements ContractType{
+    private LocalDate contractEndDate;
 
-    public float calculateSalary(float hourlyPay, int workingHours, int holidayBonusPercentage) {
+    public float calculateSalary(float hourlyPay, int workingHours) {
         return hourlyPay * workingHours;
     }
 
-    public boolean isContractExpired(LocalDate currentDate, LocalDate contractEndDate) {
-        return currentDate.isBefore(contractEndDate);
+    public Type getContractType() {
+        return Type.OCCASIONAL;
     }
 
-    public boolean hasVacation(Vacation vacation) {
-        return false;
-    }
-
-    public String getTypeContract() {
-        return "Occasional";
+    public boolean isContractExpired() {
+        return con
     }
 
 }

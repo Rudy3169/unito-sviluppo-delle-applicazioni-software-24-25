@@ -3,10 +3,15 @@ package catering.businesslogic.contract;
 import java.time.LocalDate;
 
 import catering.businesslogic.vacation.Vacation;
+import catering.businesslogic.contract.ContractContext.Type;
 
-public class Permanent implements ContractType{
+public class Permanent implements ContractType {
 
-    public float calculateSalary(float hourlyPay, int workingHours, int holidayBonusPercentage) {
+    private int holidayBonusPercentage; 
+
+    private Vacation vacation;
+
+    public float calculateSalary(float hourlyPay, int workingHours) {
         float baseSalary = hourlyPay * workingHours;
         return baseSalary + baseSalary * (holidayBonusPercentage / 100);
     }
@@ -19,8 +24,8 @@ public class Permanent implements ContractType{
         return vacation != null;
     }
 
-    public String getTypeContract() {
-        return "Permanent";
+    public Type getContractType() {
+        return Type.PERMANENT;
     }
 
 }

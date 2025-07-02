@@ -7,7 +7,7 @@ public class BaseStaffMember implements StaffMember{
     // contiene tutti gli attributi comuni
     // sviluppa tutti i metodi comuni tra organizzatore, cuoco, chef e personale servizio
 
-    private ContractContext contract;
+    private int id;
 
     private String name;
 
@@ -18,6 +18,8 @@ public class BaseStaffMember implements StaffMember{
     private String address;
 
     private String taxIdCode;
+
+    private ContractContext contract;
 
     public String getName() {
         return name;

@@ -36,6 +36,21 @@ public class VacationPersistence implements VacationEventReceiver{
         }  
     }
 
+    public void updatePeriodChanged(Vacation vacation) {
+        try {
+            String query = "UPDATE Vacations SET startDate = ?, endDate = ?, days = ? WHERE id = ?";
+            LocalDate startDate = vacation.getVacationStartDate();
+            LocalDate endDate = vacation.getVacationEndDate();
+            int days = vacation.getVacationDays();
+            int id = vacation.getId();
+            PersistenceManager.executeUpdate(query, startDate, endDate, days, id);
+            LOGGER.info("Updated vacation's period date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating vacation's period on DB", e);
+            throw new PersistenceException("Could not persist vacation's period", e);
+        }
+    }
+
     public void updateStartDateChanged(Vacation vacation) {
         try {
             String query = "UPDATE Vacations SET startDate = ?, days = ? WHERE id = ?";
