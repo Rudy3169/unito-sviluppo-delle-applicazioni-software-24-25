@@ -2,9 +2,6 @@ package catering.businesslogic.contract;
 
 import java.time.LocalDate;
 
-import catering.businesslogic.UseCaseLogicException; 
-
-// TODO: togliere prima days dal db vacations, dato ridondante calcolabile, 
 // poi vedere attributi contract (salary = formula) tanto vale caricare solo dati formula
 // tutti i metodi per calcolarsi attributi falli qua sfruttando ContractType e quelli che implementano
 // in manager metodi CRUD + db tramite persistence
@@ -19,16 +16,17 @@ public class ContractContext {
 
     private int workingHours; 
 
-    public enum Type {
-        PERMANENT,
-        OCCASIONAL
-    }
+    private String type;
 
-    public ContractContext(LocalDate contractStartDate, float hourlyPay,
-                    int workingHours) {
+    private ContractType contractType;
+
+    public ContractContext(LocalDate contractStartDate, LocalDate contractEndDate, 
+    float hourlyPay, int workingHours, String type, ContractType contractType) {
         this.contractStartDate = contractStartDate;
         this.hourlyPay = hourlyPay;
         this.workingHours = workingHours;
+        this.type = type;
+        this.contractType = contractType;
     }
 
     public int getId() {
@@ -55,23 +53,33 @@ public class ContractContext {
         return workingHours;
     }
 
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public ContractType getContractType() {
+        return contractType;
+    }
+
     public void setWorkingHours(int workingHours) {
         this.workingHours = workingHours;
     }
 
     public float calculateSalary() {
-        return currentContract.calculateSalary(hourlyPay, workingHours);
+        return contractType.calculateSalary(hourlyPay, workingHours);
     }
 
-    // TODO: gestire eccezione
-    public void changeContractType(ContractType newType) throws UseCaseLogicException {
-        if (currentContract.getContractType() == newType.getContractType()) {
-            throw new UseCaseLogicException("Il contratto è già di questo tipo.");
-        }
-        switch (newType.getContractType()) {
-            case PERMANENT -> currentContract = new Permanent();
-            case OCCASIONAL -> currentContract = new Occasional();
+    /* 
+    public void changeContractType() {
+        switch (contractType.getContractType()) {
+            case PERMANENT -> contractType = new Occasional();
+            case OCCASIONAL -> contractType = new Permanent();
         }
     }
+    */
 
 }

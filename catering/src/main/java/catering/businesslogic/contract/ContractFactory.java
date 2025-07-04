@@ -1,23 +1,28 @@
 package catering.businesslogic.contract;
 
-import catering.businesslogic.vacation.Vacation;
+import java.sql.SQLException;
+import java.time.LocalDate;
+
+import catering.businesslogic.UseCaseLogicException;
 
 public interface ContractFactory {
 
-    public int createContract(ContractContext contract);
+    public int createOccasionalContract(LocalDate contractStartDate, LocalDate contractEndDate, 
+    float hourlyPay, int workingHours, String type) throws UseCaseLogicException, SQLException;
 
-    public ContractContext getContract(); // se viene preso dal DB ok, se restituisce oggetto allora metodo va dentro Contract
+    public int createPermanentContract(LocalDate contractStartDate, LocalDate contractEndDate, 
+    float hourlyPay, int workingHours, String type, int holidayBonusPercentage) throws UseCaseLogicException, SQLException;
 
-    public void modifyContract(ContractContext contract); // vedere se farlo per ogni singolo attributo
+    public ContractContext selectContract(int id); 
 
-    public void deleteContract(ContractContext contract);
+    public void modifyContract(ContractContext contract); 
 
-    public void addVacation(Vacation vacation);
+    public void deleteContract(int id) throws UseCaseLogicException, SQLException;
 
-    public void removeVacation();
+    public void addVacation(int idContract, int idVacation) throws UseCaseLogicException;
 
-    public void upgradeToPermanent(ContractContext contract);
+    public void removeVacation(int idVacation);
 
-    public void downgradeToOccasional(ContractContext contract); 
+    public void changeContractType(int id);
 
 }

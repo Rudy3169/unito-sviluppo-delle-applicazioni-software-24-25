@@ -27,8 +27,7 @@ public class ContractVacationService {
     public void createAndAddVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
         // TODO: gestire errori tipo transazioni
         int idVacation = vacationManager.createVacation(vacationStartDate, vacationEndDate);
-        // TODO: completare metodo
-        //contractManager.addVacation(idContract, idVacation);
+        contractManager.addVacation(idContract, idVacation);
     }
 
     public void changeVacationPeriod(int idContract, int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
@@ -37,11 +36,11 @@ public class ContractVacationService {
         //contractManager.changeGiorniRimanenti(idContract, idVacation);
     }
 
-    public void deleteAndRemoveVacation(int id) throws UseCaseLogicException {
+    public void deleteAndRemoveVacation(int idVacation) throws UseCaseLogicException {
         // gestire errori tipo transazioni
-        vacationManager.deleteVacation(id);
+        vacationManager.deleteVacation(idVacation);
         // TODO: completare metodo
-        contractManager.removeVacation();
+        contractManager.removeVacation(idVacation);
     }
 
 }

@@ -14,6 +14,8 @@ import catering.util.LogManager;
 
 public class VacationPersistence implements VacationEventReceiver{
 
+    // TODO: raggruppare tutte le notify
+
     // TODO: verificare durante eliminazione e creazione come si unisce al resto, se eliminare altro o se aggiungere ferie ad altro
 
     private static final Logger LOGGER = LogManager.getLogger(VacationPersistence.class);

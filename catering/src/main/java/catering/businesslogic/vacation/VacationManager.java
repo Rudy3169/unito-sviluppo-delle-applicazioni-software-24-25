@@ -1,6 +1,7 @@
 package catering.businesslogic.vacation;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
@@ -11,6 +12,8 @@ public class VacationManager implements VacationFactory{
 
     // TODO: fare un metodo per validation user
 
+    // TODO: passare alle notify solo attributi che servono
+
     private static final Logger LOGGER = LogManager.getLogger(VacationManager.class);
 
     // TODO: serve currentVacation?? forse serve sostituire tutti Vacation con currenVacation
@@ -18,6 +21,12 @@ public class VacationManager implements VacationFactory{
     private Vacation currentVacation;
 
     private ArrayList<VacationEventReceiver> eventReceivers;
+
+    public enum UpdateField {
+        START_DATE,
+        END_DATE,
+        BOTH_DATES
+    }
 
     // CONSTRUCTOR, SETTER AND GETTER
 
@@ -36,13 +45,12 @@ public class VacationManager implements VacationFactory{
         }*/
         validateVacationDates(vacationStartDate, vacationEndDate);
         currentVacation = new Vacation(vacationStartDate, vacationEndDate);
-        validateVacationDuration(currentVacation);
         notifyVacationCreated(currentVacation);
         return currentVacation.getId();     
     }
 
     // static??
-    public Vacation selectVacation(int id) throws UseCaseLogicException{ 
+    public Vacation selectVacation(int id) throws UseCaseLogicException { 
         LOGGER.info("Selecting a vacation");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
@@ -70,8 +78,6 @@ public class VacationManager implements VacationFactory{
             throw new UseCaseLogicException("message");
         }*/
         validateVacationDates(vacationStartDate, vacationEndDate);
-        Vacation tempVacation = new Vacation(vacationStartDate, vacationEndDate);
-        validateVacationDuration(tempVacation);
         currentVacation = new Vacation(vacationStartDate, vacationEndDate);
         notifyPeriodChanged(currentVacation);
         return currentVacation.getVacationDays();
@@ -85,8 +91,6 @@ public class VacationManager implements VacationFactory{
             throw new UseCaseLogicException("message");
         }*/
         validateVacationDates(starDate, currentVacation.getVacationEndDate());
-        Vacation tempVacation = new Vacation(starDate, currentVacation.getVacationEndDate());
-        validateVacationDuration(tempVacation);
         currentVacation.setVacationStartDate(starDate);
         currentVacation.setVacationDays(starDate, currentVacation.getVacationEndDate());
         notifyStartDateChanged(currentVacation);
@@ -100,8 +104,6 @@ public class VacationManager implements VacationFactory{
             throw new UseCaseLogicException("message");
         }*/
         validateVacationDates(currentVacation.getVacationStartDate(), endDate);
-        Vacation tempVacation = new Vacation(currentVacation.getVacationStartDate(), endDate);
-        validateVacationDuration(tempVacation);
         currentVacation.setVacationEndDate(endDate);
         currentVacation.setVacationDays(currentVacation.getVacationStartDate(), endDate);
         notifyEndDateChanged(currentVacation);
@@ -109,8 +111,8 @@ public class VacationManager implements VacationFactory{
     }
 
     public void deleteVacation(int id) throws UseCaseLogicException{
-        currentVacation = selectVacation(id);
         LOGGER.info("Deleting a vacation");
+        // TODO: verificare con affetedRows se esiste 
         notifyVacationDeleted(currentVacation);
     }
 
@@ -126,12 +128,9 @@ public class VacationManager implements VacationFactory{
         if (vacationEndDate.isBefore(vacationStartDate)) {
             throw new UseCaseLogicException("La data di fine della vacanza non può precedere la data di inizio.");
         }
-    }
-
-    public void validateVacationDuration(Vacation vacation) throws UseCaseLogicException {
-        if (vacation.getVacationDays() < 1 && vacation.getVacationDays() > 30) {
+        long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate) + 1;
+        if((int) daysBetween < 1 || (int) daysBetween > 1) 
             throw new UseCaseLogicException("La durata delle vacanza non è valida");
-        }
     }
 
     public void addEventReceiver(VacationEventReceiver receiver) {
@@ -148,21 +147,13 @@ public class VacationManager implements VacationFactory{
         }
     }
 
-    private void notifyPeriodChanged(Vacation vacation) {
+    private void notifyVacationUpdated(Vacation vacation, UpdateField field) {
         for (VacationEventReceiver receiver : eventReceivers) {
-            receiver.updateEndDateChanged(vacation);
-        }
-    }
-
-    private void notifyStartDateChanged(Vacation vacation) {
-        for (VacationEventReceiver receiver : eventReceivers) {
-            receiver.updateStartDateChanged(vacation);
-        }
-    }
-
-    private void notifyEndDateChanged(Vacation vacation) {
-        for (VacationEventReceiver receiver : eventReceivers) {
-            receiver.updateEndDateChanged(vacation);
+            switch(field) {
+                case START_DATE -> receiver.updateStartDateChanged(vacation);
+                case END_DATE -> receiver.updateEndDateChanged(vacation);
+                case BOTH_DATES -> receiver.updatePeriodChanged(vacation);
+            }
         }
     }
 

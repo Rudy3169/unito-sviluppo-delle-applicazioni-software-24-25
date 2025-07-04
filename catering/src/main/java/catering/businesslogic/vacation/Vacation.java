@@ -3,6 +3,7 @@ package catering.businesslogic.vacation;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+// TODO: vedere se togliere days dal db vacations, dato ridondante calcolabile
 public class Vacation {
 
     private int id;
