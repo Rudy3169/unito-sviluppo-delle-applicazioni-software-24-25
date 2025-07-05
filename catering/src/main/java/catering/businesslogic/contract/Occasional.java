@@ -4,26 +4,20 @@ import java.time.LocalDate;
 
 public class Occasional implements ContractType {
 
-    private LocalDate contractEndDate;
-
     public Occasional() {
 
     }
 
-    public void setContractEndDate(LocalDate contractEndDate) {
-        this.contractEndDate = contractEndDate;
-    }
-
-    public LocalDate getContractEndDate() {
-        return contractEndDate;
-    }
-
-    public float calculateSalary(float hourlyPay, int workingHours) {
+    public float calculateSalary(float hourlyPay, int workingHours, int holidayBonusPercentage) {
         return hourlyPay * workingHours;
     }
 
-    public boolean isContractExpired(LocalDate contractStartDate, LocalDate contractEndDate) {
+    public boolean isExpired(LocalDate contractStartDate, LocalDate contractEndDate) {
         return contractStartDate.isAfter(contractEndDate);
+    }
+
+    public String getType() {
+        return "OCCASIONAL";
     }
 
 }

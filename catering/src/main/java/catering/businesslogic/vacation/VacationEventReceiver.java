@@ -10,8 +10,8 @@ public interface VacationEventReceiver {
 
     public void updateEndDateChanged(Vacation vacation);
 
-    public void updateVacationDeleted(Vacation vacation);
+    public void updateVacationDeleted(int idVacation);
 
-    public Vacation findVacationById(int id);
+    public Vacation findVacationById(int idVacation);
 
 }

@@ -6,9 +6,10 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.user.User;
 import catering.util.LogManager;
 
-public class VacationManager implements VacationFactory{
+public class VacationManager implements VacationFactory {
 
     // TODO: fare un metodo per validation user
 
@@ -36,7 +37,7 @@ public class VacationManager implements VacationFactory{
 
     // CRUD METHODS
 
-    public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException{
+    public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) throws UseCaseLogicException{
         LOGGER.info("Creating new vacation with start date " + vacationStartDate 
         + " and end date " + vacationEndDate);
         // TODO: get current user and check if is owner as the below example
@@ -44,13 +45,13 @@ public class VacationManager implements VacationFactory{
             throw new UseCaseLogicException("message");
         }*/
         validateVacationDates(vacationStartDate, vacationEndDate);
-        currentVacation = new Vacation(vacationStartDate, vacationEndDate);
+        currentVacation = new Vacation(vacationStartDate, vacationEndDate, idContract);
         notifyVacationCreated(currentVacation);
         return currentVacation.getId();     
     }
 
     // static??
-    public Vacation selectVacation(int id) throws UseCaseLogicException { 
+    public Vacation selectVacation(int idVacation) throws UseCaseLogicException { 
         LOGGER.info("Selecting a vacation");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
@@ -59,61 +60,62 @@ public class VacationManager implements VacationFactory{
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
         VacationEventReceiver firstReceiver = eventReceivers.get(0);
-        return firstReceiver.findVacationById(id);
+        return firstReceiver.findVacationById(idVacation);
     } 
 
-    public int changeVacationPeriod(int id, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException{
+    public int changeVacationPeriod(int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
         if(vacationStartDate != null && vacationEndDate != null)
-            return changeDates(id, vacationStartDate, vacationEndDate);
+            return changeDates(idVacation, vacationStartDate, vacationEndDate);
         else if(vacationStartDate != null)
-            return changeStartDate(id, vacationStartDate);
-        return changeEndDate(id, vacationEndDate);
+            return changeStartDate(idVacation, vacationStartDate);
+        else if(vacationEndDate != null)
+            changeEndDate(idVacation, vacationEndDate);
+        throw new UseCaseLogicException("Date inserite entrambe null");
     } 
 
-    public int changeDates(int id, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
-        currentVacation = selectVacation(id);
+    public int changeDates(int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
+        validateVacationDates(vacationStartDate, vacationEndDate);
         LOGGER.info("Changing a vacation's period");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
         }*/
-        validateVacationDates(vacationStartDate, vacationEndDate);
-        currentVacation = new Vacation(vacationStartDate, vacationEndDate);
-        notifyPeriodChanged(currentVacation);
+        currentVacation = new Vacation(idVacation, vacationStartDate, vacationEndDate);
+        notifyVacationUpdated(currentVacation, UpdateField.BOTH_DATES);
         return currentVacation.getVacationDays();
     }
 
-    public int changeStartDate(int id, LocalDate starDate) throws UseCaseLogicException{
-        currentVacation = selectVacation(id);
+    public int changeStartDate(int idVacation, LocalDate starDate) throws UseCaseLogicException{
+        currentVacation = selectVacation(idVacation);
         LOGGER.info("Changing a vacation's start date");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
         }*/
-        validateVacationDates(starDate, currentVacation.getVacationEndDate());
-        currentVacation.setVacationStartDate(starDate);
-        currentVacation.setVacationDays(starDate, currentVacation.getVacationEndDate());
-        notifyStartDateChanged(currentVacation);
+        LocalDate endDate = currentVacation.getVacationEndDate();
+        validateVacationDates(starDate, endDate);
+        currentVacation = new Vacation(idVacation, starDate, endDate);
+        notifyVacationUpdated(currentVacation, UpdateField.START_DATE);
         return currentVacation.getVacationDays();
     }
 
-    public int changeEndDate(int id, LocalDate endDate) throws UseCaseLogicException{
+    public int changeEndDate(int idVacation, LocalDate endDate) throws UseCaseLogicException{
+        currentVacation = selectVacation(idVacation);
         LOGGER.info("Changing a vacation's end date");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
         }*/
-        validateVacationDates(currentVacation.getVacationStartDate(), endDate);
-        currentVacation.setVacationEndDate(endDate);
-        currentVacation.setVacationDays(currentVacation.getVacationStartDate(), endDate);
-        notifyEndDateChanged(currentVacation);
+        LocalDate starDate = currentVacation.getVacationStartDate();
+        validateVacationDates(starDate, endDate);
+        currentVacation = new Vacation(idVacation, starDate, endDate);
+        notifyVacationUpdated(currentVacation, UpdateField.END_DATE);
         return currentVacation.getVacationDays();
     }
 
-    public void deleteVacation(int id) throws UseCaseLogicException{
-        LOGGER.info("Deleting a vacation");
-        // TODO: verificare con affetedRows se esiste 
-        notifyVacationDeleted(currentVacation);
+    public void deleteVacation(int idVacation) throws UseCaseLogicException {
+        LOGGER.info("Deleting a vacation"); 
+        notifyVacationDeleted(idVacation);
     }
 
     // LOGICA DI VALIDAZIONE
@@ -157,9 +159,9 @@ public class VacationManager implements VacationFactory{
         }
     }
 
-    private void notifyVacationDeleted(Vacation vacation) {
+    private void notifyVacationDeleted(int idVacation) {
         for (VacationEventReceiver receiver : eventReceivers) {
-            receiver.updateVacationDeleted(vacation);
+            receiver.updateVacationDeleted(idVacation);
         }
     }
 

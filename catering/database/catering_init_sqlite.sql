@@ -193,24 +193,31 @@ CREATE TABLE
     );
 
 CREATE TABLE 
-    `Vacations` (
-        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-        `start_date` DATE NOT NULL,
-        `end_date` DATE NOT NULL,
-        'days' INTEGER NOT NULL
-    );
-
-CREATE TABLE 
     `Contracts` (
         `id` INTEGER PRIMARY KEY AUTOINCREMENT,
         `start_date` DATE NOT NULL,
         `end_date` DATE NOT NULL,
         `hourly_pay` DECIMAL(4,2) NOT NULL,
         `working_hours` INTEGER NOT NULL,
-        `holiday_bonus_percentage` INTEGER, 
-        `type` VARCHAR(10) NOT NULL,
-        CHECK (type IN ('Occasional', 'Permanent')),
-        FOREIGN KEY (`vacation_id`) REFERENCES `Vacations` (`id`)
+        `type` VARCHAR(10) NOT NULL CHECK (type IN ('OCCASIONAL', 'PERMANENT')),
+        `holidayBonusPercentage` INTEGER DEFAULT 0,
+        `totalVacationDays` INTEGER DEFAULT 0
+        CHECK (
+            (type = 'OCCASIONAL' AND holidayBonusPercentage = 0 AND totalVacationDays = 0)
+            OR
+            (type = 'PERMANENT')
+        )
+    );  
+ 
+-- //TODO: n ferie per contratto
+CREATE TABLE 
+    `Vacations` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `start_date` DATE NOT NULL,
+        `end_date` DATE NOT NULL,
+        'days' INTEGER NOT NULL,
+        `contract_id` INTEGER NOT NULL,
+        FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
     );
 
 CREATE TABLE 
@@ -221,10 +228,11 @@ CREATE TABLE
         `email` VARCHAR(50) NOT NULL,
         `address` VARCHAR(50),
         `tax_id_code` VARCHAR(20),
+        `contract_id` INTEGER NOT NULL,
         FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
     );
 
-    -- // TODO check below from here
+    -- TODO check below from here
 
 -- Clean up existing data
 DELETE FROM RecipePreparations

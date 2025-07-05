@@ -14,16 +14,26 @@ public class Vacation {
 
     private int vacationDays;
 
-    public Vacation(LocalDate vacationStartDate, LocalDate vacationEndDate) {
+    private int idContract;
+
+    public Vacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) {
+        this.vacationStartDate = vacationStartDate;
+        this.vacationEndDate = vacationEndDate;
+        vacationDays = calculateVacationDays();
+        this.idContract = idContract;
+    }
+
+    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate) {
+        this.id = id;
         this.vacationStartDate = vacationStartDate;
         this.vacationEndDate = vacationEndDate;
         vacationDays = calculateVacationDays();
     }
 
-    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate, int vacationDays) {
+    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate, int vacationDays, int idContract) {
         this.vacationStartDate = vacationStartDate;
         this.vacationEndDate = vacationEndDate;
-        vacationDays = calculateVacationDays();
+        this.vacationDays = vacationDays;
     }
 
     private int calculateVacationDays() {
@@ -58,6 +68,10 @@ public class Vacation {
     public void setVacationDays(LocalDate vacationStartDate, LocalDate vacationEndDate) {
         long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate);
         vacationDays = (int) daysBetween + 1;
+    }
+
+    public int getIdContract() {
+        return idContract;
     }
 
 }

@@ -8,21 +8,19 @@ import catering.businesslogic.UseCaseLogicException;
 public interface ContractFactory {
 
     public int createOccasionalContract(LocalDate contractStartDate, LocalDate contractEndDate, 
-    float hourlyPay, int workingHours, String type) throws UseCaseLogicException, SQLException;
+    float hourlyPay, int workingHours) throws UseCaseLogicException;
 
     public int createPermanentContract(LocalDate contractStartDate, LocalDate contractEndDate, 
-    float hourlyPay, int workingHours, String type, int holidayBonusPercentage) throws UseCaseLogicException, SQLException;
+    float hourlyPay, int workingHours) throws UseCaseLogicException;
 
-    public ContractContext selectContract(int id); 
+    public ContractContext selectContract(int idContract); 
+
+    public String selectContractType(int idContract); 
 
     public void modifyContract(ContractContext contract); 
 
-    public void deleteContract(int id) throws UseCaseLogicException, SQLException;
+    public void upgradeToPermanent(int idContract) throws UseCaseLogicException;
 
-    public void addVacation(int idContract, int idVacation) throws UseCaseLogicException;
-
-    public void removeVacation(int idVacation);
-
-    public void changeContractType(int id);
+    public void deleteContract(int idContract) throws UseCaseLogicException;
 
 }

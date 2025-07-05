@@ -1,8 +1,10 @@
 package catering.service;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 
 import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.contract.ContractContext;
 import catering.businesslogic.contract.ContractFactory;
 import catering.businesslogic.vacation.VacationFactory;
 
@@ -24,23 +26,27 @@ public class ContractVacationService {
         }
      */
 
-    public void createAndAddVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
+    public void createVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
         // TODO: gestire errori tipo transazioni
-        int idVacation = vacationManager.createVacation(vacationStartDate, vacationEndDate);
-        contractManager.addVacation(idContract, idVacation);
+        String type = contractManager.selectContractType(idContract);
+        if(type == null || type != "PERMANENTE")
+            throw new UseCaseLogicException("Il contratto non esiste o può avere ferie pk occasionale");
+        vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
     }
 
-    public void changeVacationPeriod(int idContract, int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
+    public void changeVacationStartDate(int idVacation, LocalDate vacationStartDate) throws UseCaseLogicException {
+        changeVacationPeriod(idVacation, vacationStartDate, null);
+    }
+
+    public void changeVacationEndDate(int idVacation, LocalDate vacationEndDate) throws UseCaseLogicException {
+        changeVacationPeriod(idVacation, null, vacationEndDate);
+    }
+
+    public void changeVacationPeriod(int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
+        // TODO: vedere prima se ha giorni disponibili
         int vacationDays = vacationManager.changeVacationPeriod(idVacation, vacationStartDate, vacationEndDate);
         // TODO: completare metodo
-        //contractManager.changeGiorniRimanenti(idContract, idVacation);
-    }
-
-    public void deleteAndRemoveVacation(int idVacation) throws UseCaseLogicException {
-        // gestire errori tipo transazioni
-        vacationManager.deleteVacation(idVacation);
-        // TODO: completare metodo
-        contractManager.removeVacation(idVacation);
+        //contractManager.changeGiorniRimanenti(idVacation, vacationDays);
     }
 
 }
