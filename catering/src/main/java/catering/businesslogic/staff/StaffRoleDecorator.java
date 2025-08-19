@@ -9,25 +9,8 @@ public abstract class StaffRoleDecorator implements StaffMember{
     // sviluppa tutti i metodi interfaccia richiamando basestaffmember 
     // e aggiungendo a quello che lui aveva già fatto delle funzionalità
 
-    public String getName() {
-        return staffMember.getName();
+    public void whoIs() {
+        staffMember.whoIs();
     }
-
-    public boolean hasContract() {
-        return staffMember.hasContract();
-    }
-
-    public void addRole(Role role) {
-        staffMember.addRole(role);
-    }
-
-    public void removeRole(Role role) {
-        staffMember.removeRole(role);
-    }
-
-    public boolean hasRole(Role role) {
-        return staffMember.hasRole(role);
-    }
-
 
 }

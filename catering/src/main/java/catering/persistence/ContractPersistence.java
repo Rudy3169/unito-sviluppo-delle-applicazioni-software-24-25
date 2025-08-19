@@ -1,55 +1,208 @@
 package catering.persistence;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.contract.ContractContext;
 import catering.businesslogic.contract.ContractEventReceiver;
 import catering.businesslogic.contract.ContractType;
 import catering.businesslogic.contract.Occasional;
 import catering.businesslogic.contract.Permanent;
+import catering.util.DateUtils;
+import catering.util.LogManager;
 
-public class ContractPersistence implements ContractEventReceiver{
+public class ContractPersistence implements ContractEventReceiver {
+
+    private static final Logger LOGGER = LogManager.getLogger(ContractPersistence.class);
+
+    private int id;
+
+    private int affectedRows;
 
     public void updateContractCreated(ContractContext contract) {
-
+        try {
+            String query = "INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, type) VALUES (?, ?, ?, ?, ?);";
+            LocalDate startDate = contract.getContractStartDate();
+            LocalDate endDate = contract.getContractEndDate();
+            float hourlyPay = contract.getHourlyPay();
+            int workingHours = contract.getWorkingHours();
+            String type = contract.getType();
+            affectedRows = PersistenceManager.executeUpdate(query, startDate, endDate, hourlyPay, workingHours, type);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Errore nel creare ferie con id: " + id);
+            // Get the ID of the newly inserted event
+            id = PersistenceManager.getLastId();
+            contract.setId(id);
+            LOGGER.info("Saved contract (ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error saving contract to DB", e);
+            throw new PersistenceException("Could not persist contract", e);
+        } 
     }
 
-    public void updateOccasionalCreated() {
-
+    public void updateStartDateChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET start_date = ? WHERE id = ?";
+            LocalDate startDate = contract.getContractStartDate();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, startDate, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public void updatePermanentCreated() {
-
+    public void updateEndDateChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET end_date = ? WHERE id = ?";
+            LocalDate endDate = contract.getContractEndDate();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, endDate, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's end date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's end date on DB", e);
+            throw new PersistenceException("Could not persist contract's end date", e);
+        }
     }
 
-    public void updateContractDeleted(ContractContext contract) {
-        
+    public void updateHourlyPayChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET hourly_pay = ? WHERE id = ?";
+            float hourly_pay = contract.getHourlyPay();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, hourly_pay, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public void updateOccasionalDeleted() {
-        
+    public void updateWorkingHoursChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET working_hours = ? WHERE id = ?";
+            int working_hours = contract.getWorkingHours();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, working_hours, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public void updatePermanentDeleted() {
-        
+    public void updateBonusChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET bonus = ? WHERE id = ?";
+            float bonus = contract.getBonus();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, bonus, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public ContractContext findContractById(int id) {
-        return null;
+    public void updateTotalVacationDaysChanged(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET total_vacation_days = ? WHERE id = ?";
+            int totalVacationDays = ((Permanent)contract.getContractType()).getTotalVacationDays();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, totalVacationDays, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public Occasional findOccasionalById(int id) {
-        return null;
+    public void updateContractUpgraded(ContractContext contract) {
+        try {
+            String query = "UPDATE Contracts SET type = ? WHERE id = ?";
+            String type = contract.getType();
+            int id = contract.getId();
+            affectedRows = PersistenceManager.executeUpdate(query, type, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
+            LOGGER.info("Updated contract's start date ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
+            throw new PersistenceException("Could not persist contract's start date", e);
+        }
     }
 
-    public Permanent findPermanentById(int id) {
-        return null;
+    public void updateContractDeleted(int idContract) {
+        try {
+            String query = "DELETE FROM Contracts WHERE id = ?";
+            affectedRows = PersistenceManager.executeUpdate(query, idContract);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + idContract);
+            LOGGER.info("Deleted vacation");
+        } catch(Exception e) {
+            LOGGER.log(Level.SEVERE, "Error deleting contract from DB", e);
+            throw new PersistenceException("Could not delete contract", e);
+        }
     }
 
-    public Permanent findPermanentByVacation(int id) {
-        return null;
-    }
-
-    public void updateVacationAdded(int id) { 
-
+    public ContractContext findContractById(int idContract) {
+        try{
+            String query = "SELECT * FROM Contracts WHERE id = ?";
+            final ContractContext[] contractHolder = new ContractContext[1];
+            final boolean[] contractFound = new boolean[1];
+            PersistenceManager.executeQuery(query, new ResultHandler() {
+                @Override
+                public void handle(ResultSet rs) throws SQLException {
+                    contractFound[0] = true;
+                    int id = rs.getInt("id");
+                    Date startDateRaw = DateUtils.getDateFromResultSet(rs, "start_date");
+                    Date endDateRaw = DateUtils.getDateFromResultSet(rs, "end_date");
+                    LocalDate startDate = startDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    LocalDate endDate = endDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    float hourlyPay = rs.getFloat("hourly_pay");
+                    int workingHours = rs.getInt("working_hours");
+                    int bonus = rs.getInt("bonus");
+                    String type = rs.getString("type");
+                    int totalVacationDays = rs.getInt("total_vacation_days");
+                    ContractType contractType = null;
+                    switch (type) {
+                        case "OCCASIONAL" -> contractType = new Occasional();
+                        case "PERMANENT" -> contractType = new Permanent(totalVacationDays);
+                    }
+                    int idStaffMember = rs.getInt("staff_member_id");
+                    ContractContext contract = new ContractContext(
+                        id, startDate, endDate, hourlyPay, workingHours, bonus, contractType, idStaffMember
+                    );
+                    contractHolder[0] = contract;
+                }
+            }, id);
+            LOGGER.info("Selected contract");
+            if (!contractFound[0]) 
+                return null;
+            return contractHolder[0];
+        } catch(Exception e) {
+            LOGGER.log(Level.SEVERE, "Error selecting a contract from DB", e);
+            throw new PersistenceException("Could not retrieve vacation", e);
+        }
     }
 
 }

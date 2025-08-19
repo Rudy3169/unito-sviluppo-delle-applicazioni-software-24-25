@@ -14,4 +14,10 @@ public class Organizer extends StaffRoleDecorator implements User2{
     // i metodi a cui vuoi aggiungere funzionalità fai override + super
     // puoi aggiungere nuovi metodi personali
 
+
+    public void whoIs() {
+        super.whoIs();
+        System.out.println(" and I'm an organizer");
+    }
+
 }

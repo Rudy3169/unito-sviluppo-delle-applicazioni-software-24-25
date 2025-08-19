@@ -8,8 +8,8 @@ public class Occasional implements ContractType {
 
     }
 
-    public float calculateSalary(float hourlyPay, int workingHours, int holidayBonusPercentage) {
-        return hourlyPay * workingHours;
+    public float calculateBonus(int percentageExtra, float salary) {
+        return salary * (percentageExtra / 100);
     }
 
     public boolean isExpired(LocalDate contractStartDate, LocalDate contractEndDate) {

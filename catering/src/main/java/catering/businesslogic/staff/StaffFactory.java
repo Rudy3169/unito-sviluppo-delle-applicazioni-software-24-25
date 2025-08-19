@@ -1,19 +1,23 @@
 package catering.businesslogic.staff;
 
-import catering.businesslogic.contract.ContractContext;
+import catering.businesslogic.UseCaseLogicException;
 
 public interface StaffFactory {
 
-    public StaffMember createStaffMember(StaffMember staffMember);
+    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException;
 
-    public StaffMember getStaffMember(); // se viene preso dal DB ok, se restituisce oggetto allora metodo va dentro StaffMember
+    public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException;
 
-    public StaffMember modifyStaffMember(StaffMember staffMember); // vedere se farlo per ogni singolo attributo
+    public StaffMember selectStaffMember(int idStaffMember) throws UseCaseLogicException; 
 
-    public void deleteStaffMember(StaffMember staffMember);
+    public void modifyStaffMemberName(int idStaffMember, String name) throws UseCaseLogicException;
 
-    public void addContract(ContractContext contract);
+    public void modifyStaffMemberPhoneNumber(int idStaffMember, String phoneNumber) throws UseCaseLogicException;
 
-    public void removeContract();
+    public void modifyStaffMemberAddress(int idStaffMember, String address) throws UseCaseLogicException;
+
+    public void modifyStaffMembertaxIdCode(int idStaffMember, String taxIdCode) throws UseCaseLogicException;
+
+    public void deleteStaffMember(int idStaffMember) throws UseCaseLogicException;
 
 }

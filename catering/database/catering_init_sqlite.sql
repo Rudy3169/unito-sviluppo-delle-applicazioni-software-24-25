@@ -193,46 +193,43 @@ CREATE TABLE
     );
 
 CREATE TABLE 
-    `Contracts` (
-        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-        `start_date` DATE NOT NULL,
-        `end_date` DATE NOT NULL,
-        `hourly_pay` DECIMAL(4,2) NOT NULL,
-        `working_hours` INTEGER NOT NULL,
-        `type` VARCHAR(10) NOT NULL CHECK (type IN ('OCCASIONAL', 'PERMANENT')),
-        `holidayBonusPercentage` INTEGER DEFAULT 0,
-        `totalVacationDays` INTEGER DEFAULT 0
-        CHECK (
-            (type = 'OCCASIONAL' AND holidayBonusPercentage = 0 AND totalVacationDays = 0)
-            OR
-            (type = 'PERMANENT')
-        )
-    );  
- 
--- //TODO: n ferie per contratto
-CREATE TABLE 
-    `Vacations` (
-        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-        `start_date` DATE NOT NULL,
-        `end_date` DATE NOT NULL,
-        'days' INTEGER NOT NULL,
-        `contract_id` INTEGER NOT NULL,
-        FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
-    );
-
-CREATE TABLE 
     `StaffMembers` (
         `id` INTEGER PRIMARY KEY AUTOINCREMENT,
         `name` VARCHAR(50) NOT NULL,
         `phone_number` VARCHAR(20) NOT NULL,
         `email` VARCHAR(50) NOT NULL,
         `address` VARCHAR(50),
-        `tax_id_code` VARCHAR(20),
+        `tax_id_code` VARCHAR(20)
+    );
+
+CREATE TABLE 
+    `Contracts` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `start_date` DATE NOT NULL,
+        `end_date` DATE NOT NULL,
+        `hourly_pay` DECIMAL(4,2) NOT NULL,
+        `working_hours` INTEGER NOT NULL,
+        `bonus` DECIMAL(6,2) DEFAULT 0,
+        `type` VARCHAR(10) NOT NULL CHECK (type IN ('OCCASIONAL', 'PERMANENT')),
+        `total_vacation_days` INTEGER DEFAULT 0
+        CHECK (
+            (type = 'OCCASIONAL' AND total_vacation_days = 0)
+            OR
+            (type = 'PERMANENT')
+        ),
+        `staff_member_id` INTEGER NOT NULL UNIQUE,
+        FOREIGN KEY (`staff_member_id`) REFERENCES `StaffMembers` (`id`)
+    );  
+ 
+CREATE TABLE 
+    `Vacations` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
+        `start_date` DATE NOT NULL,
+        `end_date` DATE NOT NULL,
+        `state` DEFAULT DEFAULT 'PENDING' CHECK (state IN ('ACCEPTED', 'PENDING', 'REJECTED')),
         `contract_id` INTEGER NOT NULL,
         FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
     );
-
-    -- TODO check below from here
 
 -- Clean up existing data
 DELETE FROM RecipePreparations

@@ -1,11 +1,12 @@
 package catering.service;
 
-import java.sql.SQLException;
 import java.time.LocalDate;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.contract.ContractContext;
 import catering.businesslogic.contract.ContractFactory;
+import catering.businesslogic.contract.Permanent;
+import catering.businesslogic.vacation.Vacation;
 import catering.businesslogic.vacation.VacationFactory;
 
 public class ContractVacationService {
@@ -13,6 +14,15 @@ public class ContractVacationService {
     private VacationFactory vacationManager;
 
     private ContractFactory contractManager;
+
+    private ContractContext currentContract;
+
+    private Vacation currentVacation;
+
+    public enum ApprovalType {
+        ACCEPTED,
+        REJECTED
+    }
 
     // TODO: gestire eccezioni nel metodo che chiama questi (test)
     /*
@@ -27,26 +37,40 @@ public class ContractVacationService {
      */
 
     public void createVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
-        // TODO: gestire errori tipo transazioni
-        String type = contractManager.selectContractType(idContract);
-        if(type == null || type != "PERMANENTE")
-            throw new UseCaseLogicException("Il contratto non esiste o può avere ferie pk occasionale");
-        vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
+        Validation.validateDates(vacationStartDate, vacationEndDate);
+
+        currentContract = contractManager.selectContract(idContract);
+
+        if (currentContract.getContractType() instanceof Permanent) {
+            vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
+        } else 
+            throw new IllegalArgumentException("Il contratto non può avere ferie pk occasionale");
     }
 
-    public void changeVacationStartDate(int idVacation, LocalDate vacationStartDate) throws UseCaseLogicException {
-        changeVacationPeriod(idVacation, vacationStartDate, null);
+    public void acceptVacation(int idVacation, int idContract) throws UseCaseLogicException {
+        currentContract = contractManager.selectContract(idContract);
+        int totalVacationDays;
+        if (currentContract.getContractType() instanceof Permanent permanent) {
+            totalVacationDays = permanent.getTotalVacationDays();
+        } else 
+            throw new IllegalArgumentException("Il contratto non è permanente");
+
+        currentVacation = vacationManager.selectVacation(idVacation);
+        LocalDate vacationStartDate = currentVacation.getVacationStartDate();
+        LocalDate vacationEndDate = currentVacation.getVacationEndDate();
+        
+        Validation.validateVacation(vacationStartDate, vacationEndDate, totalVacationDays);
+        vacationManager.approvalVacation(idVacation, ApprovalType.ACCEPTED);
+        contractManager.modifyContractTotalVacationDays(idContract, idVacation);
     }
 
-    public void changeVacationEndDate(int idVacation, LocalDate vacationEndDate) throws UseCaseLogicException {
-        changeVacationPeriod(idVacation, null, vacationEndDate);
+    public void rejectVacation(int idVacation) throws UseCaseLogicException {
+        vacationManager.approvalVacation(idVacation, ApprovalType.REJECTED);
     }
 
-    public void changeVacationPeriod(int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
-        // TODO: vedere prima se ha giorni disponibili
-        int vacationDays = vacationManager.changeVacationPeriod(idVacation, vacationStartDate, vacationEndDate);
-        // TODO: completare metodo
-        //contractManager.changeGiorniRimanenti(idVacation, vacationDays);
+    public boolean hasVacation(int idContract) throws UseCaseLogicException {
+        contractManager.selectContract(idContract);
+        return vacationManager.hasVacations(idContract);
     }
 
 }

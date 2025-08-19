@@ -1,25 +1,29 @@
 package catering.businesslogic.contract;
 
-import java.sql.SQLException;
 import java.time.LocalDate;
 
 import catering.businesslogic.UseCaseLogicException;
 
 public interface ContractFactory {
 
-    public int createOccasionalContract(LocalDate contractStartDate, LocalDate contractEndDate, 
-    float hourlyPay, int workingHours) throws UseCaseLogicException;
+    public int createContract(
+        LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
+        int workingHours, ContractType contractType, int idStaffMember
+    ) throws UseCaseLogicException;
 
-    public int createPermanentContract(LocalDate contractStartDate, LocalDate contractEndDate, 
-    float hourlyPay, int workingHours) throws UseCaseLogicException;
+    public ContractContext selectContract(int idContract) throws UseCaseLogicException; 
 
-    public ContractContext selectContract(int idContract); 
+    public void modifyContractStartDate(int idContract, LocalDate contractStartDate) throws UseCaseLogicException;
 
-    public String selectContractType(int idContract); 
+    public void modifyContractEndDate(int idContract, LocalDate contractEndDate) throws UseCaseLogicException;
 
-    public void modifyContract(ContractContext contract); 
+    public void modifyContractHourlyPay(int idContract, float hourlyPay) throws UseCaseLogicException;
 
-    public void upgradeToPermanent(int idContract) throws UseCaseLogicException;
+    public void modifyContractWorkingHours(int idContract, int workingHours) throws UseCaseLogicException;
+
+    public void modifyContractBonus(int idContract, int percentageExtra) throws UseCaseLogicException;
+
+    public void modifyContractTotalVacationDays(int idContract, int totalVacationDays) throws UseCaseLogicException;
 
     public void deleteContract(int idContract) throws UseCaseLogicException;
 

@@ -3,6 +3,7 @@ package catering.businesslogic.vacation;
 import java.time.LocalDate;
 
 import catering.businesslogic.UseCaseLogicException;
+import catering.service.ContractVacationService.ApprovalType;
 
 public interface VacationFactory {
 
@@ -10,7 +11,13 @@ public interface VacationFactory {
 
     public Vacation selectVacation(int idVacation) throws UseCaseLogicException; 
 
-    public int changeVacationPeriod(int idVacation, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException; 
+    public void modifyVacationStartDate(int idVacation, LocalDate vacationStartDate) throws UseCaseLogicException;
+
+    public void modifyVacationEndDate(int idVacation, LocalDate vacationEndDate) throws UseCaseLogicException;
+
+    public void approvalVacation(int idVacation, ApprovalType ApprovalType) throws UseCaseLogicException;
+
+    public boolean hasVacations(int idContract);
 
     public void deleteVacation(int idVacation) throws UseCaseLogicException;
 

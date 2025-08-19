@@ -8,4 +8,9 @@ public class ServiceStaff extends StaffRoleDecorator{
     // i metodi a cui vuoi aggiungere funzionalità fai override + super
     // puoi aggiungere nuovi metodi personali
 
+    public void whoIs() {
+        super.whoIs();
+        System.out.println(" and I'm a service staff");
+    }
+
 }

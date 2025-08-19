@@ -3,7 +3,6 @@ package catering.businesslogic.vacation;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-// TODO: vedere se togliere days dal db vacations, dato ridondante calcolabile
 public class Vacation {
 
     private int id;
@@ -14,6 +13,8 @@ public class Vacation {
 
     private int vacationDays;
 
+    private String state;
+
     private int idContract;
 
     public Vacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) {
@@ -23,17 +24,13 @@ public class Vacation {
         this.idContract = idContract;
     }
 
-    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate) {
+    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate, String state, int idContract) {
         this.id = id;
         this.vacationStartDate = vacationStartDate;
         this.vacationEndDate = vacationEndDate;
         vacationDays = calculateVacationDays();
-    }
-
-    public Vacation(int id, LocalDate vacationStartDate, LocalDate vacationEndDate, int vacationDays, int idContract) {
-        this.vacationStartDate = vacationStartDate;
-        this.vacationEndDate = vacationEndDate;
-        this.vacationDays = vacationDays;
+        this.state = state;
+        this.idContract = idContract;
     }
 
     private int calculateVacationDays() {
@@ -43,6 +40,10 @@ public class Vacation {
 
     public int getId() {
         return this.id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public LocalDate getVacationStartDate() {
@@ -65,9 +66,12 @@ public class Vacation {
         return this.vacationDays;
     }
 
-    public void setVacationDays(LocalDate vacationStartDate, LocalDate vacationEndDate) {
-        long daysBetween = ChronoUnit.DAYS.between(vacationStartDate, vacationEndDate);
-        vacationDays = (int) daysBetween + 1;
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
     }
 
     public int getIdContract() {

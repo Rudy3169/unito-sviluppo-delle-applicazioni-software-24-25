@@ -18,26 +18,40 @@ public class ContractContext {
 
     private int workingHours;
 
-    private String type;
+    private float bonus = 0;
 
-    private int holidayBonusPercentage = 0; 
-
-    private int totalVacationDays = 0;
+    private int idStaffMember;
 
     private ContractType contractType;
 
     public ContractContext(LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
-    int workingHours, ContractType contractType) {
+    int workingHours, ContractType contractType, int idStaffMember) {
         this.contractStartDate = contractStartDate;
         this.contractEndDate = contractEndDate;
         this.hourlyPay = hourlyPay;
         this.workingHours = workingHours;
         this.contractType = contractType;
-        type = getType();
+        this.idStaffMember = idStaffMember;
+    }
+
+    public ContractContext(int id, LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
+    int workingHours, float bonus, ContractType contractType, int idStaffMember) {
+        this.id = id;
+        this.contractStartDate = contractStartDate;
+        this.contractEndDate = contractEndDate;
+        this.hourlyPay = hourlyPay;
+        this.workingHours = workingHours;
+        this.bonus = bonus;
+        this.contractType = contractType;
+        this.idStaffMember = idStaffMember;
     }
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public LocalDate getContractStartDate() {
@@ -72,41 +86,42 @@ public class ContractContext {
         this.workingHours = workingHours;
     }
 
-    public int getHolidayBonusPercentage() {
-        return holidayBonusPercentage;
+    public float getBonus() {
+        return bonus;
     }
 
-    public void setHolidayBonusPercentage(int holidayBonusPercentage) {
-        this.holidayBonusPercentage = holidayBonusPercentage;
+    public ContractType getContractType() {
+        return contractType;
     }
 
-    public int getTotalVacationDays() {
-        return totalVacationDays;
+    public void setContractType(ContractType contractType) {
+        this.contractType = contractType;
     }
 
-    public void setTotalVacationDays(int totalVacationDays) {
-        this.totalVacationDays = totalVacationDays;
-    }
-
-    public String getType() {
-        return contractType.getType();
+    public int getIdStaffMember() {
+        return idStaffMember;
     }
 
     public float calculateSalary() {
-        return contractType.calculateSalary(hourlyPay, workingHours, holidayBonusPercentage);
+        return hourlyPay * workingHours + bonus;
+    }
+
+    public void calculateBonus(int percentageExtra, float salary) {
+        bonus = contractType.calculateBonus(percentageExtra, salary);
     }
 
     public boolean isExpired() {
         return contractType.isExpired(contractStartDate, contractEndDate);
     }
 
-    /* 
-    public void changeContractType() {
-        switch (contractType.getContractType()) {
-            case PERMANENT -> contractType = new Occasional();
-            case OCCASIONAL -> contractType = new Permanent();
-        }
+    public String getType() {
+        return contractType.getType();
     }
-    */
+
+    // metodi non richiesti, ma citati per motivare pattern strategy
+
+    // calculateTFR()
+    // getNoticePeriodDays()
+    // canBeRenewed()
 
 }

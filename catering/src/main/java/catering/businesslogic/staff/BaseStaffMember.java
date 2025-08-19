@@ -1,7 +1,5 @@
 package catering.businesslogic.staff;
 
-import catering.businesslogic.contract.ContractContext;
-
 public class BaseStaffMember implements StaffMember{
 
     // contiene tutti gli attributi comuni
@@ -19,26 +17,89 @@ public class BaseStaffMember implements StaffMember{
 
     private String taxIdCode;
 
-    private ContractContext contract;
+    public BaseStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) {
+        this.name = name;
+        this.phoneNumber = phoneNumber;
+        this.email = email;
+        this.address = address;
+        this.taxIdCode = taxIdCode;
+    }
+
+    public BaseStaffMember(int id, String name, String phoneNumber, String email, String address, String taxIdCode) {
+        this.id = id;
+        this.name = name;
+        this.phoneNumber = phoneNumber;
+        this.email = email;
+        this.address = address;
+        this.taxIdCode = taxIdCode;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
 
     public String getName() {
         return name;
     }
 
-    public boolean hasContract() {
-        return contract != null;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void addRole(Role role) {
-        
+    public String getPhoneNumber() {
+        return phoneNumber;
     }
 
-    public void removeRole(Role role) {
-
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getTaxIdCode() {
+        return taxIdCode;
+    }
+
+    public void setTaxIdCode(String taxIdCode) {
+        this.taxIdCode = taxIdCode;
+    }
+
+    public void whoIs() {
+        displayInfo();
+    }
+
+    public void displayInfo() {
+        String info = "I am " + getName();
+        if (address != null && taxIdCode != null)
+            info = info + ", my profile is complete";
+        info = info + ", my profile isn't complete";
+    }
+
+    /*
 
     public boolean hasRole(Role role) {
         return false;
     }
+        
+    hascontract
+    */
 
 }

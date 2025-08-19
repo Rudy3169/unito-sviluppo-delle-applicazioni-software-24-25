@@ -1,36 +1,136 @@
 package catering.businesslogic.staff;
 
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
-import catering.businesslogic.contract.ContractContext;
+import catering.businesslogic.UseCaseLogicException;
+import catering.util.LogManager;
 
 public class StaffManager implements StaffFactory{
 
+    private static final Logger LOGGER = LogManager.getLogger(StaffManager.class);
+
+    private StaffMember currentStaffMember;
+
     private ArrayList<StaffMemberEventReceiver> eventReceivers;
 
-    public StaffMember createStaffMember(StaffMember staffMember) {
-        notifyStaffMemberCreated(staffMember);
-        return null;
+    public enum StaffMemberUpdatedField {
+        NAME,
+        PHONE_NUMBER,
+        EMAIL,
+        ADDRESS,
+        TAX_ID_CODE
     }
 
-    public StaffMember getStaffMember() { // se viene preso dal DB ok, se restituisce oggetto allora metodo va dentro StaffMember
-        return null;
-    } 
-
-    public StaffMember modifyStaffMember(StaffMember staffMember) { // vedere se farlo per ogni singolo attributo
-        return null;
-    } 
-
-    public void deleteStaffMember(StaffMember staffMember) {
-        notifyStaffMemberDeleted(staffMember);
+    public StaffManager() throws Exception {
+        eventReceivers = new ArrayList<>();
     }
 
-    public void addContract(ContractContext contract) {
-
+    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException {
+        currentStaffMember = new BaseStaffMember(name, phoneNumber, email, address, taxIdCode);
+        notifyStaffMemberCreated(currentStaffMember);
+        return ((BaseStaffMember)currentStaffMember).getId();
     }
 
-    public void removeContract() {
+    public StaffMember selectStaffMember(int idStaffMember) throws UseCaseLogicException {
+        if (eventReceivers.isEmpty())
+            throw new IllegalStateException("No event receiver configured yet");
+        StaffMemberEventReceiver firstReceiver = eventReceivers.get(0);
+        currentStaffMember = firstReceiver.findStaffMemberById(idStaffMember);
+        if (currentStaffMember == null)
+            throw new IllegalStateException("No staff member found");
+        return currentStaffMember;
+    }
 
+    public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException {
+        currentStaffMember = selectStaffMember(idStaffMember);
+        if (((BaseStaffMember) currentStaffMember).getAddress() != null)
+            throw new UseCaseLogicException("Esiste già un indirizzo");
+        if (((BaseStaffMember) currentStaffMember).getTaxIdCode() != null)
+            throw new UseCaseLogicException("Esiste già un codice fiscale");
+        ((BaseStaffMember) currentStaffMember).setAddress(address);
+        ((BaseStaffMember) currentStaffMember).setTaxIdCode(taxIdCode);
+        notifyStaffMemberCompleted(currentStaffMember);
+    }
+
+    public void modifyStaffMemberName(int idStaffMember, String name) throws UseCaseLogicException {
+        modifyStaffMember(idStaffMember, name, StaffMemberUpdatedField.NAME);
+    }
+
+    public void modifyStaffMemberPhoneNumber(int idStaffMember, String phoneNumber) throws UseCaseLogicException {
+        modifyStaffMember(idStaffMember, phoneNumber, StaffMemberUpdatedField.PHONE_NUMBER);
+    }
+
+    public void modifyStaffMemberAddress(int idStaffMember, String address) throws UseCaseLogicException {
+        modifyStaffMember(idStaffMember, address, StaffMemberUpdatedField.ADDRESS);
+    }
+
+    public void modifyStaffMembertaxIdCode(int idStaffMember, String taxIdCode) throws UseCaseLogicException {
+        modifyStaffMember(idStaffMember, taxIdCode, StaffMemberUpdatedField.TAX_ID_CODE);
+    }
+
+    private void modifyStaffMember(int idStaffMember, Object field, StaffMemberUpdatedField updatedField) throws UseCaseLogicException {
+        currentStaffMember = selectStaffMember(idStaffMember);
+        BaseStaffMember baseStaffMember = (BaseStaffMember) currentStaffMember;
+
+        switch(updatedField) {
+            case NAME -> {
+                if (field instanceof String) {
+                    String newName = (String) field;
+                    baseStaffMember.setName(newName);
+                }
+                else 
+                    throw new IllegalArgumentException("Expected a String for NAME");
+            }
+            case PHONE_NUMBER -> {
+                if (field instanceof String) {
+                    String newPhoneNumber = (String) field;
+                    baseStaffMember.setName(newPhoneNumber);
+                }
+                else 
+                    throw new IllegalArgumentException("Expected a String for PHONE_NUMBER");
+            }
+            case EMAIL -> {
+                if (field instanceof String) {
+                    String newEmail = (String) field;
+                    baseStaffMember.setName(newEmail);
+                }
+                else 
+                    throw new IllegalArgumentException("Expected a String for EMAIL");
+            }
+            case ADDRESS -> {
+                if (field instanceof String) {
+                    String newAddress = (String) field;
+                    baseStaffMember.setName(newAddress);
+                }
+                else 
+                    throw new IllegalArgumentException("Expected a String for ADDRESS");
+            }
+            case TAX_ID_CODE -> {
+                if (field instanceof String) {
+                    String newTaxIdCode = (String) field;
+                    baseStaffMember.setName(newTaxIdCode);
+                }
+                else 
+                    throw new IllegalArgumentException("Expected a String for TAX_ID_CODE");
+            }
+        }
+
+        notifyStaffMemberUpdated(baseStaffMember, updatedField);
+    }
+
+    
+
+    public void deleteStaffMember(int idStaffMember) throws UseCaseLogicException {
+        notifyStaffMemberDeleted(idStaffMember);
+    }
+
+    public void addEventReceiver(StaffMemberEventReceiver receiver) {
+        eventReceivers.add(receiver);
+    }
+
+    public void removeEventReceiver(StaffMemberEventReceiver receiver) {
+        eventReceivers.remove(receiver);
     }
 
     private void notifyStaffMemberCreated(StaffMember staffMember) {
@@ -39,9 +139,27 @@ public class StaffManager implements StaffFactory{
         }
     }
 
-    private void notifyStaffMemberDeleted(StaffMember staffMember) {
+    private void notifyStaffMemberCompleted(StaffMember staffMember) {
         for (StaffMemberEventReceiver receiver : eventReceivers) {
-            receiver.updateStaffMemberDeleted(staffMember);
+            receiver.updateStaffMemberCompleted(staffMember);
+        }
+    }
+
+    private void notifyStaffMemberUpdated(StaffMember staffMember, StaffMemberUpdatedField updatedField) {
+        for (StaffMemberEventReceiver receiver : eventReceivers) {
+            switch(updatedField) {
+                case NAME -> receiver.updateNameChanged(staffMember);
+                case PHONE_NUMBER -> receiver.updatePhoneNumberChanged(staffMember);
+                case EMAIL -> receiver.updateEmailChanged(staffMember);
+                case ADDRESS -> receiver.updateAddressChanged(staffMember);
+                case TAX_ID_CODE -> receiver.updateTaxIdCodeChanged(staffMember);
+            }
+        }
+    }
+
+    private void notifyStaffMemberDeleted(int idStaffMember) {
+        for (StaffMemberEventReceiver receiver : eventReceivers) {
+            receiver.updateStaffMemberDeleted(idStaffMember);
         }
     }
 
