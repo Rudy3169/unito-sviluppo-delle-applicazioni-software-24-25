@@ -2,6 +2,7 @@ package catering.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -70,6 +71,10 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             throw new PersistenceException("Could not retrieve staff member", e);
         }
     } 
+
+    public Set<Integer> findStaffMemberRolesById(int idStaffMember) {
+        // TODO vedere dal codice prof come fare select multipla
+    }
 
     public void updateStaffMemberCompleted(StaffMember staffMember) {
         try {
@@ -166,6 +171,35 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "DELETE FROM StaffMembers WHERE id = ?";
             affectedRows = PersistenceManager.executeUpdate(query, idStaffMember);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Nessun contratto trovato con id " + idStaffMember);
+            LOGGER.info("Deleted vacation");
+        } catch(Exception e) {
+            LOGGER.log(Level.SEVERE, "Error deleting contract from DB", e);
+            throw new PersistenceException("Could not delete contract", e);
+        }
+    }
+
+    public void updateStaffMemberRoleAdded(int idStaffMember, int idRole) {
+        try {
+            String query = "INSERT INTO UserRoles (user_id, role_id) VALUES (?, ?);";
+            affectedRows = PersistenceManager.executeUpdate(query, idStaffMember, idRole);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("Errore nel creare staff member con id: " + id);
+            // Get the ID of the newly inserted event
+            id = PersistenceManager.getLastId();
+            //baseStaffMember.setId(id);
+            LOGGER.info("Saved staff member (ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error saving staff member to DB", e);
+            throw new PersistenceException("Could not persist staff member", e);
+        } 
+    }
+
+    public void updateStaffMemberRoleRemoved(int idStaffMember, int idRole) {
+        try {
+            String query = "DELETE FROM UserRoles WHERE user_id = ? AND role_id = ?";
+            affectedRows = PersistenceManager.executeUpdate(query, idStaffMember, idRole);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("Nessun contratto trovato con id " + idStaffMember);
             LOGGER.info("Deleted vacation");

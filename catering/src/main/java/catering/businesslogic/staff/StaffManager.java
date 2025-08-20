@@ -1,6 +1,10 @@
 package catering.businesslogic.staff;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
@@ -14,6 +18,8 @@ public class StaffManager implements StaffFactory{
 
     private ArrayList<StaffMemberEventReceiver> eventReceivers;
 
+    private static Set<Integer> currentUserRoles = new HashSet<>();
+
     public enum StaffMemberUpdatedField {
         NAME,
         PHONE_NUMBER,
@@ -22,8 +28,39 @@ public class StaffManager implements StaffFactory{
         TAX_ID_CODE
     }
 
+    public enum StaffMemberRole {
+        COOKER(0),
+        CHEF(1),
+        ORGANIZER(2),
+        SERVICE_STAFF(3);
+
+        private final int id; 
+
+        StaffMemberRole(int id) { 
+            this.id = id;
+        }
+
+        public int getId() { 
+            return id;
+        }
+
+        private static boolean existsRole(String role) {
+            try {
+                StaffMemberRole.valueOf(role.toUpperCase());
+                return true;
+            } catch (IllegalArgumentException e) {
+                return false;
+            }
+        }
+    }
+
     public StaffManager() throws Exception {
         eventReceivers = new ArrayList<>();
+    }
+
+    private void setRoles(Set<Integer> roles) {
+        currentUserRoles.clear();
+        currentUserRoles.addAll(roles);
     }
 
     public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException {
@@ -40,6 +77,16 @@ public class StaffManager implements StaffFactory{
         if (currentStaffMember == null)
             throw new IllegalStateException("No staff member found");
         return currentStaffMember;
+    }
+
+    public Set<Integer> selectStaffMemberRoles(int idStaffMember) throws UseCaseLogicException {
+        if (eventReceivers.isEmpty())
+            throw new IllegalStateException("No event receiver configured yet");
+        StaffMemberEventReceiver firstReceiver = eventReceivers.get(0);
+        setRoles(firstReceiver.findStaffMemberRolesById(idStaffMember));
+        if (currentUserRoles.contains(-1))
+            throw new IllegalStateException("No role found");
+        return currentUserRoles;
     }
 
     public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException {
@@ -119,10 +166,41 @@ public class StaffManager implements StaffFactory{
         notifyStaffMemberUpdated(baseStaffMember, updatedField);
     }
 
-    
-
     public void deleteStaffMember(int idStaffMember) throws UseCaseLogicException {
         notifyStaffMemberDeleted(idStaffMember);
+    } 
+
+    public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
+        if (!StaffMemberRole.existsRole(role))
+            throw new UseCaseLogicException("Ruolo non valido: " + role);
+        StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
+
+        currentUserRoles = selectStaffMemberRoles(idStaffMember);
+
+        if (roleEnum == StaffMemberRole.ORGANIZER && !currentUserRoles.isEmpty())
+            throw new UseCaseLogicException("Un membro con altri ruoli non può diventare ORGANIZER");
+
+        if (currentUserRoles.contains(StaffMemberRole.ORGANIZER.getId()) && roleEnum != StaffMemberRole.ORGANIZER) 
+            throw new UseCaseLogicException("Un membro ORGANIZER non può avere altri ruoli");
+
+        if (currentUserRoles.contains(roleEnum.getId()))
+            throw new UseCaseLogicException("Lo staff member ha già questo ruolo");
+
+        notifyStaffMemberRoleAdded(idStaffMember, roleEnum.getId());
+    }
+
+    
+    public void removeStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
+        if (!StaffMemberRole.existsRole(role))
+            throw new UseCaseLogicException("Ruolo non valido: " + role);
+        StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
+
+        currentUserRoles = selectStaffMemberRoles(idStaffMember);
+
+        if (!currentUserRoles.contains(roleEnum.getId()))
+            throw new UseCaseLogicException("Lo staff member non possiede questo ruolo");
+
+        notifyStaffMemberRoleRemoved(idStaffMember, roleEnum.getId());
     }
 
     public void addEventReceiver(StaffMemberEventReceiver receiver) {
@@ -160,6 +238,18 @@ public class StaffManager implements StaffFactory{
     private void notifyStaffMemberDeleted(int idStaffMember) {
         for (StaffMemberEventReceiver receiver : eventReceivers) {
             receiver.updateStaffMemberDeleted(idStaffMember);
+        }
+    }
+
+    private void notifyStaffMemberRoleAdded(int idStaffMember, int idRole) {
+        for (StaffMemberEventReceiver receiver : eventReceivers) {
+            receiver.updateStaffMemberRoleAdded(idStaffMember, idRole);
+        }
+    }
+
+    private void notifyStaffMemberRoleRemoved(int idStaffMember, int idRole) {
+        for (StaffMemberEventReceiver receiver : eventReceivers) {
+            receiver.updateStaffMemberRoleRemoved(idStaffMember, idRole);
         }
     }
 
