@@ -3,19 +3,24 @@ package catering.service;
 import java.time.LocalDate;
 
 import catering.businesslogic.UseCaseLogicException;
-import catering.businesslogic.contract.ContractManager;
+import catering.businesslogic.contract.ContractFactory;
 import catering.businesslogic.contract.ContractType;
 import catering.businesslogic.contract.Occasional;
 import catering.businesslogic.contract.Permanent;
-import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffFactory;
 
 public class StaffContractService {
 
-    private StaffManager staffManager;
+    private StaffFactory staffManager;
 
-    private ContractManager contractManager;
+    private ContractFactory contractManager;
 
     private ContractType currentContractType;
+
+    public StaffContractService(StaffFactory staffManager, ContractFactory contractManager) {
+        this.staffManager = staffManager;
+        this.contractManager = contractManager;
+    }
 
     public void createOccasionalContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, int workingHours, int idStaffMember

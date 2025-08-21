@@ -1,5 +1,13 @@
 -- database: catering.db
 -- 1) FIRST REMOVE ALL TABLES (in reverse dependency order)
+DROP TABLE IF EXISTS `UserRoles`;
+
+DROP TABLE IF EXISTS `Vacations`;
+
+DROP TABLE IF EXISTS `Contracts`;
+
+DROP TABLE IF EXISTS `StaffMembers`;
+
 DROP TABLE IF EXISTS `Assignment`;
 
 DROP TABLE IF EXISTS `Tasks`;
@@ -11,8 +19,6 @@ DROP TABLE IF EXISTS `ShiftBookings`;
 DROP TABLE IF EXISTS `Shifts`;
 
 DROP TABLE IF EXISTS `RecipePreparations`;
-
-DROP TABLE IF EXISTS `UserRoles`;
 
 DROP TABLE IF EXISTS `Services`;
 
@@ -32,21 +38,9 @@ DROP TABLE IF EXISTS `Recipes`;
 
 DROP TABLE IF EXISTS `Roles`;
 
-DROP TABLE IF EXISTS `Users`;
-
-DROP TABLE IF EXISTS `Vacations`;
-
-DROP TABLE IF EXISTS `Contracts`;
-
-DROP TABLE IF EXISTS `StaffMembers`;
 
 -- 2) CREATE ALL TABLES (in dependency order)
 -- Start with tables that don't depend on others
-CREATE TABLE
-    `Users` (
-        `id` INTEGER PRIMARY KEY AUTOINCREMENT,
-        `username` TEXT NOT NULL DEFAULT ''
-    );
 
 CREATE TABLE
     `Roles` (
@@ -96,21 +90,6 @@ CREATE TABLE
     );
 
 CREATE TABLE
-    `UserRoles` (
-        `user_id` INTEGER NOT NULL,
-        `role_id` INT NOT NULL DEFAULT 0
-    );
-
-CREATE TABLE
-    `RecipePreparations` (
-        `recipe_id` INTEGER,
-        `preparation_id` INTEGER,
-        PRIMARY KEY (`recipe_id`, `preparation_id`),
-        FOREIGN KEY (`recipe_id`) REFERENCES `Recipes` (`id`),
-        FOREIGN KEY (`preparation_id`) REFERENCES `Preparations` (`id`)
-    );
-
-CREATE TABLE
     `MenuFeatures` (
         `menu_id` INTEGER NOT NULL,
         `name` TEXT NOT NULL DEFAULT '',
@@ -137,6 +116,15 @@ CREATE TABLE
         `time_start` TIME,
         `time_end` TIME,
         `location` TEXT
+    );
+
+CREATE TABLE
+    `RecipePreparations` (
+        `recipe_id` INTEGER,
+        `preparation_id` INTEGER,
+        PRIMARY KEY (`recipe_id`, `preparation_id`),
+        FOREIGN KEY (`recipe_id`) REFERENCES `Recipes` (`id`),
+        FOREIGN KEY (`preparation_id`) REFERENCES `Preparations` (`id`)
     );
 
 CREATE TABLE
@@ -226,9 +214,17 @@ CREATE TABLE
         `id` INTEGER PRIMARY KEY AUTOINCREMENT,
         `start_date` DATE NOT NULL,
         `end_date` DATE NOT NULL,
-        `state` DEFAULT DEFAULT 'PENDING' CHECK (state IN ('ACCEPTED', 'PENDING', 'REJECTED')),
+        `state` NOT NULL DEFAULT 'PENDING' CHECK (state IN ('ACCEPTED', 'PENDING', 'REJECTED')),
         `contract_id` INTEGER NOT NULL,
         FOREIGN KEY (`contract_id`) REFERENCES `Contracts` (`id`)
+    );
+
+CREATE TABLE
+    `UserRoles` (
+        `user_id` INTEGER NOT NULL,
+        `role_id` INTEGER NOT NULL,
+        FOREIGN KEY (`user_id`) REFERENCES `StaffMembers`(`id`),
+        FOREIGN KEY (`role_id`) REFERENCES `Roles`(`id`)
     );
 
 -- Clean up existing data
@@ -973,52 +969,58 @@ WHERE
     r.name = 'Risotto alla Milanese'
     AND p.name = 'Brodo vegetale';
 
--- ===== ADD CUSTOM USERS WITH ROLES =====
--- First, add users
-INSERT INTO Users (username) VALUES 
-('Marco'),      -- ID 1
-('Giulia'),   -- ID 2
-('Luca'),       -- ID 3
-('Sofia'),      -- ID 4
-('Antonio'), -- ID 5
-('Chiara'),   -- ID 6
-('Giovanni'),   -- ID 7
-('Francesca'); -- ID 8
+-- ===== ADD CUSTOM STAFF MEMBERS WITH ROLES =====
+-- First, add staff members
+INSERT INTO StaffMembers (id, name, phone_number, email, address, tax_id_code) VALUES
+(0, 'Mihai', '+39 3201234567', 'mihai@gmail.com', 'Via Roma 12, Torino', 'MHIMHI90A01F205X'),
+(1, 'Marco', '+39 3339876543', 'marco@gmail.com', 'Corso Italia 45, Milano', 'MRCMRC85B12L219K'),
+(2, 'Giulia', '+39 3471122334', 'giulia@gmail.com', 'Via Dante 77, Firenze', 'GLLGLL92C20F839P'),
+(3, 'Luca', '+39 3895566778', 'luca@gmail.com', 'Piazza Duomo 5, Napoli', 'LCALCA88D15F205H'),
+(4, 'Sofia', '+39 3284433221', 'sofia@gmail.com', 'Via Verdi 101, Bologna', 'SFISFI95E10L736U'),
+(5, 'Antonio', '+39 3456677889', 'antonio@gmail.com', 'Via Garibaldi 33, Genova', 'NTNNTN80F05G642T'),
+(6, 'Chiara', '+39 3667788990', 'chiara@gmail.com', 'Corso Francia 200, Torino', 'CHRCHR93G25L219Z'),
+(7, 'Giovanni', '+39 3501122334', 'giovanni@gmail.com', 'Via Manzoni 14, Bari', 'GVNGVN82H19A662C'),
+(8, 'Francesca', '+39 3714455667', 'francesca@gmail.com', 'Viale Libertà 88, Palermo', 'FRNFRN91I22G273V');
 
 -- Next, set up the role entries in Roles table (if not already present)
 INSERT OR IGNORE INTO Roles (id, role) VALUES
-(0,'CUOCO'),
-(1, 'CHEF'),
-(2, 'ORGANIZZATORE'),
-(3, 'SERVIZIO');
+(0, 'OWNER')
+(1,'COOKER'),
+(2, 'CHEF'),
+(3, 'ORGANIZER'),
+(4, 'SERVICE_STAFF');
 
 -- Now assign roles to users
+-- Owner (PROPRIETARIO)
+INSERT INTO UserRoles (user_id, role_id) VALUES
+(0, 0); -- Mihai is owner
+
 -- Staff (SERVIZIO)
 INSERT INTO UserRoles (user_id, role_id) VALUES
-(1, 3),  -- Marco is wait staff
-(2, 3);  -- Giulia is wait staff
+(1, 4),  -- Marco is wait staff
+(2, 4);  -- Giulia is wait staff
 
 -- Cooks (CUOCO)
 INSERT INTO UserRoles (user_id, role_id) VALUES
-(3, 0),    -- Luca is a cook
-(4, 0);    -- Sofia is a cook
+(3, 1),    -- Luca is a cook
+(4, 1);    -- Sofia is a cook
 
 -- Chefs (CHEF)
 INSERT INTO UserRoles (user_id, role_id) VALUES
-(5, 1),     -- Antonio is a chef
-(6, 1);     -- Chiara is a chef
+(5, 2),     -- Antonio is a chef
+(6, 2);     -- Chiara is a chef
 
 -- Organizers (ORGANIZZATORE)
 INSERT INTO UserRoles (user_id, role_id) VALUES
-(7, 2),  -- Giovanni is an organizer
-(8, 2);  -- Francesca is an organizer
+(7, 3),  -- Giovanni is an organizer
+(8, 3);  -- Francesca is an organizer
 
 -- Users with multiple roles
 INSERT INTO UserRoles (user_id, role_id) VALUES
-(5, 0),        -- Antonio is both chef and cook
-(7, 3),     -- Giovanni is both organizer and wait staff
-(4, 3),     -- Sofia is both cook and wait staff
-(6, 2); -- Chiara is both chef and organizer
+(5, 1),        -- Antonio is both chef and cook
+(7, 4),     -- Giovanni is both organizer and wait staff
+(4, 4),     -- Sofia is both cook and wait staff
+(6, 4); -- Chiara is both chef and organizer
 
 -- First create a menu
 INSERT INTO Menus (title, owner_id, published) 
@@ -1099,3 +1101,54 @@ INSERT INTO Services (
     time('23:00'),              -- End time
     'Sala Esecutiva'            -- Location in Italian
 );
+
+
+-- Marco (id=1) → contratto occasionale
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
+VALUES ('2025-03-01', '2025-06-01', 15.00, 10, 0, 'OCCASIONAL', 2);
+
+-- Giulia (id=2) → contratto permanente
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
+VALUES ('2024-09-01', '2026-09-01', 22.50, 35, 800.00, 'PERMANENT', 25, 3);
+
+-- Luca (id=3) → senza contratto
+
+-- Sofia (id=4) → contratto occasionale
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
+VALUES ('2025-04-15', '2025-07-15', 12.00, 15, 0, 'OCCASIONAL', 5);
+
+-- Antonio (id=5) → contratto permanente
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
+VALUES ('2025-02-01', '2027-02-01', 18.00, 38, 400.00, 'PERMANENT', 18, 6);
+
+-- Chiara (id=6) → senza contratto
+
+-- Giovanni (id=7) → contratto permanente
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
+VALUES ('2024-11-01', '2026-11-01', 25.00, 40, 1000.00, 'PERMANENT', 22, 8);
+
+-- Francesca (id=8) → contratto occasionale
+INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
+VALUES ('2025-05-01', '2025-08-01', 14.50, 12, 0, 'OCCASIONAL', 9);
+
+
+
+
+
+-- Ferie Giulia
+INSERT INTO Vacations (start_date, end_date, state, contract_id) 
+VALUES ('2025-07-10', '2025-07-20', 'PENDING', 2);
+
+-- Ferie Antonio
+INSERT INTO Vacations (start_date, end_date, state, contract_id) 
+VALUES ('2025-12-20', '2026-01-05', 'ACCEPTED', 5);
+
+-- Ferie Giovanni
+INSERT INTO Vacations (start_date, end_date, state, contract_id) 
+VALUES ('2025-09-01', '2025-09-07', 'REJECTED', 7);
+
+
+
+
+
+

@@ -24,6 +24,11 @@ public class ContractVacationService {
         REJECTED
     }
 
+    public ContractVacationService(ContractFactory contractManager, VacationFactory vacationManager) {
+        this.contractManager = contractManager;
+        this.vacationManager = vacationManager;
+    }
+
     // TODO: gestire eccezioni nel metodo che chiama questi (test)
     /*
      *  try {

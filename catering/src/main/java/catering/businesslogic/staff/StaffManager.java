@@ -1,9 +1,7 @@
 package catering.businesslogic.staff;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
@@ -29,10 +27,12 @@ public class StaffManager implements StaffFactory{
     }
 
     public enum StaffMemberRole {
-        COOKER(0),
-        CHEF(1),
-        ORGANIZER(2),
-        SERVICE_STAFF(3);
+        // TODO cambiare db
+        OWNER(0),
+        COOKER(1),
+        CHEF(2),
+        ORGANIZER(3),
+        SERVICE_STAFF(4);
 
         private final int id; 
 
@@ -54,7 +54,7 @@ public class StaffManager implements StaffFactory{
         }
     }
 
-    public StaffManager() throws Exception {
+    public StaffManager() {
         eventReceivers = new ArrayList<>();
     }
 
@@ -84,7 +84,7 @@ public class StaffManager implements StaffFactory{
             throw new IllegalStateException("No event receiver configured yet");
         StaffMemberEventReceiver firstReceiver = eventReceivers.get(0);
         setRoles(firstReceiver.findStaffMemberRolesById(idStaffMember));
-        if (currentUserRoles.contains(-1))
+        if (currentUserRoles.isEmpty())
             throw new IllegalStateException("No role found");
         return currentUserRoles;
     }
@@ -171,7 +171,7 @@ public class StaffManager implements StaffFactory{
     } 
 
     public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
-        if (!StaffMemberRole.existsRole(role))
+        if (!StaffMemberRole.existsRole(role) || (StaffMemberRole.valueOf(role.toUpperCase()) == StaffMemberRole.OWNER))
             throw new UseCaseLogicException("Ruolo non valido: " + role);
         StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
 

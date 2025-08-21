@@ -78,4 +78,6 @@ public class Vacation {
         return idContract;
     }
 
+    //TODO:gestire ancora gli stati forse
+
 }

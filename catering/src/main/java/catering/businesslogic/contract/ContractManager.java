@@ -25,7 +25,7 @@ public class ContractManager implements ContractFactory {
         TOTAL_VACATION_DAYS
     }
 
-    public ContractManager() throws Exception {
+    public ContractManager() {
         eventReceivers = new ArrayList<>();
     }
 

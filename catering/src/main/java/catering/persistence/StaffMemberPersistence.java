@@ -2,12 +2,12 @@ package catering.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
-import catering.businesslogic.contract.Permanent;
 import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffMember;
 import catering.businesslogic.staff.StaffMemberEventReceiver;
@@ -61,7 +61,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
                     StaffMember staffMember = new BaseStaffMember(id, name, phoneNumber, email, address, taxIdCode);
                     staffMemberHolder[0] = staffMember;
                 }
-            }, id);
+            }, idStaffMember);
             LOGGER.info("Selected staff member");
             if (!staffMemberFound[0]) 
                 return null;
@@ -73,7 +73,23 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
     } 
 
     public Set<Integer> findStaffMemberRolesById(int idStaffMember) {
-        // TODO vedere dal codice prof come fare select multipla
+        try{
+            Set<Integer> roles = new HashSet<>();
+            String query = "SELECT * FROM UserRoles WHERE user_id = ?";
+
+            PersistenceManager.executeQuery(query, new ResultHandler() {
+                @Override
+                public void handle(ResultSet rs) throws SQLException {
+                    Integer idRole = rs.getInt("role_id");
+                    roles.add(idRole);
+                }
+            }, idStaffMember);
+            LOGGER.info("Selected staff member roles");
+            return roles;
+        } catch(Exception e) {
+            LOGGER.log(Level.SEVERE, "Error selecting a staff member from DB", e);
+            throw new PersistenceException("Could not retrieve staff member", e);
+        }
     }
 
     public void updateStaffMemberCompleted(StaffMember staffMember) {
