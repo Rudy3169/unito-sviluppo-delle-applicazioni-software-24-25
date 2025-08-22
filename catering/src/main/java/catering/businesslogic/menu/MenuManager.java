@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.recipe.Recipe;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.businesslogic.user.User;
 
 public class MenuManager {
@@ -21,7 +23,8 @@ public class MenuManager {
     }
 
     public Menu createMenu(String title) throws UseCaseLogicException {
-        User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        //User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
 
         if (!user.isChef()) {
             throw new UseCaseLogicException();

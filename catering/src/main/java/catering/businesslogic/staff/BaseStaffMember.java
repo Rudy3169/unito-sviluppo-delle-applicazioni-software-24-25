@@ -1,6 +1,9 @@
 package catering.businesslogic.staff;
 
-public class BaseStaffMember implements StaffMember{
+import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.user.User;
+
+public class BaseStaffMember implements StaffMember {
 
     // contiene tutti gli attributi comuni
     // sviluppa tutti i metodi comuni tra organizzatore, cuoco, chef e personale servizio

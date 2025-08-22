@@ -1,6 +1,10 @@
 package catering.businesslogic.staff;
 
-public class Cooker extends StaffRoleDecorator{
+public class Cooker extends StaffRoleDecorator {
+
+    public Cooker(StaffMember staffMember) {
+        super(staffMember);
+    }
 
     // puoi dichiarare attributi extra personali
 

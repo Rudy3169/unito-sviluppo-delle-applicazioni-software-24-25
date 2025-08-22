@@ -6,8 +6,9 @@ public abstract class StaffRoleDecorator implements StaffMember{
 
     private StaffMember staffMember;
 
-    // sviluppa tutti i metodi interfaccia richiamando basestaffmember 
-    // e aggiungendo a quello che lui aveva già fatto delle funzionalità
+    public StaffRoleDecorator(StaffMember staffMember) {
+        this.staffMember = staffMember;
+    }
 
     public void whoIs() {
         staffMember.whoIs();

@@ -3,11 +3,13 @@ package catering.businesslogic.staff;
 import java.util.ArrayList;
 import java.util.Set;
 
-import catering.businesslogic.user.User2;
-
-public class Organizer extends StaffRoleDecorator implements User2 {
+public class Organizer extends StaffRoleDecorator {
 
     private ArrayList<StaffMemberEventReceiver> eventReceivers;
+
+    public Organizer(StaffMember staffMember) {
+        super(staffMember);
+    }
 
     public boolean isOwner() {
         return false;

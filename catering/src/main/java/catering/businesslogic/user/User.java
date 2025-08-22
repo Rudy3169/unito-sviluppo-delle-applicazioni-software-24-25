@@ -9,7 +9,38 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
-public class User {
+public class User { 
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static enum Role {
         CUOCO, CHEF, ORGANIZZATORE, SERVIZIO

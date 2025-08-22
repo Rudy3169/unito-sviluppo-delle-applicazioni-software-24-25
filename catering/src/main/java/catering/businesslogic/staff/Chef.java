@@ -2,6 +2,10 @@ package catering.businesslogic.staff;
 
 public class Chef extends StaffRoleDecorator{
 
+    public Chef(StaffMember staffMember) {
+        super(staffMember);
+    }
+
     // puoi dichiarare attributi extra personali
 
     // i metodi che restano uguali non li riscrivi
