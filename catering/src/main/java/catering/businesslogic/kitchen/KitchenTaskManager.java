@@ -7,7 +7,9 @@ import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Event;
 import catering.businesslogic.event.Service;
 import catering.businesslogic.shift.Shift;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffMember;
 
 public class KitchenTaskManager {
 
@@ -24,9 +26,10 @@ public class KitchenTaskManager {
 
     public SummarySheet generateSummarySheet(Event event, Service service) throws UseCaseLogicException {
 
-        User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        //User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
 
-        if (!user.isChef())
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF))
             throw new UseCaseLogicException("User is not a chef");
 
         if (event == null)
@@ -38,13 +41,13 @@ public class KitchenTaskManager {
         if (!event.containsService(service))
             throw new UseCaseLogicException("Event does not include service");
 
-        if (!user.equals(event.getChef()))
+        if (!staffMember.equals(event.getChef()))
             throw new UseCaseLogicException("User not assigned chef");
 
         if (service.getMenu() == null)
             throw new UseCaseLogicException("Service lacks menu");
 
-        SummarySheet newSummarySheet = new SummarySheet(service, user);
+        SummarySheet newSummarySheet = new SummarySheet(service, staffMember);
 
         this.setCurrentSumSheet(newSummarySheet);
         this.notifySheetGenerated(newSummarySheet);
@@ -57,11 +60,12 @@ public class KitchenTaskManager {
     }
 
     public SummarySheet openSumSheet(SummarySheet ss) throws UseCaseLogicException, SummarySheetException {
-        User user = CatERing.getInstance().getUserManager().getCurrentUser();
-        if (!user.isChef())
+        //User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF))
             throw new UseCaseLogicException();
-        if (!ss.isOwner(user))
-            throw new SummarySheetException("User: " + user.getUserName() + " is not owner of the SummarySheet");
+        if (!ss.isOwner(staffMember))
+            throw new SummarySheetException("User: " + ((BaseStaffMember)staffMember).getName() + " is not owner of the SummarySheet");
         setCurrentSumSheet(ss);
         return ss;
     }
@@ -103,12 +107,12 @@ public class KitchenTaskManager {
         return assignTask(t, s, null);
     }
 
-    public Assignment assignTask(KitchenTask t, Shift s, User cook) throws UseCaseLogicException {
+    public Assignment assignTask(KitchenTask t, Shift s, StaffMember cook) throws UseCaseLogicException {
         if (currentSumSheet == null) {
             throw new UseCaseLogicException("Cannot assign task because there is no active summary sheet.");
         }
         if (cook != null && !CatERing.getInstance().getShiftManager().isAvailable(cook, s)) {
-            throw new UseCaseLogicException("Cook " + cook.getUserName() + " is not available for the selected shift.");
+            throw new UseCaseLogicException("Cook " + ((BaseStaffMember)cook).getName() + " is not available for the selected shift.");
         }
         Assignment a = currentSumSheet.addAssignment(t, s, cook);
         this.notifyAssignmentAdded(a);
@@ -121,7 +125,7 @@ public class KitchenTaskManager {
         modifyAssignment(ass, shift, null);
     }
 
-    public void modifyAssignment(Assignment ass, User cook) throws UseCaseLogicException, SummarySheetException {
+    public void modifyAssignment(Assignment ass, StaffMember cook) throws UseCaseLogicException, SummarySheetException {
         Shift shift = ass.getShift();
         modifyAssignment(ass, shift, cook);
     }
@@ -130,7 +134,7 @@ public class KitchenTaskManager {
         modifyAssignment(ass, shift, null);
     }
 
-    public void modifyAssignment(Assignment ass, Shift shift, User cook)
+    public void modifyAssignment(Assignment ass, Shift shift, StaffMember cook)
             throws UseCaseLogicException, SummarySheetException {
         Assignment a;
 

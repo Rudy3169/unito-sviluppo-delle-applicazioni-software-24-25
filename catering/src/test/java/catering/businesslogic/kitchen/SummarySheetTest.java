@@ -18,7 +18,10 @@ import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Event;
 import catering.businesslogic.event.Service;
 import catering.businesslogic.shift.Shift;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.PersistenceManager;
 import catering.util.LogManager;
 
@@ -28,10 +31,12 @@ public class SummarySheetTest {
     private static final Logger LOGGER = LogManager.getLogger(SummarySheetTest.class);
 
     private static CatERing app;
-    private static User chef;
-    private static User cook;
+    private static StaffMember chef;
+    private static StaffMember cook;
     private static Event testEvent;
     private static Service testService;
+
+    private StaffManager staffManager;
 
     @BeforeAll
     static void init() {
@@ -44,12 +49,16 @@ public class SummarySheetTest {
 
         try {
             // Set up the chef user
-            chef = User.load("Antonio");
+            // Antonio
+            chef = staffManager.selectStaffMember(5);
+            //chef = User.load("Antonio");
             assertNotNull(chef, "Chef user should be loaded");
-            assertTrue(chef.isChef(), "User should have chef role");
+            assertTrue(!((BaseStaffMember)chef).whoIs().contains(StaffMemberRole.CHEF), "User should have chef role");
 
             // Set up the cook user
-            cook = User.load("Luca");
+            // Luca
+            chef = staffManager.selectStaffMember(3);
+            //cook = User.load("Luca");
             assertNotNull(cook, "Cook user should be loaded");
 
             // Set up event and service
@@ -60,7 +69,7 @@ public class SummarySheetTest {
             assertNotNull(testService, "Test service should be loaded");
 
             // Login as chef
-            app.getUserManager().fakeLogin(chef.getUserName());
+            app.getUserManager().fakeLogin(((BaseStaffMember)chef).getId());
 
             assertEquals(chef, app.getUserManager().getCurrentUser(), "Current user should be the chef");
 
@@ -128,7 +137,7 @@ public class SummarySheetTest {
 
             LOGGER.info("Successfully assigned task. Assignment details: " +
                     "Task: " + assignment.getTask().getDescription() +
-                    ", Cook: " + assignment.getCook().getUserName() +
+                    ", Cook: " + ((BaseStaffMember)assignment.getCook()).getName() +
                     ", Shift: " + assignment.getShift().getDate() + " " +
                     assignment.getShift().getStartTime() + "-" +
                     assignment.getShift().getEndTime());

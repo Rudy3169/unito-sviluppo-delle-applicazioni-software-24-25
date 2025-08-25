@@ -3,16 +3,17 @@ package catering.businesslogic.user;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.contract.ContractFactory;
 import catering.businesslogic.contract.ContractManager;
+import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffFactory;
 import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 import catering.businesslogic.vacation.VacationFactory;
 import catering.businesslogic.vacation.VacationManager;
 import catering.service.ContractVacationService;
 import catering.service.StaffContractService;
 
 public class TaskFactory {
-
-    //private User2 currentUser;
 
     private final StaffFactory staffFactory;
 
@@ -24,7 +25,7 @@ public class TaskFactory {
 
     private ContractVacationService contractVacationService;
 
-    //TODO chi richiama la rubrica?
+    //TODO chi richiama la rubrica? forse staffManager
 
     public TaskFactory() {
         staffFactory = new StaffManager();    
@@ -34,8 +35,8 @@ public class TaskFactory {
         contractVacationService = new ContractVacationService(contractFactory, vacationFactory);
     }
 
-    public StaffFactory createStaffFactory(User2 user) throws UseCaseLogicException{
-        if (!user.isOwner())
+    public StaffFactory createStaffFactory(StaffMember staffMember) throws UseCaseLogicException{
+        if (!((BaseStaffMember)staffMember).whoIs().contains(StaffMemberRole.OWNER))
             throw new UseCaseLogicException("Accesso negato allo staff");
         return staffFactory;
     }
@@ -48,8 +49,8 @@ public class TaskFactory {
         return vacationFactory;
     }
 
-    public ContractVacationService createContractVacationService(User2 user) throws UseCaseLogicException {
-        if (!user.isOwner())
+    public ContractVacationService createContractVacationService(StaffMember staffMember) throws UseCaseLogicException {
+        if (!((BaseStaffMember)staffMember).whoIs().contains(StaffMemberRole.OWNER))
             throw new UseCaseLogicException("Accesso negato allo staff");
         return contractVacationService;
     }

@@ -1,6 +1,9 @@
 package catering.businesslogic.shift;
 
-import catering.businesslogic.user.User;
+import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
 import catering.util.LogManager;
@@ -19,7 +22,7 @@ public class Shift {
     private Date date;
     private Time startTime;
     private Time endTime;
-    private Map<Integer, User> bookedUsers;
+    private Map<Integer, StaffMember> bookedUsers;
 
     private Shift() {
         bookedUsers = new HashMap<>();
@@ -158,17 +161,22 @@ public class Shift {
         return null; // Return null if shift not found
     }
 
-    private static Map<Integer, User> loadBookings(Shift s) {
-        Map<Integer, User> bookings = new HashMap<>();
+    private static Map<Integer, StaffMember> loadBookings(Shift s) {
+        Map<Integer, StaffMember> bookings = new HashMap<>();
         String query = "SELECT user_id FROM ShiftBookings WHERE shift_id = ?";
+        StaffManager staffManager = new StaffManager();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
             public void handle(ResultSet rs) throws SQLException {
                 int userId = rs.getInt("user_id");
-                User user = User.load(userId);
-                if (user != null) {
+                StaffMember user = null;
+                try {
+                    user = staffManager.selectStaffMember(userId);
                     bookings.put(userId, user);
+                } catch (UseCaseLogicException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
                 }
             }
         }, s.id); // Pass s.id as parameter
@@ -229,21 +237,21 @@ public class Shift {
     }
 
     // Save a booking to the database
-    public void saveBooking(User user) {
+    public void saveBooking(StaffMember user) {
         String query = "INSERT INTO ShiftBookings (shift_id, user_id) VALUES (?, ?)";
-        PersistenceManager.executeUpdate(query, this.id, user.getId());
+        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)user).getId());
 
         // Update local cache
-        bookedUsers.put(user.getId(), user);
+        bookedUsers.put(((BaseStaffMember)user).getId(), user);
     }
 
     // Remove a booking from the database
-    public void removeBooking(User user) {
+    public void removeBooking(StaffMember user) {
         String query = "DELETE FROM ShiftBookings WHERE shift_id = ? AND user_id = ?";
-        PersistenceManager.executeUpdate(query, this.id, user.getId());
+        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)user).getId());
 
         // Update local cache
-        bookedUsers.remove(user.getId());
+        bookedUsers.remove(((BaseStaffMember)user).getId());
     }
 
     // INSTANCE METHODS
@@ -260,39 +268,39 @@ public class Shift {
         return endTime;
     }
 
-    public void addBooking(User u) {
-        if (this.bookedUsers.containsKey(u.getId())) {
-            LOGGER.warning("User " + u.getUserName() + " is already booked for this shift");
+    public void addBooking(StaffMember u) {
+        if (this.bookedUsers.containsKey(((BaseStaffMember)u).getId())) {
+            LOGGER.warning("User " + ((BaseStaffMember)u).getName() + " is already booked for this shift");
             return;
         }
 
         String query = "INSERT INTO ShiftBookings (shift_id, user_id) VALUES (?, ?)";
-        PersistenceManager.executeUpdate(query, this.id, u.getId());
+        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)u).getId());
 
-        this.bookedUsers.put(u.getId(), u);
-        LOGGER.info("Added booking for user " + u.getUserName() + " to shift ID " + this.id);
+        this.bookedUsers.put(((BaseStaffMember)u).getId(), u);
+        LOGGER.info("Added booking for user " + ((BaseStaffMember)u).getName() + " to shift ID " + this.id);
     }
 
-    public User removeBookedUser(User u) {
-        if (!this.bookedUsers.containsKey(u.getId())) {
-            LOGGER.warning("User " + u.getUserName() + " is not booked for this shift");
+    public StaffMember removeBookedUser(StaffMember u) {
+        if (!this.bookedUsers.containsKey(((BaseStaffMember)u).getId())) {
+            LOGGER.warning("User " + ((BaseStaffMember)u).getName() + " is not booked for this shift");
             return null;
         }
 
         String query = "DELETE FROM ShiftBookings WHERE shift_id = ? AND user_id = ?";
-        int rowsAffected = PersistenceManager.executeUpdate(query, this.id, u.getId());
+        int rowsAffected = PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)u).getId());
 
         if (rowsAffected > 0) {
-            User removed = this.bookedUsers.remove(u.getId());
-            LOGGER.info("Removed booking for user " + u.getUserName() + " from shift ID " + this.id);
+            StaffMember removed = this.bookedUsers.remove(((BaseStaffMember)u).getId());
+            LOGGER.info("Removed booking for user " + ((BaseStaffMember)u).getName() + " from shift ID " + this.id);
             return removed;
         } else {
-            LOGGER.warning("Failed to remove booking for user " + u.getUserName() + " from shift ID " + this.id);
+            LOGGER.warning("Failed to remove booking for user " + ((BaseStaffMember)u).getName() + " from shift ID " + this.id);
             return null;
         }
     }
 
-    public boolean isBooked(User u) {
+    public boolean isBooked(StaffMember u) {
         return bookedUsers.containsValue(u);
     }
 
@@ -300,7 +308,7 @@ public class Shift {
         return id;
     }
 
-    public Map<Integer, User> getBookedUsers() {
+    public Map<Integer, StaffMember> getBookedUsers() {
         return new HashMap<>(bookedUsers); // Return a copy to prevent modification
     }
 
@@ -314,7 +322,7 @@ public class Shift {
                 .append(">");
 
         if (!bookedUsers.isEmpty()) {
-            for (User u : bookedUsers.values()) {
+            for (StaffMember u : bookedUsers.values()) {
                 sb.append("\n\t - ").append(u.toString());
             }
         }

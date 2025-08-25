@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
-import catering.service.UpdatedField;
 import catering.service.Validation;
 import catering.service.ContractVacationService.ApprovalType;
 import catering.util.LogManager;
@@ -17,6 +16,11 @@ public class VacationManager implements VacationFactory {
     private Vacation currentVacation;
 
     private ArrayList<VacationEventReceiver> eventReceivers;
+
+    private enum UpdatedField {
+        START_DATE,
+        END_DATE
+    }
 
     // CONSTRUCTOR, SETTER AND GETTER
 

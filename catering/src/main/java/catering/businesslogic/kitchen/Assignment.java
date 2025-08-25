@@ -5,8 +5,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.shift.Shift;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
@@ -19,10 +22,10 @@ public class Assignment {
     private int id;
     private Shift shift;
     private KitchenTask task;
-    private User cook;
+    private StaffMember cook;
 
     // Constructors
-    public Assignment(KitchenTask task, Shift shift, User cook) {
+    public Assignment(KitchenTask task, Shift shift, StaffMember cook) {
         this.task = task;
         this.shift = shift;
         this.cook = cook;
@@ -46,11 +49,11 @@ public class Assignment {
         this.shift = shift;
     }
 
-    public User getCook() {
+    public StaffMember getCook() {
         return cook;
     }
 
-    public void setCook(User cook) {
+    public void setCook(StaffMember cook) {
         this.cook = cook;
     }
 
@@ -86,6 +89,7 @@ public class Assignment {
         ArrayList<Integer> shiftIds = new ArrayList<>();
         ArrayList<Integer> taskIds = new ArrayList<>();
         ArrayList<Integer> cookIds = new ArrayList<>();
+        StaffManager staffManager = new StaffManager();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -104,7 +108,12 @@ public class Assignment {
 
         for (int i = 0; i < shiftIds.size(); i++) {
             Assignment a = assignments.get(i);
-            a.cook = User.load(cookIds.get(i));
+            try {
+                a.cook = staffManager.selectStaffMember(cookIds.get(i));
+            } catch (UseCaseLogicException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
             a.task = KitchenTask.loadTaskById(taskIds.get(i));
             a.shift = Shift.loadItemById(shiftIds.get(i));
 
@@ -122,7 +131,7 @@ public class Assignment {
         String upd = "UPDATE Assignment SET shift_id = ?, cook_id = ? WHERE id = ?";
         PersistenceManager.executeUpdate(upd,
                 a.shift.getId(),
-                (a.cook == null ? 0 : a.cook.getId()),
+                (a.cook == null ? 0 : ((BaseStaffMember)a.cook).getId()),
                 a.id);
     }
 
@@ -143,7 +152,7 @@ public class Assignment {
      * @param id             The summary sheet ID
      * @param assignmentList The list of assignments to save
      */
-    public static void saveAllNewAssignment(int id, ArrayList<Assignment> assignmentList) {
+    public static void saveAllNewAssignment(int id, ArrayList<Assignment> assignmentList, int cookId) {
         String secInsert = "INSERT INTO Assignment (sumsheet_id, shift_id, task_id, cook_id) VALUES (?, ?, ?, ?);";
         PersistenceManager.executeBatchUpdate(secInsert, assignmentList.size(), new BatchUpdateHandler() {
             @Override
@@ -151,7 +160,7 @@ public class Assignment {
                 ps.setInt(1, id);
                 ps.setInt(2, assignmentList.get(batchCount).shift.getId());
                 ps.setInt(3, assignmentList.get(batchCount).task.getId());
-                ps.setInt(4, assignmentList.get(batchCount).cook.getId());
+                ps.setInt(4, cookId);
             }
 
             @Override
@@ -174,7 +183,7 @@ public class Assignment {
                 id,
                 a.shift.getId(),
                 a.task.getId(),
-                (a.cook == null ? 0 : a.cook.getId()));
+                (a.cook == null ? 0 : ((BaseStaffMember)a.cook).getId()));
         a.id = PersistenceManager.getLastId();
 
     }
@@ -183,7 +192,7 @@ public class Assignment {
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("Task: ").append(getTask() != null ? getTask().getDescription() : "none");
-        sb.append(", Cook: ").append(getCook() != null ? getCook().getUserName() : "unassigned");
+        sb.append(", Cook: ").append(getCook() != null ? ((BaseStaffMember)getCook()).getName() : "unassigned");
 
         Shift shift = getShift();
         if (shift != null) {

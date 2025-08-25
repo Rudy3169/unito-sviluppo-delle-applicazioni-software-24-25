@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Service;
 import catering.businesslogic.shift.Shift;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
@@ -67,7 +69,7 @@ public class SummarySheet {
             @Override
             public void handleBatchItem(PreparedStatement ps, int batchCount) throws SQLException {
                 ps.setInt(1, s.service.getId());
-                ps.setInt(2, s.owner.getId());
+                ps.setInt(2, ((BaseStaffMember)s.owner).getId());
             }
 
             @Override
@@ -81,7 +83,8 @@ public class SummarySheet {
 
         if (result[0] > 0) {
             if (!s.assignmentList.isEmpty()) {
-                Assignment.saveAllNewAssignment(s.id, s.assignmentList);
+                int cookId = ((BaseStaffMember)s.owner).getId(); 
+                Assignment.saveAllNewAssignment(s.id, s.assignmentList, cookId);
             }
 
             if (!s.taskList.isEmpty()) {
@@ -101,6 +104,7 @@ public class SummarySheet {
         ArrayList<SummarySheet> summarySheets = new ArrayList<>();
         ArrayList<Integer> serviceIds = new ArrayList<>();
         ArrayList<Integer> ownerIds = new ArrayList<>();
+        StaffManager staffManager = new StaffManager();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -118,7 +122,12 @@ public class SummarySheet {
         for (int i = 0; i < summarySheets.size(); i++) {
             SummarySheet s = summarySheets.get(i);
             s.service = Service.loadById(serviceIds.get(i));
-            s.owner = User.load(ownerIds.get(i));
+            try {
+                s.owner = staffManager.selectStaffMember(ownerIds.get(i));
+            } catch (UseCaseLogicException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
             s.taskList = KitchenTask.loadAllTasksBySumSheetId(s.id);
             s.assignmentList = Assignment.loadAllAssignmentsBySumSheetId(s.id);
         }
@@ -130,13 +139,13 @@ public class SummarySheet {
 
     private Service service;
 
-    private User owner;
+    private StaffMember owner;
 
     private ArrayList<KitchenTask> taskList;
 
     private ArrayList<Assignment> assignmentList;
 
-    public SummarySheet(Service service, User user) {
+    public SummarySheet(Service service, StaffMember user) {
 
         this.service = service;
         this.owner = user;
@@ -176,17 +185,17 @@ public class SummarySheet {
         return taskList;
     }
 
-    public Assignment addAssignment(KitchenTask t, Shift s, User cook) {
+    public Assignment addAssignment(KitchenTask t, Shift s, StaffMember cook) {
         Assignment ass = new Assignment(t, s, cook);
         assignmentList.add(ass);
         return ass;
     }
 
-    public boolean isOwner(User user) {
-        return user.equals(this.owner);
+    public boolean isOwner(StaffMember user) {
+        return ((BaseStaffMember)owner).getId() == ((BaseStaffMember)owner).getId();
     }
 
-    public Assignment modifyAssignment(Assignment ass, Shift shift, User cook) throws SummarySheetException {
+    public Assignment modifyAssignment(Assignment ass, Shift shift, StaffMember cook) throws SummarySheetException {
         if (!assignmentList.contains(ass))
             throw new SummarySheetException("Invalid Assignment");
         ass.setShift(shift);
@@ -223,7 +232,7 @@ public class SummarySheet {
      * 
      * @return The User who owns this summary sheet
      */
-    public User getOwner() {
+    public StaffMember getOwner() {
         return owner;
     }
 
@@ -236,7 +245,7 @@ public class SummarySheet {
     public String toString() {
         StringBuilder sb = new StringBuilder("\n\nSummarySheet [ID: ")
                 .append(id)
-                .append(", Owner: ").append(owner != null ? owner.getUserName() : "none");
+                .append(", Owner: ").append(owner != null ? ((BaseStaffMember)owner).getName() : "none");
 
         // Service info
         if (service != null) {

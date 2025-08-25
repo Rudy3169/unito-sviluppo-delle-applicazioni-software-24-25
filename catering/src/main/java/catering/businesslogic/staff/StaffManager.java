@@ -27,7 +27,6 @@ public class StaffManager implements StaffFactory{
     }
 
     public enum StaffMemberRole {
-        // TODO cambiare db
         OWNER(0),
         COOKER(1),
         CHEF(2),

@@ -5,9 +5,8 @@ import java.util.ArrayList;
 import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.recipe.Recipe;
-import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 import catering.businesslogic.staff.StaffMember;
-import catering.businesslogic.user.User;
 
 public class MenuManager {
 
@@ -26,11 +25,10 @@ public class MenuManager {
         //User user = CatERing.getInstance().getUserManager().getCurrentUser();
         StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
 
-        if (!user.isChef()) {
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF))
             throw new UseCaseLogicException();
-        }
 
-        Menu m = new Menu(user, title);
+        Menu m = new Menu(staffMember, title);
         this.setCurrentMenu(m);
         this.notifyMenuCreated(m);
 
@@ -97,20 +95,22 @@ public class MenuManager {
     }
 
     public void deleteMenu(Menu m) throws UseCaseLogicException, MenuException {
-        User u = CatERing.getInstance().getUserManager().getCurrentUser();
-        if (!u.isChef())
+        //User u = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF))
             throw new UseCaseLogicException();
-        if (m.isInUse() || !m.isOwner(u)) {
+        if (m.isInUse() || !m.isOwner(staffMember)) {
             throw new MenuException();
         }
         this.notifyMenuDeleted(m);
     }
 
     public void chooseMenu(Menu m) throws UseCaseLogicException, MenuException {
-        User u = CatERing.getInstance().getUserManager().getCurrentUser();
-        if (!u.isChef())
+        //User u = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF))
             throw new UseCaseLogicException();
-        if (m.isInUse() || !m.isOwner(u)) {
+        if (m.isInUse() || !m.isOwner(staffMember)) {
             throw new MenuException();
         }
         this.currentMenu = m;
@@ -118,14 +118,15 @@ public class MenuManager {
 
     public Menu chooseMenuForCopy(Menu toCopy) throws UseCaseLogicException {
 
-        User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        //User user = CatERing.getInstance().getUserManager().getCurrentUser();
+        StaffMember staffMember = CatERing.getInstance().getUserManager().getCurrentUser();
 
-        if (!user.isChef()) {
+        if (!staffMember.whoIs().contains(StaffMemberRole.CHEF)) {
             throw new UseCaseLogicException();
         }
 
         Menu m = toCopy.deepCopy();
-        m.setOwner(user);
+        m.setOwner(staffMember);
 
         this.setCurrentMenu(m);
         this.notifyMenuCreated(m);

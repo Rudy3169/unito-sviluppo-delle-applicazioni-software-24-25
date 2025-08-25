@@ -1,5 +1,8 @@
 package catering.businesslogic.staff;
 
+import java.util.Set;
+
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 
 // abstract per non permettere di essere istanziato
 public abstract class StaffRoleDecorator implements StaffMember{
@@ -10,8 +13,8 @@ public abstract class StaffRoleDecorator implements StaffMember{
         this.staffMember = staffMember;
     }
 
-    public void whoIs() {
-        staffMember.whoIs();
+    public Set<StaffMemberRole> whoIs() {
+        return staffMember.whoIs();
     }
 
 }

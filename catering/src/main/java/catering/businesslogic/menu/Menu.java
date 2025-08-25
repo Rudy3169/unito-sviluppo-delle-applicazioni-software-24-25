@@ -7,9 +7,12 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.recipe.KitchenProcess;
 import catering.businesslogic.recipe.Recipe;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
@@ -39,7 +42,7 @@ public class Menu {
             @Override
             public void handleBatchItem(PreparedStatement ps, int batchCount) throws SQLException {
                 ps.setString(1, m.title);
-                ps.setInt(2, m.owner.getId());
+                ps.setInt(2, ((BaseStaffMember)m.owner).getId());
                 ps.setBoolean(3, m.published);
             }
 
@@ -77,13 +80,22 @@ public class Menu {
         Menu m = new Menu();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
+            StaffManager staffManager = new StaffManager();
             @Override
             public void handle(ResultSet rs) throws SQLException {
 
                 m.id = id;
                 m.title = rs.getString("title");
                 m.published = rs.getBoolean("published");
-                m.owner = User.load(rs.getInt("owner_id"));
+                try {
+                    m.owner = staffManager.selectStaffMember(rs.getInt("owner_id"));
+                } catch (UseCaseLogicException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                } catch (SQLException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
 
                 // Load sections
                 m.sections = Section.loadSections(id);
@@ -233,9 +245,9 @@ public class Menu {
 
     private ArrayList<Section> sections;
 
-    private User owner;
+    private StaffMember owner;
 
-    public Menu(User owner, String title, String[] menuFeatures) {
+    public Menu(StaffMember owner, String title, String[] menuFeatures) {
         this.id = 0;
         this.title = title;
         this.owner = owner;
@@ -250,7 +262,7 @@ public class Menu {
         }
     }
 
-    public Menu(User owner, String title) {
+    public Menu(StaffMember owner, String title) {
         this(owner, title, DEFAULT_FEATURES);
     }
 
@@ -508,11 +520,11 @@ public class Menu {
 
     // ===== BASIC GETTERS AND SETTERS =====
 
-    public User getOwner() {
+    public StaffMember getOwner() {
         return this.owner;
     }
 
-    public void setOwner(User owner) {
+    public void setOwner(StaffMember owner) {
         this.owner = owner;
     }
 
@@ -536,8 +548,8 @@ public class Menu {
         return this.inUse;
     }
 
-    public boolean isOwner(User u) {
-        return u.getId() == this.owner.getId();
+    public boolean isOwner(StaffMember u) {
+        return ((BaseStaffMember)owner).getId() == ((BaseStaffMember)owner).getId();
     }
 
     // ===== UTILITY METHODS =====
@@ -566,7 +578,7 @@ public class Menu {
         StringBuilder result = new StringBuilder();
         result.append(this.title)
                 .append(" (autore: ")
-                .append(this.owner != null ? this.owner.getUserName() : "unknown")
+                .append(this.owner != null ? ((BaseStaffMember)this.owner).getName() : "unknown")
                 .append("), ")
                 .append(published ? "pubblicato" : "non pubblicato")
                 .append(", ")

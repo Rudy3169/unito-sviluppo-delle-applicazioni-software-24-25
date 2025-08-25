@@ -984,7 +984,7 @@ INSERT INTO StaffMembers (id, name, phone_number, email, address, tax_id_code) V
 
 -- Next, set up the role entries in Roles table (if not already present)
 INSERT OR IGNORE INTO Roles (id, role) VALUES
-(0, 'OWNER')
+(0, 'OWNER'),
 (1,'COOKER'),
 (2, 'CHEF'),
 (3, 'ORGANIZER'),

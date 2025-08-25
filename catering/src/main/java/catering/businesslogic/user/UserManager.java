@@ -6,6 +6,7 @@ import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.staff.Chef;
 import catering.businesslogic.staff.Cooker;
 import catering.businesslogic.staff.Organizer;
+import catering.businesslogic.staff.Owner;
 import catering.businesslogic.staff.ServiceStaff;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.staff.StaffMember;
@@ -70,13 +71,12 @@ public class UserManager {
 
         for (Integer role : roles) {
             switch (role) {
-                case 0 -> ;//TODO: owner
+                case 0 -> decorated = new Owner(decorated);
                 case 1 -> decorated = new Cooker(decorated);
                 case 2 -> decorated = new Chef(decorated);
                 case 3 -> decorated = new Organizer(decorated);
                 case 4 -> decorated = new ServiceStaff(decorated);
-                default:
-                    LOGGER.warning("Unknown role: " + role);
+                default -> LOGGER.warning("Unknown role: " + role);
             }
         }
         return decorated;

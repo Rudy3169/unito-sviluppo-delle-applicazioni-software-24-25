@@ -1,6 +1,7 @@
 package catering.businesslogic.shift;
 
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffMember;
 import catering.util.LogManager;
 
 import java.sql.Date;
@@ -41,7 +42,7 @@ public class ShiftManager {
      * @param s The shift to check
      * @return true if the user is available (not booked) for the shift
      */
-    public boolean isAvailable(User u, Shift s) {
+    public boolean isAvailable(StaffMember u, Shift s) {
         return s.isBooked(u);
     }
 
@@ -85,12 +86,12 @@ public class ShiftManager {
      * @param shift The shift to book
      * @param user  The user to book for the shift
      */
-    public void bookUserForShift(Shift shift, User user) {
+    public void bookUserForShift(Shift shift, StaffMember user) {
         if (isAvailable(user, shift)) {
-            LOGGER.info("Booking user " + user.getUserName() + " for shift ID: " + shift.getId());
+            LOGGER.info("Booking user " + ((BaseStaffMember)user).getName() + " for shift ID: " + shift.getId());
             shift.addBooking(user);
         } else {
-            LOGGER.warning("User " + user.getUserName() + " is already booked for shift ID: " + shift.getId());
+            LOGGER.warning("User " + ((BaseStaffMember)user).getName() + " is already booked for shift ID: " + shift.getId());
         }
     }
 
@@ -101,8 +102,8 @@ public class ShiftManager {
      * @param user  The user to remove from the shift
      * @return The removed user or null if not booked
      */
-    public User removeUserFromShift(Shift shift, User user) {
-        LOGGER.info("Removing user " + user.getUserName() + " from shift ID: " + shift.getId());
+    public StaffMember removeUserFromShift(Shift shift, StaffMember user) {
+        LOGGER.info("Removing user " + ((BaseStaffMember)user).getName() + " from shift ID: " + shift.getId());
         return shift.removeBookedUser(user);
     }
 
@@ -112,7 +113,7 @@ public class ShiftManager {
      * @param shift The shift to check
      * @return Map of user IDs to User objects
      */
-    public Map<Integer, User> getBookedUsers(Shift shift) {
+    public Map<Integer, StaffMember> getBookedUsers(Shift shift) {
         return shift.getBookedUsers();
     }
 

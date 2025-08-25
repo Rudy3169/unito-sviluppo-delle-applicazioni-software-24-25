@@ -49,7 +49,7 @@ public class ContractVacationService {
         if (currentContract.getContractType() instanceof Permanent) {
             vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
         } else 
-            throw new IllegalArgumentException("Il contratto non può avere ferie pk occasionale");
+            throw new IllegalArgumentException("Occasional contracts can't include vacation days.");
     }
 
     public void acceptVacation(int idVacation, int idContract) throws UseCaseLogicException {
@@ -58,7 +58,7 @@ public class ContractVacationService {
         if (currentContract.getContractType() instanceof Permanent permanent) {
             totalVacationDays = permanent.getTotalVacationDays();
         } else 
-            throw new IllegalArgumentException("Il contratto non è permanente");
+            throw new IllegalArgumentException("Contract is not permanent.");
 
         currentVacation = vacationManager.selectVacation(idVacation);
         LocalDate vacationStartDate = currentVacation.getVacationStartDate();

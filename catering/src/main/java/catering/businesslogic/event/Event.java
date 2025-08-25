@@ -6,7 +6,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
-import catering.businesslogic.user.User;
+import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.staff.StaffMember;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
 import catering.util.DateUtils;
@@ -22,8 +25,9 @@ public class Event {
     private String name;
     private Date dateStart;
     private Date dateEnd;
-    private User chef;
+    private StaffMember chef;
     private ArrayList<Service> services;
+    private StaffManager staffManager = new StaffManager();
 
     public Event() {
         services = new ArrayList<>();
@@ -67,20 +71,20 @@ public class Event {
         this.dateEnd = dateEnd;
     }
 
-    public User getChef() {
+    public StaffMember getChef() {
         return chef;
     }
 
     public int getChefId() {
-        return chef != null ? chef.getId() : 0;
+        return chef != null ? ((BaseStaffMember)chef).getId() : 0;
     }
 
-    public void setChef(User chef) {
+    public void setChef(StaffMember chef) {
         this.chef = chef;
     }
 
-    public void setChefId(int chefId) {
-        this.chef = User.load(chefId);
+    public void setChefId(int chefId) throws UseCaseLogicException {
+        this.chef = staffManager.selectStaffMember(chefId);
     }
 
     public ArrayList<Service> getServices() {
@@ -160,6 +164,7 @@ public class Event {
     public static ArrayList<Event> loadAllEvents() {
         ArrayList<Event> events = new ArrayList<>();
         String query = "SELECT * FROM Events ORDER BY date_start DESC";
+        StaffManager staffManager = new StaffManager();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -169,7 +174,15 @@ public class Event {
                 e.name = rs.getString("name");
                 e.dateStart = DateUtils.getDateFromResultSet(rs, "date_start");
                 e.dateEnd = DateUtils.getDateFromResultSet(rs, "date_end");
-                e.chef = User.load(rs.getInt("chef_id"));
+                try {
+                    e.chef = staffManager.selectStaffMember(rs.getInt("chef_id"));
+                } catch (UseCaseLogicException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                } catch (SQLException e1) {
+                    // TODO Auto-generated catch block
+                    e1.printStackTrace();
+                }
                 events.add(e);
             }
         });
@@ -195,6 +208,7 @@ public class Event {
     private static Event loadEventByQuery(String query, Object param) {
         final Event[] eventHolder = new Event[1];
         final boolean[] eventFound = new boolean[1];
+        StaffManager staffManager = new StaffManager();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -206,11 +220,16 @@ public class Event {
                 e.name = rs.getString("name");
                 e.dateStart = DateUtils.getDateFromResultSet(rs, "date_start");
                 e.dateEnd = DateUtils.getDateFromResultSet(rs, "date_end");
-
                 try {
-                    e.chef = User.load(rs.getInt("chef_id"));
-                } catch (Exception ex) {
+                    e.chef = staffManager.selectStaffMember(rs.getInt("chef_id"));
+                } catch (UseCaseLogicException e1) {
+                    // TODO Auto-generated catch block
                     e.chef = null;
+                    e1.printStackTrace();
+                } catch (SQLException e1) {
+                    // TODO Auto-generated catch block
+                    e.chef = null;
+                    e1.printStackTrace();
                 }
 
                 eventHolder[0] = e;

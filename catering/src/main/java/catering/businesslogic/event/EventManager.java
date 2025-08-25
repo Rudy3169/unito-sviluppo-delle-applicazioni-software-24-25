@@ -8,7 +8,8 @@ import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.menu.Menu;
-import catering.businesslogic.user.User;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffMember;
 import catering.util.LogManager;
 
 /**
@@ -123,9 +124,9 @@ public class EventManager {
      * @param organizer User organizing the event
      * @return The newly created event
      */
-    public Event createEvent(String name, Date dateStart, Date dateEnd, User chef) {
+    public Event createEvent(String name, Date dateStart, Date dateEnd, StaffMember chef) {
         try {
-            LOGGER.info("Creating new event '" + name + "' with chef " + chef.getUserName());
+            LOGGER.info("Creating new event '" + name + "' with chef " + ((BaseStaffMember)chef).getName());
 
             Event event = new Event();
             event.setName(name);

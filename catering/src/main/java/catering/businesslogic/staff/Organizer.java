@@ -1,7 +1,10 @@
 package catering.businesslogic.staff;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
+
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 
 public class Organizer extends StaffRoleDecorator {
 
@@ -29,10 +32,10 @@ public class Organizer extends StaffRoleDecorator {
     // i metodi a cui vuoi aggiungere funzionalità fai override + super
     // puoi aggiungere nuovi metodi personali
 
-
-    public void whoIs() {
-        super.whoIs();
-        System.out.println(" and I'm an organizer");
+    public Set<StaffMemberRole> whoIs() {
+        Set<StaffMemberRole> roles = new HashSet<>(super.whoIs());
+        roles.add(StaffMemberRole.ORGANIZER);
+        return roles;
     }
 
 }
