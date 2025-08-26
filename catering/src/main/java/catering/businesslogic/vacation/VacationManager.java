@@ -22,17 +22,12 @@ public class VacationManager implements VacationFactory {
         END_DATE
     }
 
-    // CONSTRUCTOR, SETTER AND GETTER
-
     public VacationManager() {
         eventReceivers = new ArrayList<>();
     }
 
-    // CRUD METHODS
-
     public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) throws UseCaseLogicException {
-        LOGGER.info("Creating new vacation with start date " + vacationStartDate 
-        + " and end date " + vacationEndDate);
+        LOGGER.info("Creating new vacation with start date: " + vacationStartDate + " and end date: " + vacationEndDate);
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
@@ -43,9 +38,8 @@ public class VacationManager implements VacationFactory {
         return currentVacation.getId();     
     }
 
-    // static??
     public Vacation selectVacation(int idVacation) throws UseCaseLogicException { 
-        LOGGER.info("Selecting a vacation");
+        LOGGER.info("Selecting vacation (ID: " + idVacation + ")");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
@@ -88,7 +82,7 @@ public class VacationManager implements VacationFactory {
         notifyVacationUpdated(currentVacation, updatedField);
     }
 
-    public void approvalVacation(int idVacation, ApprovalType approvalType) throws UseCaseLogicException { 
+    public void approvalVacation(int idVacation, ApprovalType approvalType) { 
         notifyVacationApproval(idVacation, approvalType);
     }
 
@@ -99,8 +93,8 @@ public class VacationManager implements VacationFactory {
         return firstReceiver.hasVacations(idContract);
     }
 
-    public void deleteVacation(int idVacation) throws UseCaseLogicException {
-        LOGGER.info("Deleting a vacation"); 
+    public void deleteVacation(int idVacation) {
+        LOGGER.info("Deleting vacation (ID: " + idVacation + ")"); 
         notifyVacationDeleted(idVacation);
     }
 

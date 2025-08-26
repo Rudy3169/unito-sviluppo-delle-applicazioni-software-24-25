@@ -28,6 +28,9 @@ public class TaskFactory {
     //TODO chi richiama la rubrica? forse staffManager
 
     public TaskFactory() {
+        //TODO: rivedere bene accessi tra owner e organizer, es. staff
+        //TODO: rivedere accessi in questa classe e gestire accessi tra owner e organizer nei manager dove serve
+        //TODO: gestione eccezioni alla radice per tutto il progetto
         staffFactory = new StaffManager();    
         contractFactory = new ContractManager();
         vacationFactory = new VacationManager();
@@ -37,25 +40,34 @@ public class TaskFactory {
 
     public StaffFactory createStaffFactory(StaffMember staffMember) throws UseCaseLogicException{
         if (!((BaseStaffMember)staffMember).whoIs().contains(StaffMemberRole.OWNER))
-            throw new UseCaseLogicException("Accesso negato allo staff");
+            throw new UseCaseLogicException("Access allowed only to owner");
         return staffFactory;
     }
 
-    public ContractFactory createContractFactory() {
+    public ContractFactory createContractFactory(StaffMember staffMember) throws UseCaseLogicException {
+        if (!(((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.OWNER) &&
+        ((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.ORGANIZER)))
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         return contractFactory;
     }
 
-    public VacationFactory createVacationFactory() {
+    public VacationFactory createVacationFactory(StaffMember staffMember) throws UseCaseLogicException {
+        if (!(((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.OWNER) &&
+        ((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.ORGANIZER)))
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         return vacationFactory;
     }
 
     public ContractVacationService createContractVacationService(StaffMember staffMember) throws UseCaseLogicException {
         if (!((BaseStaffMember)staffMember).whoIs().contains(StaffMemberRole.OWNER))
-            throw new UseCaseLogicException("Accesso negato allo staff");
+            throw new UseCaseLogicException("Access allowed only to owner");
         return contractVacationService;
     }
 
-    public StaffContractService createStaffContractService() {
+    public StaffContractService createStaffContractService(StaffMember staffMember) throws UseCaseLogicException{
+        if (!(((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.OWNER) &&
+        ((BaseStaffMember) staffMember).whoIs().contains(StaffMemberRole.ORGANIZER)))
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         return staffContractService;
     }
 

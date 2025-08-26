@@ -18,6 +18,8 @@ public class Organizer extends StaffRoleDecorator {
         return false;
     }
 
+    // TODO: vedere se ha senso usare isUser, classe Owner già inserita in decorator
+
     public boolean isUser(int id) {
         StaffMemberEventReceiver firstReceiver = eventReceivers.get(0);
         Set<Integer> role = firstReceiver.findStaffMemberRolesById(id);
@@ -25,12 +27,6 @@ public class Organizer extends StaffRoleDecorator {
             return false;
         return true;
     }
-
-    // puoi dichiarare attributi extra personali
-
-    // i metodi che restano uguali non li riscrivi
-    // i metodi a cui vuoi aggiungere funzionalità fai override + super
-    // puoi aggiungere nuovi metodi personali
 
     public Set<StaffMemberRole> whoIs() {
         Set<StaffMemberRole> roles = new HashSet<>(super.whoIs());

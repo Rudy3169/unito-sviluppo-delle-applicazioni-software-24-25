@@ -1,17 +1,11 @@
 package catering.businesslogic.staff;
 
-import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 
 public class BaseStaffMember implements StaffMember {
-
-    // contiene tutti gli attributi comuni
-    // sviluppa tutti i metodi comuni tra organizzatore, cuoco, chef e personale servizio
 
     private int id;
 

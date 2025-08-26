@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.recipe.KitchenProcess;
@@ -16,8 +17,10 @@ import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
+import catering.util.LogManager;
 
 public class Menu {
+    private static final Logger LOGGER = LogManager.getLogger(Menu.class);
 
     // Feature constants
     public static final String FEATURE_NEEDS_COOK = "needsCook";
@@ -90,11 +93,7 @@ public class Menu {
                 try {
                     m.owner = staffManager.selectStaffMember(rs.getInt("owner_id"));
                 } catch (UseCaseLogicException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
-                } catch (SQLException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    LOGGER.warning("Staff member (ID: " + m.id + ") not found");
                 }
 
                 // Load sections

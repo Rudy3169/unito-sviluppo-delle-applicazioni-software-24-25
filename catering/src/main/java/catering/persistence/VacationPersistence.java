@@ -31,7 +31,7 @@ public class VacationPersistence implements VacationEventReceiver{
             int idContract = vacation.getIdContract();
             affectedRows = PersistenceManager.executeUpdate(query, startDate, endDate, idContract);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Errore nel creare ferie con id: " + id);
+                throw new UseCaseLogicException("Error creating vacation (ID: " + id + ")");
             // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
             vacation.setId(id);
@@ -49,8 +49,8 @@ public class VacationPersistence implements VacationEventReceiver{
             int id = vacation.getId();
             affectedRows = PersistenceManager.executeUpdate(query, startDate, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessuna ferie trovata con id " + id);
-            LOGGER.info("Updated vacation's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No vacation found (ID: " + id + ")");
+            LOGGER.info("Updated vacation's start date (ID: " + id + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error updating vacation's start date on DB", e);
             throw new PersistenceException("Could not persist vacation's start date", e);
@@ -64,8 +64,8 @@ public class VacationPersistence implements VacationEventReceiver{
             int id = vacation.getId();
             affectedRows = PersistenceManager.executeUpdate(query, endDate, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessuna ferie trovata con id " + id);
-            LOGGER.info("Updated vacation's end date ID: " + id + ")");
+                throw new UseCaseLogicException("No vacation found (ID: " + id + ")");
+            LOGGER.info("Updated vacation's end date (ID: " + id + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error updating vacation's end date on DB", e);
             throw new PersistenceException("Could not persist vacation's end date", e);
@@ -76,13 +76,13 @@ public class VacationPersistence implements VacationEventReceiver{
         try {
             String query = "UPDATE Vacations SET state = ? WHERE id = ?";
             String state = approvalType.name();
-            affectedRows = PersistenceManager.executeUpdate(query, state, id);
+            affectedRows = PersistenceManager.executeUpdate(query, state, idVacation);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessuna ferie trovata con id " + id);
-            LOGGER.info("Updated vacation's end date ID: " + id + ")");
+                throw new UseCaseLogicException("No vacation found (ID: " + idVacation + ")");
+            LOGGER.info("Updated vacation's approval (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating vacation's end date on DB", e);
-            throw new PersistenceException("Could not persist vacation's end date", e);
+            LOGGER.log(Level.SEVERE, "Error updating vacation's approval on DB", e);
+            throw new PersistenceException("Could not persist vacation's approval", e);
         }
     }
 
@@ -91,8 +91,8 @@ public class VacationPersistence implements VacationEventReceiver{
             String query = "DELETE FROM Vacations WHERE id = ?";
             affectedRows = PersistenceManager.executeUpdate(query, idVacation);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessuna ferie trovata con id " + idVacation);
-            LOGGER.info("Deleted vacation");
+                throw new UseCaseLogicException("No vacation found (ID: " + idVacation + ")");
+            LOGGER.info("Deleted vacation (ID: " + idVacation + ")");
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error deleting vacation from DB", e);
             throw new PersistenceException("Could not delete vacation", e);
@@ -119,9 +119,9 @@ public class VacationPersistence implements VacationEventReceiver{
                     vacationHolder[0] = vacation;
                 }
             }, id);
-            LOGGER.info("Selected vacation");
             if (!vacationFound[0]) 
                 return null;
+            LOGGER.info("Selected vacation (ID: " + id + ")");
             return vacationHolder[0];
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error selecting a vacation from DB", e);
@@ -141,8 +141,7 @@ public class VacationPersistence implements VacationEventReceiver{
                     hasVacation[0] = count > 0;
                 }
             }, idContract);
-
-            LOGGER.info("Checked vacation existence for contract_id " + idContract);
+            LOGGER.info("Checked vacation existence (ID_Contract: " + idContract + ")");
             return hasVacation[0];
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error checking vacation existence", e);

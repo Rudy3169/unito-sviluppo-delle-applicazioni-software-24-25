@@ -32,7 +32,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             String taxIdCode = baseStaffMember.getTaxIdCode();
             affectedRows = PersistenceManager.executeUpdate(query, name, phoneNumber, email, address, taxIdCode);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Errore nel creare staff member con id: " + id);
+                throw new UseCaseLogicException("Error creating staff member (ID: " + id + ")");
             // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
             baseStaffMember.setId(id);
@@ -62,12 +62,12 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
                     staffMemberHolder[0] = staffMember;
                 }
             }, idStaffMember);
-            LOGGER.info("Selected staff member");
             if (!staffMemberFound[0]) 
                 return null;
+            LOGGER.info("Selected staff member (ID: " + idStaffMember + ")");
             return staffMemberHolder[0];
         } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error selecting a staff member from DB", e);
+            LOGGER.log(Level.SEVERE, "Error selecting staff member from DB", e);
             throw new PersistenceException("Could not retrieve staff member", e);
         }
     } 
@@ -84,30 +84,16 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
                     roles.add(idRole);
                 }
             }, idStaffMember);
-            LOGGER.info("Selected staff member roles");
+            LOGGER.info("Selected roles of staff member (ID: " + idStaffMember + ")");
             return roles;
         } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error selecting a staff member from DB", e);
-            throw new PersistenceException("Could not retrieve staff member", e);
+            LOGGER.log(Level.SEVERE, "Error selecting staff member roles from DB", e);
+            throw new PersistenceException("Could not retrieve staff member roles", e);
         }
     }
+
 
     public void updateStaffMemberCompleted(StaffMember staffMember) {
-        try {
-            String query = "UPDATE StaffMembers SET name = ? WHERE id = ?";
-            String name = ((BaseStaffMember)staffMember).getName();
-            int id = ((BaseStaffMember)staffMember).getId();
-            affectedRows = PersistenceManager.executeUpdate(query, name, id);
-            if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
-        } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
-        }
-    }
-
-    public void updateNameChanged(StaffMember staffMember) {
         try {
             String query = "UPDATE StaffMembers SET address = ?, tax_id_code WHERE = ? WHERE id = ?";
             String name = ((BaseStaffMember)staffMember).getAddress();
@@ -115,11 +101,26 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             int id = ((BaseStaffMember)staffMember).getId();
             affectedRows = PersistenceManager.executeUpdate(query, name, taxIdCode, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member profile (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating staff member profile on DB", e);
+            throw new PersistenceException("Could not persist staff member datas", e);
+        }
+    }
+
+    public void updateNameChanged(StaffMember staffMember) {
+        try {
+            String query = "UPDATE StaffMembers SET name = ? WHERE id = ?";
+            String name = ((BaseStaffMember)staffMember).getName();
+            int id = ((BaseStaffMember)staffMember).getId();
+            affectedRows = PersistenceManager.executeUpdate(query, name, id);
+            if (affectedRows == 0)
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member name (ID: " + id + ")");
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error updating staff member name on DB", e);
+            throw new PersistenceException("Could not persist staff member name", e);
         }
     }
 
@@ -130,11 +131,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             int id = ((BaseStaffMember)staffMember).getId();
             affectedRows = PersistenceManager.executeUpdate(query, phoneNumber, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member phone number (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating staff member phone number on DB", e);
+            throw new PersistenceException("Could not persist staff member phone number", e);
         }
     }
 
@@ -145,11 +146,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             int id = ((BaseStaffMember)staffMember).getId();
             affectedRows = PersistenceManager.executeUpdate(query, email, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member email (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating staff member email on DB", e);
+            throw new PersistenceException("Could not persist staff member email", e);
         }
     }
 
@@ -160,11 +161,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             int id = ((BaseStaffMember)staffMember).getId();
             affectedRows = PersistenceManager.executeUpdate(query, address, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member address (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating staff member address on DB", e);
+            throw new PersistenceException("Could not persist staff member address", e);
         }
     }
 
@@ -175,11 +176,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             int id = ((BaseStaffMember)staffMember).getId();
             affectedRows = PersistenceManager.executeUpdate(query, taxIdCode, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
+            LOGGER.info("Updated staff member tax id code (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating staff member tax id code on DB", e);
+            throw new PersistenceException("Could not persist staff member tax id code", e);
         }
     }
 
@@ -188,11 +189,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             String query = "DELETE FROM StaffMembers WHERE id = ?";
             affectedRows = PersistenceManager.executeUpdate(query, idStaffMember);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + idStaffMember);
-            LOGGER.info("Deleted vacation");
+                throw new UseCaseLogicException("No staff member found (ID: " + idStaffMember + ")");
+            LOGGER.info("Deleted staff member (ID: " + idStaffMember + ")");
         } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error deleting contract from DB", e);
-            throw new PersistenceException("Could not delete contract", e);
+            LOGGER.log(Level.SEVERE, "Error deleting staff member from DB", e);
+            throw new PersistenceException("Could not delete staff member", e);
         }
     }
 
@@ -201,14 +202,14 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             String query = "INSERT INTO UserRoles (user_id, role_id) VALUES (?, ?);";
             affectedRows = PersistenceManager.executeUpdate(query, idStaffMember, idRole);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Errore nel creare staff member con id: " + id);
+                throw new UseCaseLogicException("Error adding role to staff member (ID: " + idStaffMember + ")");
             // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
             //baseStaffMember.setId(id);
-            LOGGER.info("Saved staff member (ID: " + id + ")");
+            LOGGER.info("Added role to staff member (ID: " + idStaffMember + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error saving staff member to DB", e);
-            throw new PersistenceException("Could not persist staff member", e);
+            LOGGER.log(Level.SEVERE, "Error adding role to staff member", e);
+            throw new PersistenceException("Could not persist role", e);
         } 
     }
 
@@ -217,11 +218,11 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             String query = "DELETE FROM UserRoles WHERE user_id = ? AND role_id = ?";
             affectedRows = PersistenceManager.executeUpdate(query, idStaffMember, idRole);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + idStaffMember);
-            LOGGER.info("Deleted vacation");
+                throw new UseCaseLogicException("No staff member found (ID: " + idStaffMember + ")");
+            LOGGER.info("Deleted role to staff member (ID: " + idStaffMember + ")");
         } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error deleting contract from DB", e);
-            throw new PersistenceException("Could not delete contract", e);
+            LOGGER.log(Level.SEVERE, "Error deleting role from DB", e);
+            throw new PersistenceException("Could not delete role", e);
         }
     }
 

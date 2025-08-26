@@ -2,10 +2,6 @@ package catering.businesslogic.contract;
 
 import java.time.LocalDate;
 
-// poi vedere attributi contract (salary = formula) tanto vale caricare solo dati formula
-// tutti i metodi per calcolarsi attributi falli qua sfruttando ContractType e quelli che implementano
-// in manager metodi CRUD + db tramite persistence
-
 public class ContractContext { 
 
     private int id;
@@ -117,11 +113,5 @@ public class ContractContext {
     public String getType() {
         return contractType.getType();
     }
-
-    // metodi non richiesti, ma citati per motivare pattern strategy
-
-    // calculateTFR()
-    // getNoticePeriodDays()
-    // canBeRenewed()
 
 }

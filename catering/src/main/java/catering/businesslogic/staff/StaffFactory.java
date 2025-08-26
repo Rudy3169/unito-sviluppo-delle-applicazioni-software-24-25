@@ -6,7 +6,7 @@ import catering.businesslogic.UseCaseLogicException;
 
 public interface StaffFactory {
 
-    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException;
+    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode);
 
     public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException;
 
@@ -22,7 +22,7 @@ public interface StaffFactory {
 
     public void modifyStaffMembertaxIdCode(int idStaffMember, String taxIdCode) throws UseCaseLogicException;
 
-    public void deleteStaffMember(int idStaffMember) throws UseCaseLogicException;
+    public void deleteStaffMember(int idStaffMember);
 
     public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException;
 

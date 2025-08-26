@@ -175,8 +175,7 @@ public class Shift {
                     user = staffManager.selectStaffMember(userId);
                     bookings.put(userId, user);
                 } catch (UseCaseLogicException e) {
-                    // TODO Auto-generated catch block
-                    e.printStackTrace();
+                    LOGGER.warning("Staff member (ID: " + userId + ") not found");
                 }
             }
         }, s.id); // Pass s.id as parameter

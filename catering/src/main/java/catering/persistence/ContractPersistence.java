@@ -35,7 +35,7 @@ public class ContractPersistence implements ContractEventReceiver {
             String type = contract.getType();
             affectedRows = PersistenceManager.executeUpdate(query, startDate, endDate, hourlyPay, workingHours, type);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Errore nel creare ferie con id: " + id);
+                throw new UseCaseLogicException("Error creating contract (ID: " + id + ")");
             // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
             contract.setId(id);
@@ -53,8 +53,8 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, startDate, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's start date (ID: " + id + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
             throw new PersistenceException("Could not persist contract's start date", e);
@@ -68,8 +68,8 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, endDate, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's end date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's end date (ID: " + id + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error updating contract's end date on DB", e);
             throw new PersistenceException("Could not persist contract's end date", e);
@@ -83,11 +83,11 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, hourly_pay, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's hourly pay (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating contract's hourly pay on DB", e);
+            throw new PersistenceException("Could not persist contract's hourly pay", e);
         }
     }
 
@@ -98,11 +98,11 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, working_hours, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's working hours (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating contract's working hours on DB", e);
+            throw new PersistenceException("Could not persist contract's working hours", e);
         }
     }
 
@@ -113,11 +113,11 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, bonus, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's bonus ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating contract's bonus on DB", e);
+            throw new PersistenceException("Could not persist contract's bonus", e);
         }
     }
 
@@ -128,11 +128,11 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, totalVacationDays, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Updated contract's total vacation days (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error updating contract's total vacation days on DB", e);
+            throw new PersistenceException("Could not persist contract's total vacation days", e);
         }
     }
 
@@ -143,11 +143,11 @@ public class ContractPersistence implements ContractEventReceiver {
             int id = contract.getId();
             affectedRows = PersistenceManager.executeUpdate(query, type, id);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + id);
-            LOGGER.info("Updated contract's start date ID: " + id + ")");
+                throw new UseCaseLogicException("No contract found (ID: " + id + ")");
+            LOGGER.info("Upgraded contract (ID: " + id + ")");
         } catch (Exception e) {
-            LOGGER.log(Level.SEVERE, "Error updating contract's start date on DB", e);
-            throw new PersistenceException("Could not persist contract's start date", e);
+            LOGGER.log(Level.SEVERE, "Error upgrading contract on DB", e);
+            throw new PersistenceException("Could not upgrade contract", e);
         }
     }
 
@@ -156,8 +156,8 @@ public class ContractPersistence implements ContractEventReceiver {
             String query = "DELETE FROM Contracts WHERE id = ?";
             affectedRows = PersistenceManager.executeUpdate(query, idContract);
             if (affectedRows == 0)
-                throw new UseCaseLogicException("Nessun contratto trovato con id " + idContract);
-            LOGGER.info("Deleted vacation");
+                throw new UseCaseLogicException("No contract found (ID: " + idContract + ")");
+            LOGGER.info("Deleted contract (ID: " + idContract + ")");
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error deleting contract from DB", e);
             throw new PersistenceException("Could not delete contract", e);
@@ -195,13 +195,13 @@ public class ContractPersistence implements ContractEventReceiver {
                     contractHolder[0] = contract;
                 }
             }, id);
-            LOGGER.info("Selected contract");
             if (!contractFound[0]) 
                 return null;
+            LOGGER.info("Selected contract (ID: " + idContract + ")");
             return contractHolder[0];
         } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error selecting a contract from DB", e);
-            throw new PersistenceException("Could not retrieve vacation", e);
+            LOGGER.log(Level.SEVERE, "Error selecting contract from DB", e);
+            throw new PersistenceException("Could not retrieve contract", e);
         }
     }
 

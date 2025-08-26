@@ -4,6 +4,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Service;
@@ -14,8 +15,10 @@ import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
+import catering.util.LogManager;
 
 public class SummarySheet {
+    private static final Logger LOGGER = LogManager.getLogger(SummarySheet.class);
 
     /**
      * Loads all summary sheets from the database
@@ -125,8 +128,7 @@ public class SummarySheet {
             try {
                 s.owner = staffManager.selectStaffMember(ownerIds.get(i));
             } catch (UseCaseLogicException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
+                LOGGER.warning("Staff member (ID: " + ownerIds.get(i) + ") not found");
             }
             s.taskList = KitchenTask.loadAllTasksBySumSheetId(s.id);
             s.assignmentList = Assignment.loadAllAssignmentsBySumSheetId(s.id);

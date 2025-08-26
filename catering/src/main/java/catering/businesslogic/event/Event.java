@@ -177,12 +177,8 @@ public class Event {
                 try {
                     e.chef = staffManager.selectStaffMember(rs.getInt("chef_id"));
                 } catch (UseCaseLogicException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                } catch (SQLException e1) {
-                    // TODO Auto-generated catch block
-                    e1.printStackTrace();
-                }
+                    LOGGER.warning("Staff member (ID: " + rs.getInt("chef_id") + ") not found");
+                } 
                 events.add(e);
             }
         });
@@ -223,13 +219,8 @@ public class Event {
                 try {
                     e.chef = staffManager.selectStaffMember(rs.getInt("chef_id"));
                 } catch (UseCaseLogicException e1) {
-                    // TODO Auto-generated catch block
+                    LOGGER.warning("Staff member (ID: " + rs.getInt("chef_id") + ") not found");
                     e.chef = null;
-                    e1.printStackTrace();
-                } catch (SQLException e1) {
-                    // TODO Auto-generated catch block
-                    e.chef = null;
-                    e1.printStackTrace();
                 }
 
                 eventHolder[0] = e;

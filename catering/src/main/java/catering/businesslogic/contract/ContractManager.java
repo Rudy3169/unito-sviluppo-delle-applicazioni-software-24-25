@@ -32,8 +32,9 @@ public class ContractManager implements ContractFactory {
     public int createContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
         int workingHours, ContractType contracType, int idStaffMember
-    ) throws UseCaseLogicException {
-        LOGGER.info("Creating new occasional contract");
+    ) {
+        LOGGER.info("Creating new contract with start date: " + contractStartDate + ", end date: " + contractEndDate +
+        ", working hours: " + workingHours + ", type: " + contracType.getType());
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
@@ -43,8 +44,8 @@ public class ContractManager implements ContractFactory {
         return currentContract.getId();
     }
  
-    public ContractContext selectContract(int idContract) { 
-        LOGGER.info("Selecting a contract");
+    public ContractContext selectContract(int idContract) throws UseCaseLogicException { 
+        LOGGER.info("Selecting contract (ID: " + idContract + ")");
         // TODO: get current user and check if is owner as the below example
         /*if (!user.isChef()) {
             throw new UseCaseLogicException("message");
@@ -54,7 +55,7 @@ public class ContractManager implements ContractFactory {
         ContractEventReceiver firstReceiver = eventReceivers.get(0);
         currentContract = firstReceiver.findContractById(idContract);
         if (currentContract == null)
-            throw new IllegalStateException("No contract found");
+            throw new UseCaseLogicException("No contract found");
         return currentContract;
     }
 
@@ -112,7 +113,7 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Float) {
                     Float newHourlyPay = (Float) field;
                     if (newHourlyPay == null || newHourlyPay < 1)
-                        throw new UseCaseLogicException("Tariffa oraria sbagliata");
+                        throw new UseCaseLogicException("Hourly pay invalid");
                     currentContract.setHourlyPay(newHourlyPay);
                     LOGGER.info("Changing hourly pay contract");
                 }
@@ -123,7 +124,7 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Integer) {
                     Integer newWorkingHours = (Integer) field;
                     if (newWorkingHours == null || newWorkingHours < 1 || newWorkingHours > 165)
-                        throw new UseCaseLogicException("Ore lavorative sbagliate");
+                        throw new UseCaseLogicException("Working hours invalid");
                     currentContract.setWorkingHours(newWorkingHours);
                     LOGGER.info("Changing working hours contract");
                 }
@@ -134,31 +135,35 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Integer) {
                     Integer newBonusPercentage = (Integer) field;
                     if (newBonusPercentage == null || newBonusPercentage < 1 || newBonusPercentage > 100)
-                        throw new UseCaseLogicException("Percentuale bonus sbagliata");
+                        throw new UseCaseLogicException("Bonus percentage invalid");
                     float salary = currentContract.calculateSalary();
                     currentContract.calculateBonus(newBonusPercentage, salary);
                     LOGGER.info("Changing bonus contract");
                 }
+                else 
+                    throw new IllegalArgumentException("Expected a Integer for BONUS");
             }
             case TOTAL_VACATION_DAYS -> {
                 if (field instanceof Integer) {
                     Integer newTotalVacationDays = (Integer) field;
                     if (newTotalVacationDays == null || newTotalVacationDays < 1)
-                        throw new UseCaseLogicException("Giorni totali ferie sbagliati");
+                        throw new UseCaseLogicException("Total vacation days invalid");
 
                     if (currentContract.getContractType() instanceof Permanent permanent) {
                         permanent.setTotalVacationDays(newTotalVacationDays);
                     } else 
-                        throw new IllegalArgumentException("Il contratto non è permanente");
+                        throw new IllegalArgumentException("Contract is not permanent");
 
                     LOGGER.info("Changing total vacation days contract");
                 }
+                else 
+                    throw new IllegalArgumentException("Expected a Integer for TOTAL_VACATION_DAYS");
             }
         }
         notifyContractUpdated(currentContract, updatedField);
     } 
 
-    public void upgradeToPermanent(int idContract) {
+    public void upgradeToPermanent(int idContract) throws UseCaseLogicException {
         currentContract = selectContract(idContract);
         if (currentContract.getContractType() instanceof Permanent) {
             ContractType contractType = new Permanent();
@@ -166,11 +171,11 @@ public class ContractManager implements ContractFactory {
             LOGGER.info("Upgrading a contract to permanent"); 
             notifyContractUpgraded(currentContract);
         } else 
-            throw new IllegalArgumentException("Il contratto è già permanente");
+            throw new IllegalArgumentException("The contract is already permanent");
     }
 
-    public void deleteContract(int idContract) throws UseCaseLogicException {
-        LOGGER.info("Deleting a contract"); 
+    public void deleteContract(int idContract) {
+        LOGGER.info("Deleting contract (ID: " + idContract + ")"); 
         notifyContractDeleted(idContract);
     }  
 

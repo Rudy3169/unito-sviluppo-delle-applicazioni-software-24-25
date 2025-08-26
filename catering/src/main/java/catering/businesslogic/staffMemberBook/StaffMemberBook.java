@@ -43,7 +43,7 @@ public class StaffMemberBook {
             return staffMemberBook;
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error selecting a staff member from DB", e);
-            throw new PersistenceException("Could not retrieve staff member", e);
+            throw new PersistenceException("Could not retrieve staff member book", e);
         }
     }
 

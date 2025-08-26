@@ -4,6 +4,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.shift.Shift;
@@ -13,11 +14,13 @@ import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
 import catering.persistence.PersistenceManager;
 import catering.persistence.ResultHandler;
+import catering.util.LogManager;
 
 /**
  * Represents a task assignment to a shift and optionally a cook
  */
 public class Assignment {
+    private static final Logger LOGGER = LogManager.getLogger(Assignment.class);
 
     private int id;
     private Shift shift;
@@ -111,8 +114,7 @@ public class Assignment {
             try {
                 a.cook = staffManager.selectStaffMember(cookIds.get(i));
             } catch (UseCaseLogicException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
+                LOGGER.warning("Staff member (ID: " + cookIds.get(i) + ") not found");
             }
             a.task = KitchenTask.loadTaskById(taskIds.get(i));
             a.shift = Shift.loadItemById(shiftIds.get(i));

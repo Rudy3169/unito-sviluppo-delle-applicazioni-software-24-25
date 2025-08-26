@@ -9,7 +9,7 @@ public interface ContractFactory {
     public int createContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
         int workingHours, ContractType contractType, int idStaffMember
-    ) throws UseCaseLogicException;
+    );
 
     public ContractContext selectContract(int idContract) throws UseCaseLogicException; 
 
@@ -25,6 +25,8 @@ public interface ContractFactory {
 
     public void modifyContractTotalVacationDays(int idContract, int totalVacationDays) throws UseCaseLogicException;
 
-    public void deleteContract(int idContract) throws UseCaseLogicException;
+    public void upgradeToPermanent(int idContract) throws UseCaseLogicException;
+
+    public void deleteContract(int idContract);
 
 }
