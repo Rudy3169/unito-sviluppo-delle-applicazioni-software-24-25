@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
+import catering.businesslogic.staff.StaffMember;
 import catering.service.Validation;
 import catering.util.LogManager;
 
@@ -16,6 +19,8 @@ public class ContractManager implements ContractFactory {
 
     private ArrayList<ContractEventReceiver> eventReceivers;
 
+    private StaffMember user;
+
     public enum ContractUpdatedField {
         START_DATE,
         END_DATE,
@@ -25,31 +30,36 @@ public class ContractManager implements ContractFactory {
         TOTAL_VACATION_DAYS
     }
 
+    public ContractManager(StaffMember user) {
+        eventReceivers = new ArrayList<>();
+        this.user = user;
+    }
+
     public ContractManager() {
         eventReceivers = new ArrayList<>();
+    }
+
+    private boolean isOwner() {
+        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
     }
 
     public int createContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
         int workingHours, ContractType contracType, int idStaffMember
-    ) {
+    ) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Creating new contract with start date: " + contractStartDate + ", end date: " + contractEndDate +
         ", working hours: " + workingHours + ", type: " + contracType.getType());
-        // TODO: get current user and check if is owner as the below example
-        /*if (!user.isChef()) {
-            throw new UseCaseLogicException("message");
-        }*/
         currentContract = new ContractContext(contractStartDate, contractEndDate, hourlyPay, workingHours, contracType, idStaffMember);
         notifyContractCreated(currentContract);
         return currentContract.getId();
     }
  
     public ContractContext selectContract(int idContract) throws UseCaseLogicException { 
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Selecting contract (ID: " + idContract + ")");
-        // TODO: get current user and check if is owner as the below example
-        /*if (!user.isChef()) {
-            throw new UseCaseLogicException("message");
-        }*/
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
         ContractEventReceiver firstReceiver = eventReceivers.get(0);
@@ -84,6 +94,8 @@ public class ContractManager implements ContractFactory {
     }
 
     private void modifyContract(int idContract, Object field, ContractUpdatedField updatedField) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         currentContract = selectContract(idContract);
 
         switch(updatedField) {
@@ -164,6 +176,8 @@ public class ContractManager implements ContractFactory {
     } 
 
     public void upgradeToPermanent(int idContract) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         currentContract = selectContract(idContract);
         if (currentContract.getContractType() instanceof Permanent) {
             ContractType contractType = new Permanent();
@@ -174,7 +188,9 @@ public class ContractManager implements ContractFactory {
             throw new IllegalArgumentException("The contract is already permanent");
     }
 
-    public void deleteContract(int idContract) {
+    public void deleteContract(int idContract) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Deleting contract (ID: " + idContract + ")"); 
         notifyContractDeleted(idContract);
     }  

@@ -5,6 +5,9 @@ import java.util.ArrayList;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.staff.BaseStaffMember;
+import catering.businesslogic.staff.StaffManager.StaffMemberRole;
+import catering.businesslogic.staff.StaffMember;
 import catering.service.Validation;
 import catering.service.ContractVacationService.ApprovalType;
 import catering.util.LogManager;
@@ -17,21 +20,30 @@ public class VacationManager implements VacationFactory {
 
     private ArrayList<VacationEventReceiver> eventReceivers;
 
+    private StaffMember user;
+
     private enum UpdatedField {
         START_DATE,
         END_DATE
+    }
+
+    public VacationManager(StaffMember user) {
+        eventReceivers = new ArrayList<>();
+        this.user = user;
     }
 
     public VacationManager() {
         eventReceivers = new ArrayList<>();
     }
 
+    private boolean isOwner() {
+        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
+    }
+
     public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Creating new vacation with start date: " + vacationStartDate + " and end date: " + vacationEndDate);
-        // TODO: get current user and check if is owner as the below example
-        /*if (!user.isChef()) {
-            throw new UseCaseLogicException("message");
-        }*/
         Validation.validateDates(vacationStartDate, vacationEndDate);
         currentVacation = new Vacation(vacationStartDate, vacationEndDate, idContract);
         notifyVacationCreated(currentVacation);
@@ -39,11 +51,9 @@ public class VacationManager implements VacationFactory {
     }
 
     public Vacation selectVacation(int idVacation) throws UseCaseLogicException { 
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Selecting vacation (ID: " + idVacation + ")");
-        // TODO: get current user and check if is owner as the below example
-        /*if (!user.isChef()) {
-            throw new UseCaseLogicException("message");
-        }*/
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
         VacationEventReceiver firstReceiver = eventReceivers.get(0);
@@ -62,6 +72,8 @@ public class VacationManager implements VacationFactory {
     }
 
     private void modifyVacationDates(int idVacation, LocalDate newDate, UpdatedField updatedField) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         currentVacation = selectVacation(idVacation);
 
         LocalDate currentStartDate = currentVacation.getVacationStartDate();
@@ -82,18 +94,26 @@ public class VacationManager implements VacationFactory {
         notifyVacationUpdated(currentVacation, updatedField);
     }
 
-    public void approvalVacation(int idVacation, ApprovalType approvalType) { 
+    public void approvalVacation(int idVacation, ApprovalType approvalType) throws UseCaseLogicException{ 
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
+        LOGGER.info("Setting approval vacation (ID: " + idVacation + ")"); 
         notifyVacationApproval(idVacation, approvalType);
     }
 
-    public boolean hasVacations(int idContract) {
+    public boolean hasVacations(int idContract) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
+        LOGGER.info("Checking existance vacation (ID_contract: " + idContract + ")"); 
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
         VacationEventReceiver firstReceiver = eventReceivers.get(0);
         return firstReceiver.hasVacations(idContract);
     }
 
-    public void deleteVacation(int idVacation) {
+    public void deleteVacation(int idVacation) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Deleting vacation (ID: " + idVacation + ")"); 
         notifyVacationDeleted(idVacation);
     }

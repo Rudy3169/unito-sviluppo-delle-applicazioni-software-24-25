@@ -18,6 +18,8 @@ public class StaffManager implements StaffFactory{
 
     private static Set<Integer> currentUserRoles = new HashSet<>();
 
+    private StaffMember user;
+
     public enum StaffMemberUpdatedField {
         NAME,
         PHONE_NUMBER,
@@ -53,6 +55,11 @@ public class StaffManager implements StaffFactory{
         }
     }
 
+    public StaffManager(StaffMember user) {
+        eventReceivers = new ArrayList<>();
+        this.user = user;
+    }
+
     public StaffManager() {
         eventReceivers = new ArrayList<>();
     }
@@ -62,7 +69,17 @@ public class StaffManager implements StaffFactory{
         currentUserRoles.addAll(roles);
     }
 
-    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) {
+    private boolean isOwner() {
+        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
+    }
+
+    private boolean isOrganizer() {
+        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.ORGANIZER);
+    }
+
+    public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Creating new staff member with name: " + name + ", phone number: " + phoneNumber
         + ", email: " + email + ", address: " + address + ", tax id code: " + taxIdCode);
         currentStaffMember = new BaseStaffMember(name, phoneNumber, email, address, taxIdCode);
@@ -71,6 +88,8 @@ public class StaffManager implements StaffFactory{
     }
 
     public StaffMember selectStaffMember(int idStaffMember) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         LOGGER.info("Selecting staff member (ID: " + idStaffMember + ")");
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
@@ -82,6 +101,8 @@ public class StaffManager implements StaffFactory{
     }
 
     public Set<Integer> selectStaffMemberRoles(int idStaffMember) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         LOGGER.info("Selecting roles of staff member (ID: " + idStaffMember + ")");
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
@@ -93,6 +114,8 @@ public class StaffManager implements StaffFactory{
     }
 
     public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
         currentStaffMember = selectStaffMember(idStaffMember);
         if (((BaseStaffMember) currentStaffMember).getAddress() != null)
             throw new UseCaseLogicException("Address already exists");
@@ -120,6 +143,8 @@ public class StaffManager implements StaffFactory{
     }
 
     private void modifyStaffMember(int idStaffMember, Object field, StaffMemberUpdatedField updatedField) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         currentStaffMember = selectStaffMember(idStaffMember);
         BaseStaffMember baseStaffMember = (BaseStaffMember) currentStaffMember;
 
@@ -173,12 +198,17 @@ public class StaffManager implements StaffFactory{
         notifyStaffMemberUpdated(baseStaffMember, updatedField);
     }
 
-    public void deleteStaffMember(int idStaffMember) {
+    public void deleteStaffMember(int idStaffMember) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         LOGGER.info("Deleting staff member (ID: " + idStaffMember + ")"); 
         notifyStaffMemberDeleted(idStaffMember);
     } 
 
     public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
+
         if (!StaffMemberRole.existsRole(role) || (StaffMemberRole.valueOf(role.toUpperCase()) == StaffMemberRole.OWNER))
             throw new UseCaseLogicException("Role invalid: " + role);
         StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
@@ -200,6 +230,9 @@ public class StaffManager implements StaffFactory{
 
     
     public void removeStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizers");
+
         if (!StaffMemberRole.existsRole(role))
             throw new UseCaseLogicException("Role invalid: " + role);
         StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());

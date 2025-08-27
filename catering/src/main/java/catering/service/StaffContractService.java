@@ -7,7 +7,9 @@ import catering.businesslogic.contract.ContractFactory;
 import catering.businesslogic.contract.ContractType;
 import catering.businesslogic.contract.Occasional;
 import catering.businesslogic.contract.Permanent;
+import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffFactory;
+import catering.businesslogic.staff.StaffMember;
 
 public class StaffContractService {
 
@@ -41,7 +43,9 @@ public class StaffContractService {
         int workingHours, ContractType contractType, int idStaffMember
     ) throws UseCaseLogicException {
         Validation.validateContract(contractStartDate, contractEndDate, hourlyPay, workingHours);
-        staffManager.selectStaffMember(idStaffMember);
+        StaffMember staffMember = staffManager.selectStaffMember(idStaffMember);
+        if ((((BaseStaffMember)staffMember).getAddress() == null) || (((BaseStaffMember)staffMember).getTaxIdCode() == null))
+            throw new UseCaseLogicException("Staff member profile must be complete to create a contract");
         contractManager.createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, contractType, idStaffMember);
     }
 

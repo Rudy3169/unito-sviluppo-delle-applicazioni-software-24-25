@@ -15,10 +15,10 @@ public interface VacationFactory {
 
     public void modifyVacationEndDate(int idVacation, LocalDate vacationEndDate) throws UseCaseLogicException;
 
-    public void approvalVacation(int idVacation, ApprovalType ApprovalType);
+    public void approvalVacation(int idVacation, ApprovalType ApprovalType) throws UseCaseLogicException;
 
-    public boolean hasVacations(int idContract);
+    public boolean hasVacations(int idContract) throws UseCaseLogicException;
 
-    public void deleteVacation(int idVacation);
+    public void deleteVacation(int idVacation) throws UseCaseLogicException;
 
 }

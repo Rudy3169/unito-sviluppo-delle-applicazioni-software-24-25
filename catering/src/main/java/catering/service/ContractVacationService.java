@@ -29,18 +29,6 @@ public class ContractVacationService {
         this.vacationManager = vacationManager;
     }
 
-    // TODO: gestire eccezioni nel metodo che chiama questi (test)
-    /*
-     *  try {
-            vacationManager.createVacation(LocalDate.now(), LocalDate.now().plusDays(5));
-            System.out.println("Vacation created successfully.");
-        } catch (UseCaseLogicException e) {
-            System.err.println("Business rule violation: " + e.getMessage());
-        } catch (PersistenceException e) {
-            System.err.println("Database error while saving vacation: " + e.getMessage());
-        }
-     */
-
     public void createVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
         Validation.validateDates(vacationStartDate, vacationEndDate);
 
