@@ -2,7 +2,10 @@ package catering.businesslogic.user;
 
 import java.util.Set;
 import java.util.logging.Logger;
+
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
+import catering.businesslogic.contract.ContractManager;
 import catering.businesslogic.staff.Chef;
 import catering.businesslogic.staff.Cooker;
 import catering.businesslogic.staff.Organizer;
@@ -10,6 +13,7 @@ import catering.businesslogic.staff.Owner;
 import catering.businesslogic.staff.ServiceStaff;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.staff.StaffMember;
+import catering.businesslogic.vacation.VacationManager;
 import catering.util.LogManager;
 
 public class UserManager {
@@ -40,13 +44,20 @@ public class UserManager {
     }*/
 
     private StaffManager staffManager;
+    private ContractManager contractManager;
+    private VacationManager vacationManager;
     private StaffMember currentStaffMember;
 
     public void fakeLogin(int id) throws UseCaseLogicException {
         LOGGER.info("Attempting login for user: " + id);
 
+        staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
+        contractManager = (ContractManager)CatERing.getInstance().getContractFactory();
+        vacationManager = (VacationManager)CatERing.getInstance().getVacationFactory();
+
         // recupera lo StaffMember "base"
         StaffMember staffMember = staffManager.selectStaffMember(id);
+        setCurrentUser(staffMember);
 
         // recupera i ruoli di quello staff
         Set<Integer> roles = staffManager.selectStaffMemberRoles(id);
@@ -58,12 +69,18 @@ public class UserManager {
 
         // costruisce il decorator in base ai ruoli
         this.currentStaffMember = decorateWithRoles(staffMember, roles);
-
+        staffManager.setUser();
+        contractManager.setUser();
+        vacationManager.setUser();
         LOGGER.info("User successfully logged in: " + id);
     }
 
     public StaffMember getCurrentUser() {
         return currentStaffMember;
+    }
+
+    public void setCurrentUser(StaffMember user) {
+        currentStaffMember = user;
     }
 
     private StaffMember decorateWithRoles(StaffMember base, Set<Integer> roles) {

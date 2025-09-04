@@ -17,4 +17,12 @@ public class Organizer extends StaffRoleDecorator {
         return roles;
     }
 
+    public int getId() {
+        return super.getId();
+    }
+
+    /*protected StaffMemberRole getRole() {
+        return StaffMemberRole.ORGANIZER;
+    }*/
+
 }

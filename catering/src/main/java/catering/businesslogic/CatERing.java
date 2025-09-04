@@ -9,6 +9,7 @@ import catering.businesslogic.recipe.RecipeManager;
 import catering.businesslogic.shift.ShiftManager;
 import catering.businesslogic.staff.StaffFactory;
 import catering.businesslogic.staff.StaffManager;
+import catering.businesslogic.user.TaskFactory;
 import catering.businesslogic.user.UserManager;
 import catering.businesslogic.vacation.VacationFactory;
 import catering.businesslogic.vacation.VacationManager;
@@ -18,8 +19,7 @@ import catering.persistence.KitchenTaskPersistence;
 import catering.persistence.MenuPersistence;
 import catering.persistence.StaffMemberPersistence;
 import catering.persistence.VacationPersistence;
-import catering.service.ContractVacationService;
-import catering.service.StaffContractService;
+import catering.service.StaffContractVacationService;
 
 public class CatERing {
     //TODO: devo fare qualcosa qui?
@@ -43,8 +43,7 @@ public class CatERing {
     private StaffFactory staffFactory;
     private VacationFactory vacationFactory;
 
-    private StaffContractService staffContractService;
-    private ContractVacationService contractVacationService;
+    private StaffContractVacationService staffContractVacationService;
 
     private MenuPersistence menuPersistence;
     private KitchenTaskPersistence kitchenTaskPersistence;
@@ -52,6 +51,8 @@ public class CatERing {
     private ContractPersistence contractPersistence;
     private StaffMemberPersistence staffMemberPersistence;
     private VacationPersistence vacationPersistence;
+
+    private TaskFactory taskFactory;
 
 
     private CatERing()  {
@@ -61,12 +62,11 @@ public class CatERing {
         eventMgr = new EventManager();
         kitchenTaskMgr = new KitchenTaskManager();
         shiftMgr = new ShiftManager(); 
-        contractFactory = new ContractManager();
-        staffFactory = new StaffManager();
-        vacationFactory = new VacationManager();
-
-        staffContractService = new StaffContractService(staffFactory, contractFactory);
-        contractVacationService = new ContractVacationService(contractFactory, vacationFactory);
+        taskFactory = new TaskFactory();
+        contractFactory = taskFactory.createContractFactory();
+        staffFactory = taskFactory.createStaffFactory();
+        vacationFactory = taskFactory.createVacationFactory();
+        staffContractVacationService = taskFactory.createStaffContractVacationService(staffFactory, contractFactory, vacationFactory);
 
         menuPersistence = new MenuPersistence();
         kitchenTaskPersistence = new KitchenTaskPersistence();
@@ -101,8 +101,7 @@ public class CatERing {
         System.out.println("- Contract Manager: " + (app.getContractFactory() != null ? "OK" : "NOT AVAILABLE"));
         System.out.println("- Vacation Manager: " + (app.getVacationFactory()!= null ? "OK" : "NOT AVAILABLE"));
 
-        System.out.println("- Staff & Contract Service: " + (app.getStaffContractService() != null ? "OK" : "NOT AVAILABLE"));
-        System.out.println("- Contract & Vacation Service: " + (app.contractVacationService != null ? "OK" : "NOT AVAILABLE"));
+        System.out.println("- Staff, Contract & Vacation Service: " + (app.getStaffContractVacationService() != null ? "OK" : "NOT AVAILABLE"));
     }
 
     public KitchenTaskManager getKitchenTaskManager() {
@@ -165,12 +164,8 @@ public class CatERing {
         return vacationFactory;
     }
 
-    public StaffContractService getStaffContractService() {
-        return staffContractService;
-    }
-
-    public ContractVacationService getContractVacationService() {
-        return contractVacationService;
+    public StaffContractVacationService getStaffContractVacationService() {
+        return staffContractVacationService;
     }
 
 }

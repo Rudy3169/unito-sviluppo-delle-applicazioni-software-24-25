@@ -6,6 +6,8 @@ import catering.businesslogic.UseCaseLogicException;
 
 public interface StaffFactory {
 
+    public int createStaffMember(String name, String phoneNumber, String email) throws UseCaseLogicException;
+
     public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException;
 
     public void completeStaffMember(int idStaffMember, String address, String taxIdCode) throws UseCaseLogicException;

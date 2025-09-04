@@ -1,5 +1,6 @@
 package catering.businesslogic.shift;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager;
@@ -164,7 +165,7 @@ public class Shift {
     private static Map<Integer, StaffMember> loadBookings(Shift s) {
         Map<Integer, StaffMember> bookings = new HashMap<>();
         String query = "SELECT user_id FROM ShiftBookings WHERE shift_id = ?";
-        StaffManager staffManager = new StaffManager();
+        StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -238,19 +239,19 @@ public class Shift {
     // Save a booking to the database
     public void saveBooking(StaffMember user) {
         String query = "INSERT INTO ShiftBookings (shift_id, user_id) VALUES (?, ?)";
-        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)user).getId());
+        PersistenceManager.executeUpdate(query, this.id, user.getId());
 
         // Update local cache
-        bookedUsers.put(((BaseStaffMember)user).getId(), user);
+        bookedUsers.put(user.getId(), user);
     }
 
     // Remove a booking from the database
     public void removeBooking(StaffMember user) {
         String query = "DELETE FROM ShiftBookings WHERE shift_id = ? AND user_id = ?";
-        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)user).getId());
+        PersistenceManager.executeUpdate(query, this.id, user.getId());
 
         // Update local cache
-        bookedUsers.remove(((BaseStaffMember)user).getId());
+        bookedUsers.remove(user.getId());
     }
 
     // INSTANCE METHODS
@@ -268,29 +269,29 @@ public class Shift {
     }
 
     public void addBooking(StaffMember u) {
-        if (this.bookedUsers.containsKey(((BaseStaffMember)u).getId())) {
+        if (this.bookedUsers.containsKey(u.getId())) {
             LOGGER.warning("User " + ((BaseStaffMember)u).getName() + " is already booked for this shift");
             return;
         }
 
         String query = "INSERT INTO ShiftBookings (shift_id, user_id) VALUES (?, ?)";
-        PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)u).getId());
+        PersistenceManager.executeUpdate(query, this.id, u.getId());
 
-        this.bookedUsers.put(((BaseStaffMember)u).getId(), u);
+        this.bookedUsers.put(u.getId(), u);
         LOGGER.info("Added booking for user " + ((BaseStaffMember)u).getName() + " to shift ID " + this.id);
     }
 
     public StaffMember removeBookedUser(StaffMember u) {
-        if (!this.bookedUsers.containsKey(((BaseStaffMember)u).getId())) {
+        if (!this.bookedUsers.containsKey(u.getId())) {
             LOGGER.warning("User " + ((BaseStaffMember)u).getName() + " is not booked for this shift");
             return null;
         }
 
         String query = "DELETE FROM ShiftBookings WHERE shift_id = ? AND user_id = ?";
-        int rowsAffected = PersistenceManager.executeUpdate(query, this.id, ((BaseStaffMember)u).getId());
+        int rowsAffected = PersistenceManager.executeUpdate(query, this.id, u.getId());
 
         if (rowsAffected > 0) {
-            StaffMember removed = this.bookedUsers.remove(((BaseStaffMember)u).getId());
+            StaffMember removed = this.bookedUsers.remove(u.getId());
             LOGGER.info("Removed booking for user " + ((BaseStaffMember)u).getName() + " from shift ID " + this.id);
             return removed;
         } else {

@@ -40,6 +40,10 @@ public class BaseStaffMember implements StaffMember {
         roles = new HashSet<>();
     }
 
+    public BaseStaffMember() {
+        this.roles = null;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -90,6 +94,18 @@ public class BaseStaffMember implements StaffMember {
 
     public Set<StaffMemberRole> whoIs() {
         return roles;
+    }
+
+    public String toString() {
+        return "BaseStaffMember{" +
+            "id=" + id +
+            ", name='" + name + '\'' +
+            ", phoneNumber='" + phoneNumber + '\'' +
+            ", email='" + email + '\'' +
+            ", address='" + address + '\'' +
+            ", taxIdCode='" + taxIdCode + '\'' +
+            ", roles=" + (roles != null ? roles : "[]") +
+            '}';
     }
 
     /*public void displayInfo() {

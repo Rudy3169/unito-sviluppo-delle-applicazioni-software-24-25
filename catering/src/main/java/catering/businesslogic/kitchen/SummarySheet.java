@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Service;
 import catering.businesslogic.shift.Shift;
@@ -72,7 +73,7 @@ public class SummarySheet {
             @Override
             public void handleBatchItem(PreparedStatement ps, int batchCount) throws SQLException {
                 ps.setInt(1, s.service.getId());
-                ps.setInt(2, ((BaseStaffMember)s.owner).getId());
+                ps.setInt(2, s.owner.getId());
             }
 
             @Override
@@ -86,7 +87,7 @@ public class SummarySheet {
 
         if (result[0] > 0) {
             if (!s.assignmentList.isEmpty()) {
-                int cookId = ((BaseStaffMember)s.owner).getId(); 
+                int cookId = s.owner.getId(); 
                 Assignment.saveAllNewAssignment(s.id, s.assignmentList, cookId);
             }
 
@@ -107,7 +108,7 @@ public class SummarySheet {
         ArrayList<SummarySheet> summarySheets = new ArrayList<>();
         ArrayList<Integer> serviceIds = new ArrayList<>();
         ArrayList<Integer> ownerIds = new ArrayList<>();
-        StaffManager staffManager = new StaffManager();
+        StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -194,7 +195,7 @@ public class SummarySheet {
     }
 
     public boolean isOwner(StaffMember user) {
-        return ((BaseStaffMember)owner).getId() == ((BaseStaffMember)owner).getId();
+        return owner.getId() == user.getId();
     }
 
     public Assignment modifyAssignment(Assignment ass, Shift shift, StaffMember cook) throws SummarySheetException {
@@ -247,7 +248,7 @@ public class SummarySheet {
     public String toString() {
         StringBuilder sb = new StringBuilder("\n\nSummarySheet [ID: ")
                 .append(id)
-                .append(", Owner: ").append(owner != null ? ((BaseStaffMember)owner).getName() : "none");
+                .append(", Owner: ").append(owner != null ? owner.getId() : "none");
 
         // Service info
         if (service != null) {

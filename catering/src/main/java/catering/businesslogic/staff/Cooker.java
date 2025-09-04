@@ -16,5 +16,13 @@ public class Cooker extends StaffRoleDecorator {
         roles.add(StaffMemberRole.COOKER);
         return roles;
     }
+
+    public int getId() {
+        return super.getId();
+    }
+
+    /*protected StaffMemberRole getRole() {
+        return StaffMemberRole.COOKER;
+    }*/
     
 }

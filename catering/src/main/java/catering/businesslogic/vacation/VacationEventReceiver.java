@@ -1,6 +1,8 @@
 package catering.businesslogic.vacation;
 
-import catering.service.ContractVacationService.ApprovalType;
+import java.util.HashSet;
+
+import catering.service.StaffContractVacationService.ApprovalType;
 
 public interface VacationEventReceiver {
 
@@ -17,5 +19,7 @@ public interface VacationEventReceiver {
     public Vacation findVacationById(int idVacation);
 
     public boolean hasVacations(int idContract);
+
+    public HashSet<Integer> findVacationsByContract(int idContract);
 
 }

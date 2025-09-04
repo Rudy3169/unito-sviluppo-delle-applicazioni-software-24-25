@@ -6,8 +6,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
-import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.staff.StaffMember;
 import catering.persistence.PersistenceManager;
@@ -27,7 +27,7 @@ public class Event {
     private Date dateEnd;
     private StaffMember chef;
     private ArrayList<Service> services;
-    private StaffManager staffManager = new StaffManager();
+    private static StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
 
     public Event() {
         services = new ArrayList<>();
@@ -76,7 +76,7 @@ public class Event {
     }
 
     public int getChefId() {
-        return chef != null ? ((BaseStaffMember)chef).getId() : 0;
+        return chef != null ? chef.getId() : 0;
     }
 
     public void setChef(StaffMember chef) {
@@ -164,8 +164,6 @@ public class Event {
     public static ArrayList<Event> loadAllEvents() {
         ArrayList<Event> events = new ArrayList<>();
         String query = "SELECT * FROM Events ORDER BY date_start DESC";
-        StaffManager staffManager = new StaffManager();
-
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
             public void handle(ResultSet rs) throws SQLException {
@@ -204,7 +202,7 @@ public class Event {
     private static Event loadEventByQuery(String query, Object param) {
         final Event[] eventHolder = new Event[1];
         final boolean[] eventFound = new boolean[1];
-        StaffManager staffManager = new StaffManager();
+        //StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override

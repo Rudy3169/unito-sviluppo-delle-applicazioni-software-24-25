@@ -6,6 +6,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.shift.Shift;
 import catering.businesslogic.staff.BaseStaffMember;
@@ -92,7 +93,7 @@ public class Assignment {
         ArrayList<Integer> shiftIds = new ArrayList<>();
         ArrayList<Integer> taskIds = new ArrayList<>();
         ArrayList<Integer> cookIds = new ArrayList<>();
-        StaffManager staffManager = new StaffManager();
+        StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
             @Override
@@ -133,7 +134,7 @@ public class Assignment {
         String upd = "UPDATE Assignment SET shift_id = ?, cook_id = ? WHERE id = ?";
         PersistenceManager.executeUpdate(upd,
                 a.shift.getId(),
-                (a.cook == null ? 0 : ((BaseStaffMember)a.cook).getId()),
+                (a.cook == null ? 0 : a.cook.getId()),
                 a.id);
     }
 
@@ -185,7 +186,7 @@ public class Assignment {
                 id,
                 a.shift.getId(),
                 a.task.getId(),
-                (a.cook == null ? 0 : ((BaseStaffMember)a.cook).getId()));
+                (a.cook == null ? 0 : (a.cook).getId()));
         a.id = PersistenceManager.getLastId();
 
     }

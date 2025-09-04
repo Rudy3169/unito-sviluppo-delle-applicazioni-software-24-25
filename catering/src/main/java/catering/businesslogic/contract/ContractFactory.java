@@ -29,4 +29,6 @@ public interface ContractFactory {
 
     public void deleteContract(int idContract) throws UseCaseLogicException;
 
+    public boolean hasContract(int idStaffMember) throws UseCaseLogicException;
+
 }

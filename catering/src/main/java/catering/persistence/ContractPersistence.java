@@ -3,8 +3,7 @@ package catering.persistence;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
+import java.sql.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -27,13 +26,14 @@ public class ContractPersistence implements ContractEventReceiver {
 
     public void updateContractCreated(ContractContext contract) {
         try {
-            String query = "INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, type) VALUES (?, ?, ?, ?, ?);";
+            String query = "INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, type, staff_member_id) VALUES (?, ?, ?, ?, ?, ?);";
             LocalDate startDate = contract.getContractStartDate();
             LocalDate endDate = contract.getContractEndDate();
             float hourlyPay = contract.getHourlyPay();
             int workingHours = contract.getWorkingHours();
             String type = contract.getType();
-            affectedRows = PersistenceManager.executeUpdate(query, startDate, endDate, hourlyPay, workingHours, type);
+            int idStaffMember = contract.getIdStaffMember();
+            affectedRows = PersistenceManager.executeUpdate(query, startDate, endDate, hourlyPay, workingHours, type, idStaffMember);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("Error creating contract (ID: " + id + ")");
             // Get the ID of the newly inserted event
@@ -176,8 +176,8 @@ public class ContractPersistence implements ContractEventReceiver {
                     int id = rs.getInt("id");
                     Date startDateRaw = DateUtils.getDateFromResultSet(rs, "start_date");
                     Date endDateRaw = DateUtils.getDateFromResultSet(rs, "end_date");
-                    LocalDate startDate = startDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                    LocalDate endDate = endDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    LocalDate startDate = startDateRaw.toLocalDate();
+                    LocalDate endDate   = endDateRaw.toLocalDate();
                     float hourlyPay = rs.getFloat("hourly_pay");
                     int workingHours = rs.getInt("working_hours");
                     int bonus = rs.getInt("bonus");
@@ -202,6 +202,26 @@ public class ContractPersistence implements ContractEventReceiver {
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error selecting contract from DB", e);
             throw new PersistenceException("Could not retrieve contract", e);
+        }
+    }
+
+    public boolean hasContract(int idStaffMember) {
+        try {
+            String query = "SELECT id FROM Contracts WHERE staff_member_id = ?";
+            final boolean[] hasContract = new boolean[1];
+
+            PersistenceManager.executeQuery(query, new ResultHandler() {
+                @Override
+                public void handle(ResultSet rs) throws SQLException {
+                    int id = rs.getInt("id");
+                    hasContract[0] = id >= 0;
+                }
+            }, idStaffMember);
+            LOGGER.info("Checked contract existence (ID_StaffMember: " + idStaffMember + ")");
+            return hasContract[0];
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error checking contract existence", e);
+            throw new PersistenceException("Could not check contract existence", e);
         }
     }
 

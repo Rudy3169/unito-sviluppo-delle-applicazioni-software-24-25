@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.recipe.KitchenProcess;
 import catering.businesslogic.recipe.Recipe;
@@ -45,7 +46,7 @@ public class Menu {
             @Override
             public void handleBatchItem(PreparedStatement ps, int batchCount) throws SQLException {
                 ps.setString(1, m.title);
-                ps.setInt(2, ((BaseStaffMember)m.owner).getId());
+                ps.setInt(2, m.owner.getId());
                 ps.setBoolean(3, m.published);
             }
 
@@ -83,7 +84,7 @@ public class Menu {
         Menu m = new Menu();
 
         PersistenceManager.executeQuery(query, new ResultHandler() {
-            StaffManager staffManager = new StaffManager();
+            StaffManager staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
             @Override
             public void handle(ResultSet rs) throws SQLException {
 
@@ -548,7 +549,7 @@ public class Menu {
     }
 
     public boolean isOwner(StaffMember u) {
-        return ((BaseStaffMember)owner).getId() == ((BaseStaffMember)owner).getId();
+        return owner.getId() == u.getId();
     }
 
     // ===== UTILITY METHODS =====

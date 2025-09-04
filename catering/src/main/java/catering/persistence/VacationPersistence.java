@@ -5,13 +5,14 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.vacation.Vacation;
 import catering.businesslogic.vacation.VacationEventReceiver;
-import catering.service.ContractVacationService.ApprovalType;
+import catering.service.StaffContractVacationService.ApprovalType;
 import catering.util.DateUtils;
 import catering.util.LogManager;
 
@@ -126,6 +127,24 @@ public class VacationPersistence implements VacationEventReceiver{
         } catch(Exception e) {
             LOGGER.log(Level.SEVERE, "Error selecting a vacation from DB", e);
             throw new PersistenceException("Could not retrieve vacation", e);
+        }
+    }
+
+    public HashSet<Integer> findVacationsByContract(int idContract) {
+        HashSet<Integer> idVacations = new HashSet<>();
+        try {
+            String query = "SELECT id FROM Vacations WHERE contract_id = ?";
+            PersistenceManager.executeQuery(query, new ResultHandler() {
+                public void handle(ResultSet rs) throws SQLException {
+                    Integer idVacation = rs.getInt("id");
+                    idVacations.add(idVacation);
+                }
+            }, idContract);
+            LOGGER.info("Selected vacations");
+            return idVacations;
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error selecting vacations", e);
+            throw new PersistenceException("Could not retrieve vacations", e);
         }
     }
 

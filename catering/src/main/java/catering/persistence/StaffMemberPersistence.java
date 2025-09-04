@@ -2,6 +2,7 @@ package catering.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
@@ -25,15 +26,15 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "INSERT INTO StaffMembers (name, phone_number, email, address, tax_id_code) VALUES (?, ?, ?, ?, ?);";
             BaseStaffMember baseStaffMember = (BaseStaffMember) staffMember;
-            String name = baseStaffMember.getName();
-            String phoneNumber = baseStaffMember.getPhoneNumber();
-            String email = baseStaffMember.getEmail();
-            String address = baseStaffMember.getAddress();
-            String taxIdCode = baseStaffMember.getTaxIdCode();
-            affectedRows = PersistenceManager.executeUpdate(query, name, phoneNumber, email, address, taxIdCode);
+            affectedRows = PersistenceManager.executeUpdate(query,
+                baseStaffMember.getName(),
+                baseStaffMember.getPhoneNumber(),
+                baseStaffMember.getEmail(),
+                baseStaffMember.getAddress(),
+                baseStaffMember.getTaxIdCode()
+            );
             if (affectedRows == 0)
                 throw new UseCaseLogicException("Error creating staff member (ID: " + id + ")");
-            // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
             baseStaffMember.setId(id);
             LOGGER.info("Saved staff member (ID: " + id + ")");
@@ -72,6 +73,32 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         }
     } 
 
+    //TODO: solo per test, togliere
+    public static ArrayList<StaffMember> findAllStaffMembers() {
+        try{
+            Set<Integer> roles = new HashSet<>();
+            String query = "SELECT * FROM StaffMembers";
+            ArrayList<StaffMember> all = new ArrayList<>();
+            PersistenceManager.executeQuery(query, new ResultHandler() {
+                @Override
+                public void handle(ResultSet rs) throws SQLException {
+                    int id = rs.getInt("id");
+                    String name = rs.getString("name");
+                    String phoneNumber = rs.getString("phone_number");
+                    String email = rs.getString("email");
+                    String address = rs.getString("address");
+                    String taxIdCode = rs.getString("tax_id_code");
+                    StaffMember staffMember = new BaseStaffMember(id, name, phoneNumber, email, address, taxIdCode);
+                    all.add(staffMember);
+                }
+            });
+            return all;
+        } catch(Exception e) {
+            LOGGER.log(Level.SEVERE, "Error selecting staff member roles from DB", e);
+            throw new PersistenceException("Could not retrieve staff member roles", e);
+        }
+    }
+
     public Set<Integer> findStaffMemberRolesById(int idStaffMember) {
         try{
             Set<Integer> roles = new HashSet<>();
@@ -95,17 +122,17 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
 
     public void updateStaffMemberCompleted(StaffMember staffMember) {
         try {
-            String query = "UPDATE StaffMembers SET address = ?, tax_id_code WHERE = ? WHERE id = ?";
+            String query = "UPDATE StaffMembers SET address = ?, tax_id_code = ? WHERE id = ?";
             String name = ((BaseStaffMember)staffMember).getAddress();
             String taxIdCode = ((BaseStaffMember)staffMember).getTaxIdCode();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, name, taxIdCode, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
             LOGGER.info("Updated staff member profile (ID: " + id + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error updating staff member profile on DB", e);
-            throw new PersistenceException("Could not persist staff member datas", e);
+            throw new PersistenceException("Could not persist staff member data", e);
         }
     }
 
@@ -113,7 +140,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "UPDATE StaffMembers SET name = ? WHERE id = ?";
             String name = ((BaseStaffMember)staffMember).getName();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, name, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
@@ -128,7 +155,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "UPDATE StaffMembers SET phone_number = ? WHERE id = ?";
             String phoneNumber = ((BaseStaffMember)staffMember).getPhoneNumber();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, phoneNumber, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
@@ -143,7 +170,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "UPDATE StaffMembers SET email = ? WHERE id = ?";
             String email = ((BaseStaffMember)staffMember).getEmail();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, email, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
@@ -158,7 +185,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "UPDATE StaffMembers SET address = ? WHERE id = ?";
             String address = ((BaseStaffMember)staffMember).getAddress();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, address, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");
@@ -173,7 +200,7 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
         try {
             String query = "UPDATE StaffMembers SET tax_id_code = ? WHERE id = ?";
             String taxIdCode = ((BaseStaffMember)staffMember).getTaxIdCode();
-            int id = ((BaseStaffMember)staffMember).getId();
+            int id = staffMember.getId();
             affectedRows = PersistenceManager.executeUpdate(query, taxIdCode, id);
             if (affectedRows == 0)
                 throw new UseCaseLogicException("No staff member found (ID: " + id + ")");

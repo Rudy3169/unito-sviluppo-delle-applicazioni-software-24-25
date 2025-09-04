@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager.StaffMemberRole;
@@ -30,17 +31,20 @@ public class ContractManager implements ContractFactory {
         TOTAL_VACATION_DAYS
     }
 
-    public ContractManager(StaffMember user) {
-        eventReceivers = new ArrayList<>();
-        this.user = user;
-    }
-
     public ContractManager() {
         eventReceivers = new ArrayList<>();
     }
 
+    public void setUser() {
+        user = CatERing.getInstance().getUserManager().getCurrentUser();
+    }
+
     private boolean isOwner() {
-        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
+        return this.user.whoIs().contains(StaffMemberRole.OWNER);
+    }
+
+    private boolean isOrganizer() {
+        return this.user.whoIs().contains(StaffMemberRole.ORGANIZER);
     }
 
     public int createContract(
@@ -49,6 +53,8 @@ public class ContractManager implements ContractFactory {
     ) throws UseCaseLogicException {
         if (!isOwner())
             throw new UseCaseLogicException("Access allowed only to owner");
+        if (hasContract(idStaffMember))
+            throw new UseCaseLogicException("Staff member already has a contract");
         LOGGER.info("Creating new contract with start date: " + contractStartDate + ", end date: " + contractEndDate +
         ", working hours: " + workingHours + ", type: " + contracType.getType());
         currentContract = new ContractContext(contractStartDate, contractEndDate, hourlyPay, workingHours, contracType, idStaffMember);
@@ -189,11 +195,21 @@ public class ContractManager implements ContractFactory {
     }
 
     public void deleteContract(int idContract) throws UseCaseLogicException {
-        if (!isOwner())
+        if (!isOwner() && !isOrganizer())
             throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Deleting contract (ID: " + idContract + ")"); 
         notifyContractDeleted(idContract);
     }  
+
+    public boolean hasContract(int idStaffMember) throws UseCaseLogicException {
+        if (!isOwner())
+            throw new UseCaseLogicException("Access allowed only to owner");
+        LOGGER.info("Checking existance contract (ID_staffmember: " + idStaffMember + ")"); 
+        if (eventReceivers.isEmpty())
+            throw new IllegalStateException("No event receiver configured yet");
+        ContractEventReceiver firstReceiver = eventReceivers.get(0);
+        return firstReceiver.hasContract(idStaffMember);
+    }
 
     public void addEventReceiver(ContractEventReceiver receiver) {
         eventReceivers.add(receiver);

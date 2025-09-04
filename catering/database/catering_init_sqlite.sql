@@ -184,10 +184,10 @@ CREATE TABLE
     `StaffMembers` (
         `id` INTEGER PRIMARY KEY AUTOINCREMENT,
         `name` VARCHAR(50) NOT NULL,
-        `phone_number` VARCHAR(20) NOT NULL,
-        `email` VARCHAR(50) NOT NULL,
+        `phone_number` VARCHAR(20) NOT NULL UNIQUE,
+        `email` VARCHAR(50) NOT NULL UNIQUE,
         `address` VARCHAR(50),
-        `tax_id_code` VARCHAR(20)
+        `tax_id_code` VARCHAR(20) UNIQUE
     );
 
 CREATE TABLE 
@@ -981,6 +981,11 @@ INSERT INTO StaffMembers (id, name, phone_number, email, address, tax_id_code) V
 (6, 'Chiara', '+39 3667788990', 'chiara@gmail.com', 'Corso Francia 200, Torino', 'CHRCHR93G25L219Z'),
 (7, 'Giovanni', '+39 3501122334', 'giovanni@gmail.com', 'Via Manzoni 14, Bari', 'GVNGVN82H19A662C'),
 (8, 'Francesca', '+39 3714455667', 'francesca@gmail.com', 'Viale Libertà 88, Palermo', 'FRNFRN91I22G273V');
+-- staff members without roles and complete profile
+INSERT INTO StaffMembers (id, name, phone_number, email) VALUES
+(9, 'Salvatore', '+39 3333333333', 'salvatore@gmail.com'),
+(10, 'Carlos', '+39 3456789101', 'carlos@gmail.com'),
+(11, 'Stefania', '+39 3987654321', 'stefania@gmail.com');
 
 -- Next, set up the role entries in Roles table (if not already present)
 INSERT OR IGNORE INTO Roles (id, role) VALUES
@@ -1018,9 +1023,9 @@ INSERT INTO UserRoles (user_id, role_id) VALUES
 -- Users with multiple roles
 INSERT INTO UserRoles (user_id, role_id) VALUES
 (5, 1),        -- Antonio is both chef and cook
-(7, 4),     -- Giovanni is both organizer and wait staff
 (4, 4),     -- Sofia is both cook and wait staff
-(6, 4); -- Chiara is both chef and organizer
+(6, 1), -- Chiara is both chef and cooker
+(6, 4); -- Chiara is chef, cooker and wait staff
 
 -- First create a menu
 INSERT INTO Menus (title, owner_id, published) 
@@ -1135,17 +1140,17 @@ VALUES ('2025-05-01', '2025-08-01', 14.50, 12, 0, 'OCCASIONAL', 9);
 
 
 
--- Ferie Giulia
+-- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
 VALUES ('2025-07-10', '2025-07-20', 'PENDING', 2);
 
--- Ferie Antonio
+-- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
-VALUES ('2025-12-20', '2026-01-05', 'ACCEPTED', 5);
+VALUES ('2025-12-20', '2026-01-05', 'ACCEPTED', 4);
 
--- Ferie Giovanni
+-- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
-VALUES ('2025-09-01', '2025-09-07', 'REJECTED', 7);
+VALUES ('2025-09-01', '2025-09-07', 'REJECTED', 5);
 
 
 

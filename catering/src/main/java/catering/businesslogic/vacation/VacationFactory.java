@@ -1,15 +1,19 @@
 package catering.businesslogic.vacation;
 
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import catering.businesslogic.UseCaseLogicException;
-import catering.service.ContractVacationService.ApprovalType;
+import catering.service.StaffContractVacationService.ApprovalType;
 
 public interface VacationFactory {
 
     public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) throws UseCaseLogicException;
 
     public Vacation selectVacation(int idVacation) throws UseCaseLogicException; 
+
+    public HashSet<Integer> selectIdVacationsByIdContract(int idVacation) throws UseCaseLogicException;
 
     public void modifyVacationStartDate(int idVacation, LocalDate vacationStartDate) throws UseCaseLogicException;
 

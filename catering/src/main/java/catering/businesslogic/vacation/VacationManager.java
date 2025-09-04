@@ -2,14 +2,15 @@ package catering.businesslogic.vacation;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
-import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 import catering.businesslogic.staff.StaffMember;
 import catering.service.Validation;
-import catering.service.ContractVacationService.ApprovalType;
+import catering.service.StaffContractVacationService.ApprovalType;
 import catering.util.LogManager;
 
 public class VacationManager implements VacationFactory {
@@ -27,17 +28,20 @@ public class VacationManager implements VacationFactory {
         END_DATE
     }
 
-    public VacationManager(StaffMember user) {
-        eventReceivers = new ArrayList<>();
-        this.user = user;
-    }
-
     public VacationManager() {
         eventReceivers = new ArrayList<>();
     }
 
+    public void setUser() {
+        user = CatERing.getInstance().getUserManager().getCurrentUser();
+    }
+
     private boolean isOwner() {
-        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
+        return user.whoIs().contains(StaffMemberRole.OWNER);
+    }
+
+    private boolean isOrganizer() {
+        return user.whoIs().contains(StaffMemberRole.ORGANIZER);
     }
 
     public int createVacation(LocalDate vacationStartDate, LocalDate vacationEndDate, int idContract) throws UseCaseLogicException {
@@ -62,6 +66,16 @@ public class VacationManager implements VacationFactory {
             throw new UseCaseLogicException("No vacation found");
         return currentVacation;
     } 
+
+    public HashSet<Integer> selectIdVacationsByIdContract(int idContract) throws UseCaseLogicException {
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizer");
+        LOGGER.info("Selecting ID vacations by (ID: " + idContract + ")");
+        if (eventReceivers.isEmpty())
+            throw new IllegalStateException("No event receiver configured yet");
+        VacationEventReceiver firstReceiver = eventReceivers.get(0);
+        return firstReceiver.findVacationsByContract(idContract);
+    }
     
     public void modifyVacationStartDate(int idVacation, LocalDate vacationStartDate) throws UseCaseLogicException {
         modifyVacationDates(idVacation, vacationStartDate, UpdatedField.START_DATE);
@@ -102,8 +116,8 @@ public class VacationManager implements VacationFactory {
     }
 
     public boolean hasVacations(int idContract) throws UseCaseLogicException {
-        if (!isOwner())
-            throw new UseCaseLogicException("Access allowed only to owner");
+        if (!isOwner() && !isOrganizer())
+            throw new UseCaseLogicException("Access allowed only to owner and organizer");
         LOGGER.info("Checking existance vacation (ID_contract: " + idContract + ")"); 
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
@@ -112,7 +126,7 @@ public class VacationManager implements VacationFactory {
     }
 
     public void deleteVacation(int idVacation) throws UseCaseLogicException {
-        if (!isOwner())
+        if (!isOwner() && !isOrganizer())
             throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Deleting vacation (ID: " + idVacation + ")"); 
         notifyVacationDeleted(idVacation);

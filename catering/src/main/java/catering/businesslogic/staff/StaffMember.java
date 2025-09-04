@@ -8,4 +8,6 @@ public interface StaffMember {
 
     public Set<StaffMemberRole> whoIs();
 
+    public int getId();
+
 }

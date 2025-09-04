@@ -1,12 +1,14 @@
 package catering.businesslogic.kitchen;
 
 import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 
 import java.sql.Date;
 import java.sql.Time;
+import java.util.Set;
 import java.util.logging.Logger;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -17,6 +19,7 @@ import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Event;
 import catering.businesslogic.event.Service;
+import catering.businesslogic.menu.Menu;
 import catering.businesslogic.shift.Shift;
 import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager;
@@ -35,13 +38,15 @@ public class SummarySheetTest {
     private static StaffMember cook;
     private static Event testEvent;
     private static Service testService;
+    private static Menu testMenu;
 
-    private StaffManager staffManager;
+    private static StaffManager staffManager;
 
     @BeforeAll
     static void init() {
         PersistenceManager.initializeDatabase("database/catering_init_sqlite.sql");
         app = CatERing.getInstance();
+        staffManager = (StaffManager)CatERing.getInstance().getStaffFactory();
     }
 
     @BeforeEach
@@ -53,11 +58,11 @@ public class SummarySheetTest {
             chef = staffManager.selectStaffMember(5);
             //chef = User.load("Antonio");
             assertNotNull(chef, "Chef user should be loaded");
-            assertTrue(!((BaseStaffMember)chef).whoIs().contains(StaffMemberRole.CHEF), "User should have chef role");
+            assertTrue(!chef.whoIs().contains(StaffMemberRole.CHEF), "User should have chef role");
 
             // Set up the cook user
             // Luca
-            chef = staffManager.selectStaffMember(3);
+            cook = staffManager.selectStaffMember(3);
             //cook = User.load("Luca");
             assertNotNull(cook, "Cook user should be loaded");
 
@@ -68,10 +73,16 @@ public class SummarySheetTest {
             testService = Service.loadByName("Pranzo Buffet Aziendale");
             assertNotNull(testService, "Test service should be loaded");
 
-            // Login as chef
-            app.getUserManager().fakeLogin(((BaseStaffMember)chef).getId());
+            testMenu = Menu.load(1);
+            assertNotNull(testMenu, "Test menu should be loaded");
 
-            assertEquals(chef, app.getUserManager().getCurrentUser(), "Current user should be the chef");
+            testService.assignMenuToService(testMenu);
+            testEvent.addService(testService);
+
+            // Login as chef
+            app.getUserManager().fakeLogin(chef.getId());
+            assertEquals(chef.getId(), app.getUserManager().getCurrentUser().getId(), "Sheet owner should be the chef who created it");
+            //(app.getUserManager().getCurrentUser() instanceof Chef, "Current user should be decorated as Chef");
 
         } catch (UseCaseLogicException e) {
             LOGGER.severe(e.getMessage());
@@ -90,7 +101,7 @@ public class SummarySheetTest {
 
             // Verify summary sheet was created properly
             assertNotNull(sheet, "Summary sheet should not be null");
-            assertEquals(chef, sheet.getOwner(), "Sheet owner should be the chef who created it");
+            assertEquals(chef.getId(), sheet.getOwner().getId(), "Sheet owner should be the chef who created it");
             assertNotNull(sheet.getTaskList(), "Task list should not be null");
             assertTrue(sheet.getTaskList().size() > 0, "Task list should contain tasks");
 

@@ -41,9 +41,6 @@ public class KitchenTaskManager {
         if (!event.containsService(service))
             throw new UseCaseLogicException("Event does not include service");
 
-        if (!staffMember.equals(event.getChef()))
-            throw new UseCaseLogicException("User not assigned chef");
-
         if (service.getMenu() == null)
             throw new UseCaseLogicException("Service lacks menu");
 

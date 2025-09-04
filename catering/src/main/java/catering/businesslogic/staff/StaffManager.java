@@ -5,7 +5,10 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Logger;
 
+import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
+import catering.persistence.PersistenceException;
+import catering.persistence.PersistenceManager;
 import catering.util.LogManager;
 
 public class StaffManager implements StaffFactory{
@@ -55,13 +58,12 @@ public class StaffManager implements StaffFactory{
         }
     }
 
-    public StaffManager(StaffMember user) {
-        eventReceivers = new ArrayList<>();
-        this.user = user;
-    }
-
     public StaffManager() {
         eventReceivers = new ArrayList<>();
+    }
+
+    public void setUser() {
+        user = CatERing.getInstance().getUserManager().getCurrentUser();
     }
 
     private void setRoles(Set<Integer> roles) {
@@ -70,26 +72,64 @@ public class StaffManager implements StaffFactory{
     }
 
     private boolean isOwner() {
-        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.OWNER);
+        return this.user.whoIs().contains(StaffMemberRole.OWNER);
     }
 
     private boolean isOrganizer() {
-        return ((BaseStaffMember)this.user).whoIs().contains(StaffMemberRole.ORGANIZER);
+        return this.user.whoIs().contains(StaffMemberRole.ORGANIZER);
+    }
+
+    private boolean phoneExists(String phone) {
+        String query = "SELECT COUNT(*) AS cnt FROM StaffMembers WHERE phone_number = ?";
+        final int[] count = {0};
+        PersistenceManager.executeQuery(query, rs -> count[0] = rs.getInt("cnt"), phone);
+        return count[0] > 0;
+    }
+
+    private boolean emailExists(String email) {
+        String query = "SELECT COUNT(*) AS cnt FROM StaffMembers WHERE email = ?";
+        final int[] count = {0};
+        PersistenceManager.executeQuery(query, rs -> count[0] = rs.getInt("cnt"), email);
+        return count[0] > 0;
+    }
+
+    private boolean taxIdExists(String taxId) {
+        String query = "SELECT COUNT(*) AS cnt FROM StaffMembers WHERE tax_id_code = ?";
+        final int[] count = {0};
+        PersistenceManager.executeQuery(query, rs -> count[0] = rs.getInt("cnt"), taxId);
+        return count[0] > 0;
+    }
+
+    //TODO: aggiungere controlli sul non modificare, aggiungere, togliere owner
+    //TODO: controlli su campi unique
+
+    public int createStaffMember(String name, String phoneNumber, String email) throws UseCaseLogicException {
+        return createStaffMember(name, phoneNumber, email, null, null);
     }
 
     public int createStaffMember(String name, String phoneNumber, String email, String address, String taxIdCode) throws UseCaseLogicException {
         if (!isOwner())
             throw new UseCaseLogicException("Access allowed only to owner");
+        if (name == null) {
+            throw new UseCaseLogicException("Invalid name");
+        }
+        if (phoneNumber == null || phoneExists(phoneNumber)) {
+            throw new UseCaseLogicException("Invalid phone number");
+        }
+        if (email == null || emailExists(email)) {
+            throw new UseCaseLogicException("Invalid email");
+        }
+        if (taxIdExists(taxIdCode)) {
+            throw new UseCaseLogicException("Invalid tax id");
+        }
         LOGGER.info("Creating new staff member with name: " + name + ", phone number: " + phoneNumber
         + ", email: " + email + ", address: " + address + ", tax id code: " + taxIdCode);
         currentStaffMember = new BaseStaffMember(name, phoneNumber, email, address, taxIdCode);
         notifyStaffMemberCreated(currentStaffMember);
-        return ((BaseStaffMember)currentStaffMember).getId();
+        return currentStaffMember.getId();
     }
 
     public StaffMember selectStaffMember(int idStaffMember) throws UseCaseLogicException {
-        if (!isOwner() && !isOrganizer())
-            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         LOGGER.info("Selecting staff member (ID: " + idStaffMember + ")");
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
@@ -100,16 +140,14 @@ public class StaffManager implements StaffFactory{
         return currentStaffMember;
     }
 
+    //TODO: si aggiunge un ruolo solo quando si ha un contratto, effettuare check
+
     public Set<Integer> selectStaffMemberRoles(int idStaffMember) throws UseCaseLogicException {
-        if (!isOwner() && !isOrganizer())
-            throw new UseCaseLogicException("Access allowed only to owner and organizers");
         LOGGER.info("Selecting roles of staff member (ID: " + idStaffMember + ")");
         if (eventReceivers.isEmpty())
             throw new IllegalStateException("No event receiver configured yet");
         StaffMemberEventReceiver firstReceiver = eventReceivers.get(0);
         setRoles(firstReceiver.findStaffMemberRolesById(idStaffMember));
-        if (currentUserRoles.isEmpty())
-            throw new UseCaseLogicException("No role found");
         return currentUserRoles;
     }
 
@@ -161,7 +199,7 @@ public class StaffManager implements StaffFactory{
             case PHONE_NUMBER -> {
                 if (field instanceof String) {
                     String newPhoneNumber = (String) field;
-                    baseStaffMember.setName(newPhoneNumber);
+                    baseStaffMember.setPhoneNumber(newPhoneNumber);
                     LOGGER.info("Changing staff member phone number");
                 }
                 else 
@@ -170,7 +208,7 @@ public class StaffManager implements StaffFactory{
             case EMAIL -> {
                 if (field instanceof String) {
                     String newEmail = (String) field;
-                    baseStaffMember.setName(newEmail);
+                    baseStaffMember.setEmail(newEmail);
                     LOGGER.info("Changing staff member email");
                 }
                 else 
@@ -179,7 +217,7 @@ public class StaffManager implements StaffFactory{
             case ADDRESS -> {
                 if (field instanceof String) {
                     String newAddress = (String) field;
-                    baseStaffMember.setName(newAddress);
+                    baseStaffMember.setAddress(newAddress);
                     LOGGER.info("Changing staff member address");
                 }
                 else 
@@ -188,7 +226,7 @@ public class StaffManager implements StaffFactory{
             case TAX_ID_CODE -> {
                 if (field instanceof String) {
                     String newTaxIdCode = (String) field;
-                    baseStaffMember.setName(newTaxIdCode);
+                    baseStaffMember.setTaxIdCode(newTaxIdCode);
                     LOGGER.info("Changing staff member tax id code");
                 }
                 else 
@@ -205,6 +243,7 @@ public class StaffManager implements StaffFactory{
         notifyStaffMemberDeleted(idStaffMember);
     } 
 
+    // TODO: verificare che profilo sia completo
     public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
         if (!isOwner() && !isOrganizer())
             throw new UseCaseLogicException("Access allowed only to owner and organizers");
@@ -214,6 +253,9 @@ public class StaffManager implements StaffFactory{
         StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
 
         currentUserRoles = selectStaffMemberRoles(idStaffMember);
+
+        if (currentUserRoles.contains(StaffMemberRole.OWNER.getId()))
+            throw new UseCaseLogicException("Is not possible to modify the owner");
 
         if (roleEnum == StaffMemberRole.ORGANIZER && !currentUserRoles.isEmpty())
             throw new UseCaseLogicException("The member already has a role, can't become an organizer");
@@ -238,6 +280,9 @@ public class StaffManager implements StaffFactory{
         StaffMemberRole roleEnum = StaffMemberRole.valueOf(role.toUpperCase());
 
         currentUserRoles = selectStaffMemberRoles(idStaffMember);
+
+        if (currentUserRoles.contains(StaffMemberRole.OWNER.getId()))
+            throw new UseCaseLogicException("Is not possible to modify the owner");
 
         if (!currentUserRoles.contains(roleEnum.getId()))
             throw new UseCaseLogicException("The member doesn't have this role");

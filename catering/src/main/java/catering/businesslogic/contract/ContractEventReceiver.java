@@ -22,4 +22,6 @@ public interface ContractEventReceiver {
 
     public ContractContext findContractById(int idContract);
 
+    public boolean hasContract(int idStaffMember);
+
 }
