@@ -6,7 +6,6 @@ import java.util.logging.Logger;
 
 import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
-import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 import catering.businesslogic.staff.StaffMember;
 import catering.service.Validation;
@@ -55,6 +54,7 @@ public class ContractManager implements ContractFactory {
             throw new UseCaseLogicException("Access allowed only to owner");
         if (hasContract(idStaffMember))
             throw new UseCaseLogicException("Staff member already has a contract");
+        Validation.validateContract(contractStartDate, contractEndDate, hourlyPay, workingHours);
         LOGGER.info("Creating new contract with start date: " + contractStartDate + ", end date: " + contractEndDate +
         ", working hours: " + workingHours + ", type: " + contracType.getType());
         currentContract = new ContractContext(contractStartDate, contractEndDate, hourlyPay, workingHours, contracType, idStaffMember);
@@ -103,7 +103,6 @@ public class ContractManager implements ContractFactory {
         if (!isOwner())
             throw new UseCaseLogicException("Access allowed only to owner");
         currentContract = selectContract(idContract);
-
         switch(updatedField) {
             case START_DATE -> {
                 if (field instanceof LocalDate) {
@@ -114,7 +113,7 @@ public class ContractManager implements ContractFactory {
                     LOGGER.info("Changing start date contract");
                 }
                 else 
-                    throw new IllegalArgumentException("Expected a LocalDate for START_DATE");
+                    throw new UseCaseLogicException("Expected a LocalDate for START_DATE");
             }
             case END_DATE -> {
                 if (field instanceof LocalDate) {
@@ -125,24 +124,24 @@ public class ContractManager implements ContractFactory {
                     LOGGER.info("Changing end date contract");
                 }
                 else 
-                    throw new IllegalArgumentException("Expected a LocalDate for END_DATE");
+                    throw new UseCaseLogicException("Invalid date");
             }
             case HOURLY_PAY -> {
                 if (field instanceof Float) {
                     Float newHourlyPay = (Float) field;
-                    if (newHourlyPay == null || newHourlyPay < 1)
-                        throw new UseCaseLogicException("Hourly pay invalid");
+                    if (newHourlyPay == null || newHourlyPay < 0)
+                        throw new UseCaseLogicException("Invalid working hours");
                     currentContract.setHourlyPay(newHourlyPay);
                     LOGGER.info("Changing hourly pay contract");
                 }
                 else 
-                    throw new IllegalArgumentException("Expected a Float for HOURLY_PAY");
+                    throw new UseCaseLogicException("Invalid hourly pay");
             }
             case WORKING_HOURS -> {
                 if (field instanceof Integer) {
                     Integer newWorkingHours = (Integer) field;
                     if (newWorkingHours == null || newWorkingHours < 1 || newWorkingHours > 165)
-                        throw new UseCaseLogicException("Working hours invalid");
+                        throw new UseCaseLogicException("Invalid working hours");
                     currentContract.setWorkingHours(newWorkingHours);
                     LOGGER.info("Changing working hours contract");
                 }
@@ -153,7 +152,7 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Integer) {
                     Integer newBonusPercentage = (Integer) field;
                     if (newBonusPercentage == null || newBonusPercentage < 1 || newBonusPercentage > 100)
-                        throw new UseCaseLogicException("Bonus percentage invalid");
+                        throw new UseCaseLogicException("Invalid bonus percentage");
                     float salary = currentContract.calculateSalary();
                     currentContract.calculateBonus(newBonusPercentage, salary);
                     LOGGER.info("Changing bonus contract");
@@ -165,7 +164,7 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Integer) {
                     Integer newTotalVacationDays = (Integer) field;
                     if (newTotalVacationDays == null || newTotalVacationDays < 1)
-                        throw new UseCaseLogicException("Total vacation days invalid");
+                        throw new UseCaseLogicException("Invalid total vacation days");
 
                     if (currentContract.getContractType() instanceof Permanent permanent) {
                         permanent.setTotalVacationDays(newTotalVacationDays);
@@ -185,13 +184,13 @@ public class ContractManager implements ContractFactory {
         if (!isOwner())
             throw new UseCaseLogicException("Access allowed only to owner");
         currentContract = selectContract(idContract);
-        if (currentContract.getContractType() instanceof Permanent) {
+        if (currentContract.getContractType() instanceof Occasional) {
             ContractType contractType = new Permanent();
             currentContract.setContractType(contractType);
             LOGGER.info("Upgrading a contract to permanent"); 
             notifyContractUpgraded(currentContract);
         } else 
-            throw new IllegalArgumentException("The contract is already permanent");
+            throw new UseCaseLogicException("The contract is already permanent");
     }
 
     public void deleteContract(int idContract) throws UseCaseLogicException {

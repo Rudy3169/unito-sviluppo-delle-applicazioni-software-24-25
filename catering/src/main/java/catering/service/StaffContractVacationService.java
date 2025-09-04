@@ -69,26 +69,21 @@ public class StaffContractVacationService {
         vacationManager.approvalVacation(idVacation, ApprovalType.REJECTED);
     }
 
-    public boolean hasVacation(int idContract) throws UseCaseLogicException {
-        contractManager.selectContract(idContract);
-        return vacationManager.hasVacations(idContract);
-    }
-
-    public void createOccasionalContract(
+    public int createOccasionalContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, int workingHours, int idStaffMember
     ) throws UseCaseLogicException {
         currentContractType = new Occasional();
-        createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, currentContractType, idStaffMember);
+        return createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, currentContractType, idStaffMember);
     }
 
-    public void createPermanentContract(
+    public int createPermanentContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, int workingHours, int idStaffMember
     ) throws UseCaseLogicException {
         currentContractType = new Permanent();
-        createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, currentContractType, idStaffMember);
+        return createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, currentContractType, idStaffMember);
     }
 
-    private void createContract(
+    private int createContract(
         LocalDate contractStartDate, LocalDate contractEndDate, float hourlyPay, 
         int workingHours, ContractType contractType, int idStaffMember
     ) throws UseCaseLogicException {
@@ -96,10 +91,15 @@ public class StaffContractVacationService {
         currentStaffMember = staffManager.selectStaffMember(idStaffMember);
         if ((((BaseStaffMember)currentStaffMember).getAddress() == null) || (((BaseStaffMember)currentStaffMember).getTaxIdCode() == null))
             throw new UseCaseLogicException("Staff member profile must be complete to create a contract");
-        contractManager.createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, contractType, idStaffMember);
+        return contractManager.createContract(contractStartDate, contractEndDate, hourlyPay, workingHours, contractType, idStaffMember);
     }
 
     public void deleteStaffMember(int idStaffMember, int idContract) throws UseCaseLogicException {
+        deleteContract(idContract);
+        staffManager.deleteStaffMember(idStaffMember);
+    }
+
+    public void deleteContract(int idContract) throws UseCaseLogicException {
         HashSet<Integer> idVacations = null;
         if (vacationManager.hasVacations(idContract))
             idVacations = vacationManager.selectIdVacationsByIdContract(idContract);
@@ -109,7 +109,6 @@ public class StaffContractVacationService {
             }
         }
         contractManager.deleteContract(idContract);
-        staffManager.deleteStaffMember(idStaffMember);
     }
 
 }

@@ -3,7 +3,6 @@ package catering.persistence;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.sql.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -13,7 +12,6 @@ import catering.businesslogic.contract.ContractEventReceiver;
 import catering.businesslogic.contract.ContractType;
 import catering.businesslogic.contract.Occasional;
 import catering.businesslogic.contract.Permanent;
-import catering.util.DateUtils;
 import catering.util.LogManager;
 
 public class ContractPersistence implements ContractEventReceiver {
@@ -174,10 +172,10 @@ public class ContractPersistence implements ContractEventReceiver {
                 public void handle(ResultSet rs) throws SQLException {
                     contractFound[0] = true;
                     int id = rs.getInt("id");
-                    Date startDateRaw = DateUtils.getDateFromResultSet(rs, "start_date");
-                    Date endDateRaw = DateUtils.getDateFromResultSet(rs, "end_date");
-                    LocalDate startDate = startDateRaw.toLocalDate();
-                    LocalDate endDate   = endDateRaw.toLocalDate();
+                    String startDateStr = rs.getString("start_date");
+                    String endDateStr = rs.getString("end_date");
+                    LocalDate startDate = (startDateStr != null && !startDateStr.isEmpty()) ? LocalDate.parse(startDateStr) : null;
+                    LocalDate endDate = (endDateStr != null && !endDateStr.isEmpty()) ? LocalDate.parse(endDateStr) : null;
                     float hourlyPay = rs.getFloat("hourly_pay");
                     int workingHours = rs.getInt("working_hours");
                     int bonus = rs.getInt("bonus");

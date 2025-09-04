@@ -290,7 +290,7 @@ public class StaffMemberTest {
         LOGGER.info("Testing organizer access to delete staff member, contract and vacations");
 
         int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933939", "Mirco@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH05X");
-        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 180, new Permanent(), idStaff);
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
         int idVacation1 = vacationManager.createVacation(LocalDate.of(2026, 2, 1), LocalDate.of(2026, 2, 15), idContract);
         int idVacation2 = vacationManager.createVacation(LocalDate.of(2026, 8, 1), LocalDate.of(2026, 8, 15), idContract);
 

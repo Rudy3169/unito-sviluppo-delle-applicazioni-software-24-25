@@ -1110,31 +1110,31 @@ INSERT INTO Services (
 
 -- Marco (id=1) → contratto occasionale
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
-VALUES ('2025-03-01', '2025-06-01', 15.00, 10, 0, 'OCCASIONAL', 2);
+VALUES ('2026-03-01', '2026-04-01', 15.00, 10, 0, 'OCCASIONAL', 2);
 
 -- Giulia (id=2) → contratto permanente
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
-VALUES ('2024-09-01', '2026-09-01', 22.50, 35, 800.00, 'PERMANENT', 25, 3);
+VALUES ('2026-09-01', '2028-09-01', 22.50, 35, 800.00, 'PERMANENT', 25, 3);
 
 -- Luca (id=3) → senza contratto
 
 -- Sofia (id=4) → contratto occasionale
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
-VALUES ('2025-04-15', '2025-07-15', 12.00, 15, 0, 'OCCASIONAL', 5);
+VALUES ('2026-04-15', '2026-06-15', 12.00, 15, 0, 'OCCASIONAL', 5);
 
 -- Antonio (id=5) → contratto permanente
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
-VALUES ('2025-02-01', '2027-02-01', 18.00, 38, 400.00, 'PERMANENT', 18, 6);
+VALUES ('2026-02-01', '2028-02-01', 18.00, 38, 400.00, 'PERMANENT', 18, 6);
 
 -- Chiara (id=6) → senza contratto
 
 -- Giovanni (id=7) → contratto permanente
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, total_vacation_days, staff_member_id) 
-VALUES ('2024-11-01', '2026-11-01', 25.00, 40, 1000.00, 'PERMANENT', 22, 8);
+VALUES ('2026-11-01', '2028-11-01', 25.00, 40, 1000.00, 'PERMANENT', 22, 8);
 
 -- Francesca (id=8) → contratto occasionale
 INSERT INTO Contracts (start_date, end_date, hourly_pay, working_hours, bonus, type, staff_member_id) 
-VALUES ('2025-05-01', '2025-08-01', 14.50, 12, 0, 'OCCASIONAL', 9);
+VALUES ('2026-05-01', '2026-07-01', 14.50, 12, 0, 'OCCASIONAL', 9);
 
 
 
@@ -1142,15 +1142,15 @@ VALUES ('2025-05-01', '2025-08-01', 14.50, 12, 0, 'OCCASIONAL', 9);
 
 -- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
-VALUES ('2025-07-10', '2025-07-20', 'PENDING', 2);
+VALUES ('2026-07-10', '2026-07-20', 'PENDING', 2);
 
 -- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
-VALUES ('2025-12-20', '2026-01-05', 'ACCEPTED', 4);
+VALUES ('2026-12-20', '2027-01-05', 'ACCEPTED', 4);
 
 -- Ferie 
 INSERT INTO Vacations (start_date, end_date, state, contract_id) 
-VALUES ('2025-09-01', '2025-09-07', 'REJECTED', 5);
+VALUES ('2026-09-01', '2026-09-07', 'REJECTED', 5);
 
 
 

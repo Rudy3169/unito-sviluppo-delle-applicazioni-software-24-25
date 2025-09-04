@@ -57,6 +57,20 @@ public class DateUtils {
         return null;
     }
 
+    /*public static Date getDateFromResultSet(ResultSet rs, String columnName) {
+        try {
+            Date date = rs.getDate(columnName); // <-- qui prendi direttamente il DATE SQL
+            if (date == null) {
+                LOGGER.fine(columnName + " is NULL in database");
+                return null;
+            }
+            return date;
+        } catch (SQLException ex) {
+            LOGGER.log(Level.WARNING, "Error retrieving date from column " + columnName, ex);
+            return null;
+        }
+    }*/
+
     /**
      * Safely converts any text representation to a java.sql.Date
      * 
