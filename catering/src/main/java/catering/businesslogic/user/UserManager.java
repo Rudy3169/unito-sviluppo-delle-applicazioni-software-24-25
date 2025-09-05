@@ -19,30 +19,6 @@ import catering.util.LogManager;
 public class UserManager {
     private static final Logger LOGGER = LogManager.getLogger(UserManager.class);
 
-    //private User currentUser;
-    
-
-    /*public void fakeLogin(int id) throws UseCaseLogicException {
-        LOGGER.info("Attempting login for user: " + id);
-        if (!currentUser.isUser(id)) {
-            LOGGER.warning("Login failed: user not found - " + id);
-            throw new UseCaseLogicException("User not found");
-        }
-        if (roles.isEmpty()) {
-            LOGGER.warning("Login failed: user not found - " + id);
-            throw new UseCaseLogicException("User not found");
-        }
-        LOGGER.info("User successfully logged in: " + id);
-    }*/
-
-    /*public User getCurrentUser() {
-        return this.currentUser;
-    }
-
-    public void setCurrentUser(User user) {
-        this.currentUser = user;
-    }*/
-
     private StaffManager staffManager;
     private ContractManager contractManager;
     private VacationManager vacationManager;
@@ -55,11 +31,9 @@ public class UserManager {
         contractManager = (ContractManager)CatERing.getInstance().getContractFactory();
         vacationManager = (VacationManager)CatERing.getInstance().getVacationFactory();
 
-        // recupera lo StaffMember "base"
         StaffMember staffMember = staffManager.selectStaffMember(id);
         setCurrentUser(staffMember);
 
-        // recupera i ruoli di quello staff
         Set<Integer> roles = staffManager.selectStaffMemberRoles(id);
 
         if (roles == null || roles.isEmpty()) {
@@ -67,7 +41,6 @@ public class UserManager {
             throw new UseCaseLogicException("User has no roles");
         }
 
-        // costruisce il decorator in base ai ruoli
         this.currentStaffMember = decorateWithRoles(staffMember, roles);
         staffManager.setUser();
         contractManager.setUser();
