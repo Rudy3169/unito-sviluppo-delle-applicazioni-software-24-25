@@ -37,15 +37,15 @@ public class StaffContractVacationService {
         this.vacationManager = vacationManager;
     }
 
-    public void createVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
+    public int createVacation(int idContract, LocalDate vacationStartDate, LocalDate vacationEndDate) throws UseCaseLogicException {
         Validation.validateDates(vacationStartDate, vacationEndDate);
 
         currentContract = contractManager.selectContract(idContract);
 
         if (currentContract.getContractType() instanceof Permanent) {
-            vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
+            return vacationManager.createVacation(vacationStartDate, vacationEndDate, idContract);
         } else 
-            throw new IllegalArgumentException("Occasional contracts can't include vacation days.");
+            throw new UseCaseLogicException("This contract can't include vacation");
     }
 
     public void acceptVacation(int idVacation, int idContract) throws UseCaseLogicException {

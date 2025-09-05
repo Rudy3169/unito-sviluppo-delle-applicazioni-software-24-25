@@ -10,8 +10,6 @@ import catering.service.StaffContractVacationService;
 
 public class TaskFactory {
 
-    //TODO chi richiama la rubrica? forse staffManager
-
     public TaskFactory() {
     }
 

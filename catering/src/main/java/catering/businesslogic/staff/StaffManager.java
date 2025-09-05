@@ -99,9 +99,6 @@ public class StaffManager implements StaffFactory{
         return count[0] > 0;
     }
 
-    //TODO: aggiungere controlli sul non modificare, aggiungere, togliere owner
-    //TODO: controlli su campi unique
-
     public int createStaffMember(String name, String phoneNumber, String email) throws UseCaseLogicException {
         return createStaffMember(name, phoneNumber, email, null, null);
     }
@@ -138,8 +135,6 @@ public class StaffManager implements StaffFactory{
             throw new UseCaseLogicException("No staff member found");
         return currentStaffMember;
     }
-
-    //TODO: si aggiunge un ruolo solo quando si ha un contratto, effettuare check
 
     public Set<Integer> selectStaffMemberRoles(int idStaffMember) throws UseCaseLogicException {
         LOGGER.info("Selecting roles of staff member (ID: " + idStaffMember + ")");
@@ -242,7 +237,6 @@ public class StaffManager implements StaffFactory{
         notifyStaffMemberDeleted(idStaffMember);
     } 
 
-    // TODO: verificare che profilo sia completo
     public void addStaffMemberRole(int idStaffMember, String role) throws UseCaseLogicException {
         if (!isOwner() && !isOrganizer())
             throw new UseCaseLogicException("Access allowed only to owner and organizers");

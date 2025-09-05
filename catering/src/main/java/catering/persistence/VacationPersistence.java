@@ -3,8 +3,6 @@ package catering.persistence;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -13,7 +11,6 @@ import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.vacation.Vacation;
 import catering.businesslogic.vacation.VacationEventReceiver;
 import catering.service.StaffContractVacationService.ApprovalType;
-import catering.util.DateUtils;
 import catering.util.LogManager;
 
 public class VacationPersistence implements VacationEventReceiver{
@@ -110,10 +107,10 @@ public class VacationPersistence implements VacationEventReceiver{
                 public void handle(ResultSet rs) throws SQLException {
                     vacationFound[0] = true;
                     int id = rs.getInt("id");
-                    Date startDateRaw = DateUtils.getDateFromResultSet(rs, "start_date");
-                    Date endDateRaw = DateUtils.getDateFromResultSet(rs, "end_date");
-                    LocalDate startDate = startDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                    LocalDate endDate = endDateRaw.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                    String startDateStr = rs.getString("start_date");
+                    String endDateStr = rs.getString("end_date");
+                    LocalDate startDate = (startDateStr != null && !startDateStr.isEmpty()) ? LocalDate.parse(startDateStr) : null;
+                    LocalDate endDate = (endDateStr != null && !endDateStr.isEmpty()) ? LocalDate.parse(endDateStr) : null;
                     String state = rs.getString("state");
                     int idContract = rs.getInt("contract_id");
                     Vacation vacation = new Vacation(id, startDate, endDate, state, idContract);

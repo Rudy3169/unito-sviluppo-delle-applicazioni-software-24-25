@@ -127,7 +127,7 @@ public class VacationManager implements VacationFactory {
 
     public void deleteVacation(int idVacation) throws UseCaseLogicException {
         if (!isOwner() && !isOrganizer())
-            throw new UseCaseLogicException("Access allowed only to owner");
+            throw new UseCaseLogicException("Access allowed only to owner and organizer");
         LOGGER.info("Deleting vacation (ID: " + idVacation + ")"); 
         notifyVacationDeleted(idVacation);
     }
