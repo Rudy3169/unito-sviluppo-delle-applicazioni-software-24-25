@@ -1,4 +1,4 @@
-package catering.businesslogic.user;
+package catering.service;
 
 import catering.businesslogic.contract.ContractFactory;
 import catering.businesslogic.contract.ContractManager;
@@ -6,26 +6,25 @@ import catering.businesslogic.staff.StaffFactory;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.vacation.VacationFactory;
 import catering.businesslogic.vacation.VacationManager;
-import catering.service.StaffContractVacationService;
 
-public class TaskFactory {
+public abstract class TaskFactory {
 
     public TaskFactory() {
     }
 
-    public StaffFactory createStaffFactory() {
+    public static StaffFactory createStaffFactory() {
         return new StaffManager();
     }
 
-    public ContractFactory createContractFactory() {
+    public static ContractFactory createContractFactory() {
         return new ContractManager();
     }
 
-    public VacationFactory createVacationFactory() {
+    public static VacationFactory createVacationFactory() {
         return new VacationManager();
     }
 
-    public StaffContractVacationService createStaffContractVacationService(StaffFactory staffFactory, ContractFactory contractFactory, VacationFactory vacationFactory) {
+    public static StaffContractVacationService createStaffContractVacationService(StaffFactory staffFactory, ContractFactory contractFactory, VacationFactory vacationFactory) {
         return new StaffContractVacationService(staffFactory, contractFactory, vacationFactory);
     }
 
