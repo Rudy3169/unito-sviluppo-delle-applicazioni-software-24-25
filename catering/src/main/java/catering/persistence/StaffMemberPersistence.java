@@ -2,7 +2,6 @@ package catering.persistence;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.logging.Level;
@@ -72,32 +71,6 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
             throw new PersistenceException("Could not retrieve staff member", e);
         }
     } 
-
-    //TODO: solo per test, togliere
-    public static ArrayList<StaffMember> findAllStaffMembers() {
-        try{
-            Set<Integer> roles = new HashSet<>();
-            String query = "SELECT * FROM StaffMembers";
-            ArrayList<StaffMember> all = new ArrayList<>();
-            PersistenceManager.executeQuery(query, new ResultHandler() {
-                @Override
-                public void handle(ResultSet rs) throws SQLException {
-                    int id = rs.getInt("id");
-                    String name = rs.getString("name");
-                    String phoneNumber = rs.getString("phone_number");
-                    String email = rs.getString("email");
-                    String address = rs.getString("address");
-                    String taxIdCode = rs.getString("tax_id_code");
-                    StaffMember staffMember = new BaseStaffMember(id, name, phoneNumber, email, address, taxIdCode);
-                    all.add(staffMember);
-                }
-            });
-            return all;
-        } catch(Exception e) {
-            LOGGER.log(Level.SEVERE, "Error selecting staff member roles from DB", e);
-            throw new PersistenceException("Could not retrieve staff member roles", e);
-        }
-    }
 
     public Set<Integer> findStaffMemberRolesById(int idStaffMember) {
         try{

@@ -12,8 +12,6 @@ import org.junit.jupiter.api.TestMethodOrder;
 
 import catering.businesslogic.contract.ContractContext;
 import catering.businesslogic.contract.ContractManager;
-import catering.businesslogic.contract.ContractType;
-import catering.businesslogic.contract.Occasional;
 import catering.businesslogic.contract.Permanent;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.staff.StaffManager.StaffMemberRole;
@@ -339,11 +337,14 @@ public class ContractTest {
         app.getUserManager().fakeLogin(owner.getId());
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
+
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3944933939", "Mirce@gmail.com", "Via Sansovino 1, Torino", "MRCMRC91A01HH05X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
         
         LOGGER.info("Testing modifying contract with invalid start date");
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractStartDate(1, null)
+            () -> contractManager.modifyContractStartDate(idContract, null)
         );
         assertEquals("Invalid date", e.getMessage());
         LOGGER.info("Failed as expected due to invalid start date");
@@ -356,10 +357,13 @@ public class ContractTest {
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
 
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933938", "Mircd@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH06X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
+
         LOGGER.info("Testing modifying contract with invalid end date");
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractEndDate(1, null)
+            () -> contractManager.modifyContractEndDate(idContract, null)
         );
         assertEquals("Invalid date", e.getMessage());
         LOGGER.info("Failed as expected due to invalid end date");
@@ -372,9 +376,12 @@ public class ContractTest {
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
 
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933937", "Mircc@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH07X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
+
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractHourlyPay(1, (float)-5.00)
+            () -> contractManager.modifyContractHourlyPay(idContract, (float)-5.00)
         );
         assertEquals("Invalid hourly pay", e.getMessage());
     }
@@ -386,9 +393,12 @@ public class ContractTest {
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
 
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933936", "Mircb@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH08X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
+
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractWorkingHours(1, -5)
+            () -> contractManager.modifyContractWorkingHours(idContract, -5)
         );
         assertEquals("Invalid working hours", e.getMessage());
     }
@@ -400,9 +410,12 @@ public class ContractTest {
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
 
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933935", "Mirca@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH09X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
+
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractBonus(1, 200)
+            () -> contractManager.modifyContractBonus(idContract, 200)
         );
         assertEquals("Invalid bonus percentage", e.getMessage());
     }
@@ -414,9 +427,12 @@ public class ContractTest {
         owner = app.getUserManager().getCurrentUser();
         assertEquals(owner.getId(), app.getUserManager().getCurrentUser().getId(), "Owner should be the user");
 
+        int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933934", "Mircz@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH01X");
+        int idContract = contractManager.createContract(LocalDate.of(2026, 1, 1), LocalDate.of(2026, 12, 1), 10, 100, new Permanent(), idStaff);
+
         UseCaseLogicException e = assertThrows(
             UseCaseLogicException.class,
-            () -> contractManager.modifyContractTotalVacationDays(1, -5)
+            () -> contractManager.modifyContractTotalVacationDays(idContract, -5)
         );
         assertEquals("Invalid total vacation days", e.getMessage());
     }

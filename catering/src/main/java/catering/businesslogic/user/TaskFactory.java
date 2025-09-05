@@ -12,8 +12,6 @@ public class TaskFactory {
 
     //TODO chi richiama la rubrica? forse staffManager
 
-    //TODO: sfruttare Catering per user e non passarlo come parametro
-
     public TaskFactory() {
     }
 

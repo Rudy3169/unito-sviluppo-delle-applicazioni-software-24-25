@@ -22,8 +22,7 @@ import catering.persistence.VacationPersistence;
 import catering.service.StaffContractVacationService;
 
 public class CatERing {
-    //TODO: devo fare qualcosa qui?
-    //TODO: ha senso richiamare tutti i manager? forse dovrei solo richiamare taskfactory
+
     private static CatERing singleInstance;
 
     public static CatERing getInstance() {

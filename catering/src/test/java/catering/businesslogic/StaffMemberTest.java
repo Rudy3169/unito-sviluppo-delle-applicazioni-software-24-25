@@ -23,7 +23,6 @@ import catering.businesslogic.staff.StaffManager.StaffMemberRole;
 import catering.businesslogic.vacation.VacationManager;
 import catering.businesslogic.staff.StaffMember;
 import catering.persistence.PersistenceManager;
-import catering.persistence.StaffMemberPersistence;
 import catering.service.StaffContractVacationService;
 import catering.util.LogManager;
 
@@ -143,10 +142,6 @@ public class StaffMemberTest {
         int staffId = 9;
         String newAddress = "Via Pessinetto 34, Torino";
         String newCf = "SLVSLV90A01F205X";
-
-        LOGGER.info(StaffMemberPersistence.findAllStaffMembers().toString());
-        LOGGER.info("");
-        LOGGER.info("");
         
         assertDoesNotThrow(() -> {
             staffManager.completeStaffMember(staffId, newAddress, newCf);
