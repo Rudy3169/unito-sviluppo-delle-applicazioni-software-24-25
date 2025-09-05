@@ -2,7 +2,6 @@ package catering.businesslogic.vacation;
 
 import java.time.LocalDate;
 import java.util.HashSet;
-import java.util.Set;
 
 import catering.businesslogic.UseCaseLogicException;
 import catering.service.StaffContractVacationService.ApprovalType;

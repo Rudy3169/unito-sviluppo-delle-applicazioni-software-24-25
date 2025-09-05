@@ -113,7 +113,7 @@ public class ContractManager implements ContractFactory {
                     LOGGER.info("Changing start date contract");
                 }
                 else 
-                    throw new UseCaseLogicException("Expected a LocalDate for START_DATE");
+                    throw new UseCaseLogicException("Invalid date");
             }
             case END_DATE -> {
                 if (field instanceof LocalDate) {
@@ -130,12 +130,12 @@ public class ContractManager implements ContractFactory {
                 if (field instanceof Float) {
                     Float newHourlyPay = (Float) field;
                     if (newHourlyPay == null || newHourlyPay < 0)
-                        throw new UseCaseLogicException("Invalid working hours");
+                        throw new UseCaseLogicException("Invalid hourly pay");
                     currentContract.setHourlyPay(newHourlyPay);
                     LOGGER.info("Changing hourly pay contract");
                 }
                 else 
-                    throw new UseCaseLogicException("Invalid hourly pay");
+                    throw new IllegalArgumentException("Expected a Integer for HOURLY_PAY");
             }
             case WORKING_HOURS -> {
                 if (field instanceof Integer) {
@@ -146,7 +146,7 @@ public class ContractManager implements ContractFactory {
                     LOGGER.info("Changing working hours contract");
                 }
                 else 
-                    throw new IllegalArgumentException("Expected a Integer for HOURLY_PAY");
+                    throw new IllegalArgumentException("Expected a Integer for WORKING_HOURS");
             }
             case BONUS -> {
                 if (field instanceof Integer) {

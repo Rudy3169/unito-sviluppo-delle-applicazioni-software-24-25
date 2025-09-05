@@ -7,7 +7,6 @@ import java.util.logging.Logger;
 
 import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
-import catering.persistence.PersistenceException;
 import catering.persistence.PersistenceManager;
 import catering.util.LogManager;
 

@@ -10,7 +10,6 @@ import catering.businesslogic.CatERing;
 import catering.businesslogic.UseCaseLogicException;
 import catering.businesslogic.event.Service;
 import catering.businesslogic.shift.Shift;
-import catering.businesslogic.staff.BaseStaffMember;
 import catering.businesslogic.staff.StaffManager;
 import catering.businesslogic.staff.StaffMember;
 import catering.persistence.BatchUpdateHandler;
