@@ -198,7 +198,7 @@ public class ContractManager implements ContractFactory {
             throw new UseCaseLogicException("Access allowed only to owner");
         LOGGER.info("Deleting contract (ID: " + idContract + ")"); 
         notifyContractDeleted(idContract);
-    }  
+    }
 
     public boolean hasContract(int idStaffMember) throws UseCaseLogicException {
         if (!isOwner())
