@@ -1,6 +1,6 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
   <diagram name="Pagina-1" id="Az_WwVHyHm1DIZpoKhG8">
-    <mxGraphModel dx="3397" dy="1528" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="3764" dy="2020" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -10,7 +10,7 @@
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-9" value="" style="rounded=0;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
           <mxGeometry x="45" y="100" width="20" height="2750" as="geometry" />
         </mxCell>
-        <mxCell id="puEqFkpE6KEg2Gb0yVlp-5" value="staffMgr: &#xa;StaffManager" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
+        <mxCell id="puEqFkpE6KEg2Gb0yVlp-5" value="staffManager: &#xa;StaffManager" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
           <mxGeometry x="-50" y="10" width="210" height="40" as="geometry" />
         </mxCell>
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-6" value="" style="endArrow=none;dashed=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashPattern=8 8;" parent="puEqFkpE6KEg2Gb0yVlp-7" target="puEqFkpE6KEg2Gb0yVlp-5" edge="1">
@@ -319,7 +319,7 @@
             <mxPoint x="42" y="-9" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ABQ8wIHw6kL-B2YMWznN-119" value="smer: &#xa;StaffMemberEventReceiver" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
+        <mxCell id="ABQ8wIHw6kL-B2YMWznN-119" value="eventReceivers: &#xa;StaffMemberEventReceiver" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
           <mxGeometry x="1620" y="20" width="210" height="40" as="geometry" />
         </mxCell>
         <mxCell id="ABQ8wIHw6kL-B2YMWznN-120" value="" style="endArrow=none;dashed=1;rounded=0;dashPattern=8 8;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="puEqFkpE6KEg2Gb0yVlp-8" target="ABQ8wIHw6kL-B2YMWznN-119" edge="1">
@@ -391,7 +391,7 @@
         <mxCell id="omZ8fovQwJkdpNkEZhJF-24" value="" style="rounded=0;" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
           <mxGeometry x="1715" y="2570" width="20" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="omZ8fovQwJkdpNkEZhJF-1" value="new BaseStaffMember:&#xa;currentStaffMember" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
+        <mxCell id="omZ8fovQwJkdpNkEZhJF-1" value="currentStaffMember: &#xa;new BaseStaffMember" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
           <mxGeometry x="1010" y="2080" width="210" height="40" as="geometry" />
         </mxCell>
         <mxCell id="omZ8fovQwJkdpNkEZhJF-2" value="" style="endArrow=none;dashed=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashPattern=8 8;" parent="puEqFkpE6KEg2Gb0yVlp-8" target="omZ8fovQwJkdpNkEZhJF-1" edge="1">
@@ -506,7 +506,7 @@
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-17" value="" style="rounded=0;" parent="puEqFkpE6KEg2Gb0yVlp-22" vertex="1">
           <mxGeometry x="95" y="190" width="20" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="puEqFkpE6KEg2Gb0yVlp-14" value="currentStaffMember:&#xa;BaseStaffMember" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-22" vertex="1">
+        <mxCell id="puEqFkpE6KEg2Gb0yVlp-14" value="user:&#xa;StaffMember" style="fontStyle=1" parent="puEqFkpE6KEg2Gb0yVlp-22" vertex="1">
           <mxGeometry width="210" height="40" as="geometry" />
         </mxCell>
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-15" value="" style="endArrow=none;dashed=1;rounded=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashPattern=8 8;" parent="puEqFkpE6KEg2Gb0yVlp-22" target="puEqFkpE6KEg2Gb0yVlp-14" edge="1">
