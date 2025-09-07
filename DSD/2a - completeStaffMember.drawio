@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
   <diagram name="Pagina-1" id="Az_WwVHyHm1DIZpoKhG8">
-    <mxGraphModel dx="2409" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1855" dy="611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -121,7 +121,7 @@
             <mxPoint y="-8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="UDx9cNC3is0f8M7EQfZP-33" value="ALT&#xa;[currentStaffMember.getAddress() != null]" style="shape=umlFrame;pointerEvents=0;width=260;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
+        <mxCell id="UDx9cNC3is0f8M7EQfZP-33" value="ALT&#xa;[currentStaffMember.getAddress() != null]" style="shape=umlFrame;pointerEvents=0;width=260;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
           <mxGeometry x="-240" y="630" width="760" height="100" as="geometry" />
         </mxCell>
         <mxCell id="UDx9cNC3is0f8M7EQfZP-39" value="" style="endArrow=none;rounded=0;endFill=1;startFill=1;startArrow=block;dashed=1;dashPattern=8 8;" parent="puEqFkpE6KEg2Gb0yVlp-8" edge="1">
@@ -135,7 +135,7 @@
             <mxPoint y="-8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="UDx9cNC3is0f8M7EQfZP-41" value="ALT&#xa;[currentStaffMember.getTaxIdCode() != null]" style="shape=umlFrame;pointerEvents=0;width=260;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
+        <mxCell id="UDx9cNC3is0f8M7EQfZP-41" value="ALT&#xa;[currentStaffMember.getTaxIdCode() != null]" style="shape=umlFrame;pointerEvents=0;width=260;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="puEqFkpE6KEg2Gb0yVlp-8" vertex="1">
           <mxGeometry x="-240" y="870" width="761" height="100" as="geometry" />
         </mxCell>
         <mxCell id="UDx9cNC3is0f8M7EQfZP-45" value="" style="endArrow=classic;rounded=0;" parent="puEqFkpE6KEg2Gb0yVlp-7" edge="1">
@@ -221,7 +221,7 @@
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-14" value="currentStaffMember:&#xa;BaseStaffMember" style="fontStyle=1" parent="1" vertex="1">
           <mxGeometry x="1010" y="120" width="210" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="UDx9cNC3is0f8M7EQfZP-12" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="1" vertex="1">
+        <mxCell id="UDx9cNC3is0f8M7EQfZP-12" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="1" vertex="1">
           <mxGeometry y="450" width="760" height="100" as="geometry" />
         </mxCell>
         <mxCell id="UDx9cNC3is0f8M7EQfZP-23" value="" style="endArrow=classic;rounded=0;exitX=1.016;exitY=0.343;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1">
@@ -294,7 +294,7 @@
         <mxCell id="UDx9cNC3is0f8M7EQfZP-54" value="smer:&#xa;StaffMemberEventReceiver" style="fontStyle=1" parent="1" vertex="1">
           <mxGeometry x="1340" y="120" width="210" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="UDx9cNC3is0f8M7EQfZP-55" value="LOOP&#xa;for each &#xa;receiver in StaffMemberEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;" parent="1" vertex="1">
+        <mxCell id="UDx9cNC3is0f8M7EQfZP-55" value="LOOP&#xa;for each &#xa;receiver in StaffMemberEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;fontColor=#6C8EBF;" parent="1" vertex="1">
           <mxGeometry x="405" y="1300" width="1195" height="100" as="geometry" />
         </mxCell>
         <mxCell id="UDx9cNC3is0f8M7EQfZP-56" value="" style="endArrow=classic;rounded=0;exitX=1.016;exitY=0.343;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" edge="1">

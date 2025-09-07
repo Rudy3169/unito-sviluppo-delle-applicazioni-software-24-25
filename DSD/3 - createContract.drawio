@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
   <diagram name="Pagina-1" id="Az_WwVHyHm1DIZpoKhG8">
-    <mxGraphModel dx="3397" dy="1528" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2198" dy="815" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -217,7 +217,7 @@
             <mxPoint x="8" y="-12" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="CmZV3AqghKrx5Jl21IfS-11" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="1" vertex="1">
+        <mxCell id="CmZV3AqghKrx5Jl21IfS-11" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="1" vertex="1">
           <mxGeometry y="480" width="1040" height="120" as="geometry" />
         </mxCell>
         <mxCell id="CmZV3AqghKrx5Jl21IfS-12" value="" style="endArrow=none;rounded=0;endFill=1;startFill=1;startArrow=block;dashed=1;dashPattern=8 8;" parent="1" edge="1">
@@ -242,7 +242,7 @@
             <mxPoint y="-8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="CmZV3AqghKrx5Jl21IfS-18" value="ALT&#xa;[hasContract(idStaffMember) == true]" style="shape=umlFrame;pointerEvents=0;width=220;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="1" vertex="1">
+        <mxCell id="CmZV3AqghKrx5Jl21IfS-18" value="ALT&#xa;[hasContract(idStaffMember) == true]" style="shape=umlFrame;pointerEvents=0;width=220;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="1" vertex="1">
           <mxGeometry y="720" width="1040" height="120" as="geometry" />
         </mxCell>
         <mxCell id="CmZV3AqghKrx5Jl21IfS-19" value="currentValidation:&#xa;Validation" style="fontStyle=1" parent="1" vertex="1">
@@ -356,7 +356,7 @@
             <mxPoint x="92" y="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="CmZV3AqghKrx5Jl21IfS-59" value="LOOP&#xa;for each &#xa;receiver in ContractEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;" parent="1" vertex="1">
+        <mxCell id="CmZV3AqghKrx5Jl21IfS-59" value="LOOP&#xa;for each &#xa;receiver in ContractEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;fontColor=#6C8EBF;" parent="1" vertex="1">
           <mxGeometry x="650" y="1420" width="1750" height="120" as="geometry" />
         </mxCell>
         <mxCell id="CmZV3AqghKrx5Jl21IfS-60" value="" style="endArrow=none;rounded=0;endFill=1;startFill=1;startArrow=block;dashed=1;dashPattern=8 8;" parent="1" edge="1">

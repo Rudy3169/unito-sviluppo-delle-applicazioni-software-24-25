@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
   <diagram name="Pagina-1" id="Az_WwVHyHm1DIZpoKhG8">
-    <mxGraphModel dx="1713" dy="1018" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2883" dy="1222" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -67,7 +67,7 @@
             <mxPoint y="-8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="U4pbByf7Q1YVKrs5tVYq-12" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
+        <mxCell id="U4pbByf7Q1YVKrs5tVYq-12" value="ALT&#xa;[!isOwner() == true]" style="shape=umlFrame;pointerEvents=0;width=140;height=50;fillColor=#e1d5e7;strokeColor=#9673A6;swimlaneFillColor=none;strokeWidth=2;align=left;spacingLeft=5;fontColor=#9673A6;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
           <mxGeometry x="-580" y="355" width="730" height="120" as="geometry" />
         </mxCell>
         <mxCell id="U4pbByf7Q1YVKrs5tVYq-13" value="" style="endArrow=none;rounded=0;endFill=1;startFill=1;startArrow=block;dashed=1;dashPattern=8 8;" parent="puEqFkpE6KEg2Gb0yVlp-7" edge="1">
@@ -153,7 +153,7 @@
         <mxCell id="U4pbByf7Q1YVKrs5tVYq-47" value="" style="rounded=0;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
           <mxGeometry x="1395" y="1000" width="20" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="U4pbByf7Q1YVKrs5tVYq-48" value="LOOP&#xa;for each &#xa;receiver in VacationEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
+        <mxCell id="U4pbByf7Q1YVKrs5tVYq-48" value="LOOP&#xa;for each &#xa;receiver in VacationEventReceiver" style="shape=umlFrame;pointerEvents=0;width=250;height=60;fillColor=#dae8fc;strokeColor=#6C8EBF;swimlaneFillColor=none;strokeWidth=3;spacingLeft=5;align=left;fontColor=#6C8EBF;" parent="puEqFkpE6KEg2Gb0yVlp-7" vertex="1">
           <mxGeometry x="-240" y="970" width="1780" height="120" as="geometry" />
         </mxCell>
         <mxCell id="puEqFkpE6KEg2Gb0yVlp-8" value="" style="group;" parent="1" vertex="1" connectable="0">
