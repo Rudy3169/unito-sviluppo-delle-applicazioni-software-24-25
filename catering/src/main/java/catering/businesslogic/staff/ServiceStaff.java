@@ -21,8 +21,4 @@ public class ServiceStaff extends StaffRoleDecorator{
         return super.getId();
     }
 
-    /*protected StaffMemberRole getRole() {
-        return StaffMemberRole.SERVICE_STAFF;
-    }*/
-
 }

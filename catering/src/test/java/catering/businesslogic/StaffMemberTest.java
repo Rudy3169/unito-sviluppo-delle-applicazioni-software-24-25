@@ -66,8 +66,6 @@ public class StaffMemberTest {
         }
     }
 
-    //TEST PER CONTROLLARE SOLO ACCESSI AI METODI
-
     @Test
     @Order(1)
     void testOwnerCanCreateStaffMember() throws UseCaseLogicException {
@@ -255,7 +253,6 @@ public class StaffMemberTest {
         LOGGER.info("Random member correctly prevented: " + e.getMessage());
     }
 
-    // rimozione staff member senza contratto e ferie
     @Test
     @Order(16)
     void testOwnerCanDeleteStaffMember() throws UseCaseLogicException {
@@ -277,11 +274,9 @@ public class StaffMemberTest {
         LOGGER.info("Owner successfully deleted staff member");
     }
 
-    // rimozione staff member con contratto e ferie
     @Test
     @Order(17)
     void testOrganizerCanDeleteStaffMember() throws UseCaseLogicException {
-        // owner fa queste operazioni solo per il test
         LOGGER.info("Testing organizer access to delete staff member, contract and vacations");
 
         int idStaff = staffManager.createStaffMember("Mirco", "+39 3933933939", "Mirco@gmail.com", "Via Sansovino 1, Torino", "MRCMRC90A01HH05X");
@@ -492,8 +487,6 @@ public class StaffMemberTest {
         assertEquals("Access allowed only to owner and organizers", e.getMessage());
         LOGGER.info("Random member correctly prevented: " + e.getMessage());
     }
-
-    //TEST VALIDAZIONE CAMPI
 
     @Test
     @Order(25)

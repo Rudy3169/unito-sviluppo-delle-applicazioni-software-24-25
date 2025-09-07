@@ -205,7 +205,6 @@ public class StaffMemberPersistence implements StaffMemberEventReceiver{
                 throw new UseCaseLogicException("Error adding role to staff member (ID: " + idStaffMember + ")");
             // Get the ID of the newly inserted event
             id = PersistenceManager.getLastId();
-            //baseStaffMember.setId(id);
             LOGGER.info("Added role to staff member (ID: " + idStaffMember + ")");
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, "Error adding role to staff member", e);

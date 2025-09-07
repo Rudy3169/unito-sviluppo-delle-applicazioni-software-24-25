@@ -21,8 +21,4 @@ public class Organizer extends StaffRoleDecorator {
         return super.getId();
     }
 
-    /*protected StaffMemberRole getRole() {
-        return StaffMemberRole.ORGANIZER;
-    }*/
-
 }

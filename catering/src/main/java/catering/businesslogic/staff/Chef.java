@@ -21,8 +21,4 @@ public class Chef extends StaffRoleDecorator{
         return super.getId();
     }
 
-    /*protected StaffMemberRole getRole() {
-        return StaffMemberRole.CHEF;
-    }*/
-
 }

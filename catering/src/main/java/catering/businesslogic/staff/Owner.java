@@ -21,8 +21,4 @@ public class Owner extends StaffRoleDecorator {
         return super.getId();
     }
 
-    /*protected StaffMemberRole getRole() {
-        return StaffMemberRole.OWNER;
-    }*/
-
 }

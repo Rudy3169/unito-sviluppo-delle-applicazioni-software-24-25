@@ -108,19 +108,4 @@ public class BaseStaffMember implements StaffMember {
             '}';
     }
 
-    /*public void displayInfo() {
-        String info = "I am " + getName();
-        if (address != null && taxIdCode != null)
-            info = info + ", my profile is complete";
-        info = info + ", my profile isn't complete";
-    }*/
-
-    /*
-    public boolean hasRole(Role role) {
-        return false;
-    }
-        
-    hascontract
-    */
-
 }

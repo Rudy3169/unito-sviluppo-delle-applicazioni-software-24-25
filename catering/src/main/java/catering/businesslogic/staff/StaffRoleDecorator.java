@@ -16,16 +16,9 @@ public abstract class StaffRoleDecorator implements StaffMember{
     public Set<StaffMemberRole> whoIs() {
         return staffMember.whoIs();
     }
-    /*public Set<StaffMemberRole> whoIs() {
-        Set<StaffMemberRole> roles = staffMember.whoIs();
-        roles.add(getRole());
-        return roles;
-    }*/
 
     public int getId() {
         return staffMember.getId();
     }
-
-    //protected abstract StaffMemberRole getRole();
 
 }

@@ -20,9 +20,5 @@ public class Cooker extends StaffRoleDecorator {
     public int getId() {
         return super.getId();
     }
-
-    /*protected StaffMemberRole getRole() {
-        return StaffMemberRole.COOKER;
-    }*/
     
 }
