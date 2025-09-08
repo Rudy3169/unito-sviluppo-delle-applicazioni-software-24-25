@@ -1,0 +1,11 @@
+# Dipendenze Maven
+target/
+
+# Configurazione IDE (VS Code)
+.vscode/
+
+# Database 
+database/catering.db
+
+# File temporaneo SO
+.DS_Store
