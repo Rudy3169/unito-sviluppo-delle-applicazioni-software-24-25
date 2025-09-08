@@ -1,6 +1,6 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.0.6 Chrome/138.0.7204.100 Electron/37.2.3 Safari/537.36" version="28.0.6">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
   <diagram name="Pagina-1" id="H-5RI3xy99dfb5JRm7Dr">
-    <mxGraphModel dx="1500" dy="626" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1028" dy="707" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -94,7 +94,7 @@
             <mxPoint x="670" y="695" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ilzaoQjVI-PS3NxzSme5-27" value="2b.1 modificaProfiloCollaboratore(collaboratorenome?, telefono?, email?, ruoli?, indirizzo?, codicefiscale?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-26" vertex="1" connectable="0">
+        <mxCell id="ilzaoQjVI-PS3NxzSme5-27" value="2b.1 modificaProfiloCollaboratore(collaboratore, nome?, telefono?, email?, indirizzo?, codicefiscale?, ruolo?)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#9673A6;" parent="ilzaoQjVI-PS3NxzSme5-26" vertex="1" connectable="0">
           <mxGeometry x="-0.0325" relative="1" as="geometry">
             <mxPoint x="7" y="-10" as="offset" />
           </mxGeometry>
