@@ -5,7 +5,7 @@ Per questo UC dovrete svolgere l’analisi dei requisiti e successivamente la pr
 
 &emsp;&emsp;&emsp;**“GESTIRE IL PERSONALE”** <br>
 
-&emsp;&emsp;&emsp;Gestire il personale signifi ca inserire i &dati dei lavoratori e eventualmente modifi carli/eliminarli. Significa cioè gestire altri dati rilevanti che riguardano la vita del personale dentro l’azienda, non solo turni quindi, ma anche per es. ferie, carriera …<br>
+<dl><dd>Gestire il personale signifi ca inserire i &dati dei lavoratori e eventualmente modifi carli/eliminarli. Significa cioè gestire altri dati rilevanti che riguardano la vita del personale dentro l’azienda, non solo turni quindi, ma anche per es. ferie, carriera …</dl></dd><br>
 
 <div align="right">Estratto dal documento Attori e UC Brevi (rivisto)</div> <br>
 
