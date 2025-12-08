@@ -2,7 +2,7 @@
 "Gestire il personale”</h1>
 
 Per questo UC dovrete svolgere l’analisi dei requisiti e successivamente la progettazione dell’UC “Gestire il personale” che abbiamo associato, nella fase preliminare dell’ideazione, all’attore Organizzatore.<br><br>
-><br>
+
 >**“GESTIRE IL PERSONALE”** <br>
 >
 >Gestire il personale signifi ca inserire i &dati dei lavoratori e eventualmente modifi carli/eliminarli. Significa cioè gestire altri dati rilevanti che riguardano la vita del personale dentro l’azienda, non solo turni quindi, ma anche per es. ferie, carriera …<br>
